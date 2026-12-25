@@ -1,0 +1,25 @@
+# Android / Gradle
+*.iml
+.gradle/
+**/build/
+local.properties
+.idea/
+.vscode/
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Environment secrets
+.env
+.env.*
+**/.env
+**/.env.*
+!.env.example
+
+# Logs
+*.log
+hs_err_pid*.log
+replay_pid*.log
+
+# Backend generated
+backend/target/
