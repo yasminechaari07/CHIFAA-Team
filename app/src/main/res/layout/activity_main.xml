@@ -26,14 +26,14 @@
             android:contentDescription="@string/switch_language_description"
             android:text="@string/action_switch_language" />
 
+        <!-- Ruban rose, symbole de la lutte contre le cancer du sein. -->
         <ImageView
             android:layout_width="112dp"
             android:layout_height="112dp"
             android:background="@drawable/bg_icon_circle"
             android:importantForAccessibility="no"
-            android:padding="28dp"
-            android:src="@drawable/ic_heart"
-            app:tint="?attr/colorSecondary" />
+            android:padding="16dp"
+            android:src="@drawable/ic_pink_ribbon" />
 
         <TextView
             android:layout_width="match_parent"

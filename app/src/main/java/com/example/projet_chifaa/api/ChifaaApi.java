@@ -3,7 +3,10 @@ package com.example.projet_chifaa.api;
 import android.os.Handler;
 import android.os.Looper;
 
+import androidx.annotation.Nullable;
+
 import com.example.projet_chifaa.BuildConfig;
+import com.example.projet_chifaa.profile.UserProfile;
 
 import org.json.JSONObject;
 
@@ -26,14 +29,81 @@ public final class ChifaaApi {
 
     private ChifaaApi() {}
 
+    /**
+     * Enregistre l'utilisatrice dans la base : création (POST) si userPid est null,
+     * sinon mise à jour (PUT). Le callback reçoit le userPid attribué par le serveur.
+     */
+    public static void saveUser(@Nullable String userPid, UserProfile profile, Callback callback) {
+        JSONObject request = new JSONObject();
+        try {
+            request.put("ageBand", profile.ageBand.apiCode);
+            request.put("governorate", profile.governorate.apiCode);
+            request.put("preferredLanguage", profile.preferredLanguage.apiCode);
+            request.put("accessChannel", "App");
+            // L'âge est confirmé pendant l'inscription : impossible d'arriver ici sans.
+            request.put("ageConfirmed18plus", true);
+        } catch (Exception exception) { throw new IllegalStateException(exception); }
+        if (userPid == null) {
+            send("POST", "/api/users", request, callback, "userPid");
+        } else {
+            send("PUT", "/api/users/" + userPid, request, callback, "userPid");
+        }
+    }
+
+    /** Demande un code : le serveur l'envoie par SMS à l'émulateur, jamais au numéro saisi. */
     public static void requestCode(String phone, Callback callback) {
-        post("/api/v1/auth/otp", body("phone", phone), callback, "demoCode");
+        send("POST", "/api/auth/otp", body("phone", phone), callback, "expiresIn");
+    }
+
+    /** Vérifie le code ; le callback reçoit le jeton à joindre à la création du compte. */
+    public static void verifyCode(String phone, String code, Callback callback) {
+        JSONObject request = body("phone", phone);
+        try { request.put("code", code); } catch (Exception exception) { throw new IllegalStateException(exception); }
+        send("POST", "/api/auth/otp/verify", request, callback, "verificationToken");
+    }
+
+    /**
+     * Crée le compte en une fois (users, identities, consents). Le callback reçoit le
+     * userPid ; en cas de numéro déjà inscrit, l'erreur vérifie {@link #isConflict}.
+     */
+    public static void register(String phone, String verificationToken, String nickname,
+                                UserProfile profile,
+                                String consentVersion, boolean serviceUse, boolean healthData,
+                                boolean survey, Callback callback) {
+        JSONObject request = new JSONObject();
+        try {
+            request.put("phone", phone);
+            request.put("verificationToken", verificationToken);
+            request.put("nickname", nickname);
+            // L'âge est confirmé à la première étape : impossible d'arriver ici sans.
+            request.put("ageConfirmed18plus", true);
+            request.put("ageBand", profile.ageBand.apiCode);
+            request.put("governorate", profile.governorate.apiCode);
+            request.put("preferredLanguage", profile.preferredLanguage.apiCode);
+            request.put("consentVersion", consentVersion);
+            request.put("serviceUseConsent", serviceUse);
+            request.put("healthDataConsent", healthData);
+            request.put("surveyConsent", survey);
+        } catch (Exception exception) { throw new IllegalStateException(exception); }
+        send("POST", "/api/auth/register", request, callback, "userPid");
+    }
+
+    /** Code HTTP contenu dans le message d'erreur, ou 0 si le serveur n'a pas répondu. */
+    public static int statusOf(@Nullable String error) {
+        if (error == null) return 0;
+        java.util.regex.Matcher matcher = java.util.regex.Pattern.compile("\\(HTTP ([0-9]{3})\\)$").matcher(error);
+        return matcher.find() ? Integer.parseInt(matcher.group(1)) : 0;
+    }
+
+    /** Vrai si le serveur a répondu 409 : ce numéro a déjà un compte. */
+    public static boolean isConflict(@Nullable String error) {
+        return statusOf(error) == 409;
     }
 
     public static void login(String phone, String code, Callback callback) {
         JSONObject request = body("phone", phone);
         try { request.put("code", code); } catch (Exception exception) { throw new IllegalStateException(exception); }
-        post("/api/v1/auth/login", request, callback,
+        send("POST", "/api/v1/auth/login", request, callback,
                 "accessToken");
     }
 
@@ -43,12 +113,13 @@ public final class ChifaaApi {
         return result;
     }
 
-    private static void post(String path, JSONObject body, Callback callback, String resultKey) {
+    private static void send(String method, String path, JSONObject body, Callback callback,
+                             String resultKey) {
         IO.execute(() -> {
             HttpURLConnection connection = null;
             try {
                 connection = (HttpURLConnection) new URL(BuildConfig.API_BASE_URL + path).openConnection();
-                connection.setRequestMethod("POST");
+                connection.setRequestMethod(method);
                 connection.setConnectTimeout(5000);
                 connection.setReadTimeout(5000);
                 connection.setRequestProperty("Content-Type", "application/json; charset=utf-8");
@@ -73,8 +144,10 @@ public final class ChifaaApi {
                 String value = response.optString(resultKey, "");
                 MAIN.post(() -> callback.complete(value, null));
             } catch (Exception exception) {
+                // Visible dans Logcat (filtre « ChifaaApi ») : cause exacte de l'échec.
+                android.util.Log.w("ChifaaApi", method + " " + path + " a échoué", exception);
                 String message = exception instanceof IllegalStateException
-                        ? exception.getMessage() : "API CHIFAA injoignable. Vérifiez que le backend tourne sur le port 8080.";
+                        ? exception.getMessage() : "API CHIFAA injoignable. Vérifiez que le backend tourne sur le port 8081.";
                 MAIN.post(() -> callback.complete(null, message));
             } finally {
                 if (connection != null) connection.disconnect();

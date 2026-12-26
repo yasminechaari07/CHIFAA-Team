@@ -5,6 +5,8 @@ import android.view.View;
 import android.view.inputmethod.EditorInfo;
 import android.widget.TextView;
 
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
@@ -12,6 +14,7 @@ import androidx.lifecycle.ViewModelProvider;
 
 import com.example.projet_chifaa.R;
 import com.example.projet_chifaa.api.ChifaaApi;
+import com.example.projet_chifaa.api.LocalNetworkAccess;
 import com.google.android.material.textfield.TextInputLayout;
 
 /** Numéro de téléphone, et surnom facultatif pendant l'inscription. */
@@ -19,7 +22,6 @@ public class PhoneFragment extends Fragment {
 
     private TextInputLayout phoneLayout;
     private TextInputLayout nicknameLayout;
-    private boolean submitting;
 
     public PhoneFragment() {
         super(R.layout.fragment_phone);
@@ -66,25 +68,48 @@ public class PhoneFragment extends Fragment {
         if (!valid || !isResumed() || getParentFragmentManager().isStateSaved()) {
             return;
         }
-        if (submitting) return;
         RegistrationViewModel model = new ViewModelProvider(requireActivity()).get(RegistrationViewModel.class);
-        String phone = FormFields.text(phoneLayout).replaceAll("[\\s.()-]", "");
+        // Chiffres arabes (٠١٢...) convertis en 0-9, séparateurs retirés : même règle que la validation.
+        String phone = RegistrationValidator.normalizeNumber(FormFields.text(phoneLayout));
         if (!phone.startsWith("+")) phone = phone.startsWith("0") ? "+216" + phone.substring(1) : "+216" + phone;
-        submitting = true;
-        View button = requireView().findViewById(R.id.button_receive_code);
-        button.setEnabled(false);
         model.setPhone(phone);
         model.setNickname(FormFields.text(nicknameLayout));
-        ChifaaApi.requestCode(phone, (code, error) -> {
-            submitting = false;
+        if (LocalNetworkAccess.mustAsk(requireContext())) {
+            // Android 17 : sans cette permission, le backend local est injoignable.
+            askLocalNetwork.launch(LocalNetworkAccess.PERMISSION);
+            return;
+        }
+        requestCode(model.getPhone());
+    }
+
+    /** Réponse à la demande de permission : on reprend l'envoi du code si elle est accordée. */
+    private final ActivityResultLauncher<String> askLocalNetwork =
+            registerForActivityResult(new ActivityResultContracts.RequestPermission(), granted -> {
+                if (!isAdded()) return;
+                if (granted) {
+                    requestCode(new ViewModelProvider(requireActivity())
+                            .get(RegistrationViewModel.class).getPhone());
+                } else {
+                    phoneLayout.setError(getString(R.string.error_local_network_denied));
+                }
+            });
+
+    private void requestCode(String phone) {
+        View button = requireView().findViewById(R.id.button_receive_code);
+        if (!button.isEnabled()) return; // Demande déjà en cours (touche « OK » du clavier).
+        button.setEnabled(false);
+        // Le serveur envoie le code par SMS à l'émulateur (jamais au numéro saisi).
+        ChifaaApi.requestCode(phone, (expiresIn, error) -> {
             if (!isAdded()) return;
             button.setEnabled(true);
             if (error != null) {
-                phoneLayout.setError(error);
+                phoneLayout.setError(getString(ChifaaApi.statusOf(error) == 400
+                        ? R.string.error_phone : R.string.error_api_unreachable));
                 return;
             }
-            model.setDemoCode(code);
-            ((RegistrationActivity) requireActivity()).onPhoneCompleted();
+            if (isResumed() && !getParentFragmentManager().isStateSaved()) {
+                ((RegistrationActivity) requireActivity()).onPhoneCompleted();
+            }
         });
     }
 }

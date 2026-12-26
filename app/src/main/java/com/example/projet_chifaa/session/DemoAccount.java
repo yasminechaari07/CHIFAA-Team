@@ -36,6 +36,9 @@ public class DemoAccount {
     private String accessToken;
     @Nullable
     private UserProfile profile;
+    /** Identifiant attribué par le backend (table users) ; null tant que le profil n'y est pas enregistré. */
+    @Nullable
+    private String userPid;
 
     public DemoAccount(String nickname, Map<ConsentType, ConsentStatus> consents,
                        HealthRecord health) {
@@ -53,6 +56,11 @@ public class DemoAccount {
     public void setProfile(UserProfile profile) {
         this.profile = profile;
     }
+
+    @Nullable
+    public String getUserPid() { return userPid; }
+
+    public void setUserPid(String userPid) { this.userPid = userPid; }
 
     @Nullable
     public String getAccessToken() { return accessToken; }

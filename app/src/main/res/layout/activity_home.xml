@@ -14,6 +14,7 @@
         style="@style/Widget.Chifaa.Toolbar"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        app:logo="@drawable/ic_pink_ribbon"
         app:menu="@menu/menu_home" />
 
     <androidx.fragment.app.FragmentContainerView

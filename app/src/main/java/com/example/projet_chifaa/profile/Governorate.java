@@ -7,35 +7,39 @@ import com.example.projet_chifaa.ui.Choice;
 
 /** Les 24 gouvernorats, dans l'ordre des codes ISO 3166-2:TN. */
 public enum Governorate implements Choice {
-    TUNIS(R.string.governorate_tunis),
-    ARIANA(R.string.governorate_ariana),
-    BEN_AROUS(R.string.governorate_ben_arous),
-    MANOUBA(R.string.governorate_manouba),
-    NABEUL(R.string.governorate_nabeul),
-    ZAGHOUAN(R.string.governorate_zaghouan),
-    BIZERTE(R.string.governorate_bizerte),
-    BEJA(R.string.governorate_beja),
-    JENDOUBA(R.string.governorate_jendouba),
-    KEF(R.string.governorate_kef),
-    SILIANA(R.string.governorate_siliana),
-    KAIROUAN(R.string.governorate_kairouan),
-    KASSERINE(R.string.governorate_kasserine),
-    SIDI_BOUZID(R.string.governorate_sidi_bouzid),
-    SOUSSE(R.string.governorate_sousse),
-    MONASTIR(R.string.governorate_monastir),
-    MAHDIA(R.string.governorate_mahdia),
-    SFAX(R.string.governorate_sfax),
-    GAFSA(R.string.governorate_gafsa),
-    TOZEUR(R.string.governorate_tozeur),
-    KEBILI(R.string.governorate_kebili),
-    GABES(R.string.governorate_gabes),
-    MEDENINE(R.string.governorate_medenine),
-    TATAOUINE(R.string.governorate_tataouine);
+    TUNIS(R.string.governorate_tunis, "TN-11"),
+    ARIANA(R.string.governorate_ariana, "TN-12"),
+    BEN_AROUS(R.string.governorate_ben_arous, "TN-13"),
+    MANOUBA(R.string.governorate_manouba, "TN-14"),
+    NABEUL(R.string.governorate_nabeul, "TN-21"),
+    ZAGHOUAN(R.string.governorate_zaghouan, "TN-22"),
+    BIZERTE(R.string.governorate_bizerte, "TN-23"),
+    BEJA(R.string.governorate_beja, "TN-31"),
+    JENDOUBA(R.string.governorate_jendouba, "TN-32"),
+    KEF(R.string.governorate_kef, "TN-33"),
+    SILIANA(R.string.governorate_siliana, "TN-34"),
+    KAIROUAN(R.string.governorate_kairouan, "TN-41"),
+    KASSERINE(R.string.governorate_kasserine, "TN-42"),
+    SIDI_BOUZID(R.string.governorate_sidi_bouzid, "TN-43"),
+    SOUSSE(R.string.governorate_sousse, "TN-51"),
+    MONASTIR(R.string.governorate_monastir, "TN-52"),
+    MAHDIA(R.string.governorate_mahdia, "TN-53"),
+    SFAX(R.string.governorate_sfax, "TN-61"),
+    GAFSA(R.string.governorate_gafsa, "TN-71"),
+    TOZEUR(R.string.governorate_tozeur, "TN-72"),
+    KEBILI(R.string.governorate_kebili, "TN-73"),
+    GABES(R.string.governorate_gabes, "TN-81"),
+    MEDENINE(R.string.governorate_medenine, "TN-82"),
+    TATAOUINE(R.string.governorate_tataouine, "TN-83");
 
     @StringRes
     private final int labelRes;
 
-    Governorate(@StringRes int labelRes) {
+    /** Code ISO 3166-2:TN enregistré dans la base (colonne users.governorate). */
+    public final String apiCode;
+
+    Governorate(@StringRes int labelRes, String apiCode) {
+        this.apiCode = apiCode;
         this.labelRes = labelRes;
     }
 

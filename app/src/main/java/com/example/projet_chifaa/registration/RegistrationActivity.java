@@ -16,22 +16,24 @@ import androidx.lifecycle.ViewModelProvider;
 import com.example.projet_chifaa.R;
 import com.example.projet_chifaa.home.HomeActivity;
 import com.example.projet_chifaa.navigation.ScreenInsets;
+import com.example.projet_chifaa.profile.ProfileFragment;
 import com.example.projet_chifaa.session.DemoSession;
+import com.example.projet_chifaa.session.DemoAccount;
 import com.google.android.material.appbar.MaterialToolbar;
 import com.google.android.material.progressindicator.LinearProgressIndicator;
 
 /**
  * Conteneur de M1. Cette activité gère seulement la navigation ; chaque étape est un fragment.
  *
- * <p>Inscription : âge, trois consentements, téléphone, code, résultat.
- * Connexion : téléphone, code.</p>
+ * <p>Inscription : âge, trois consentements, téléphone, code, profil, puis création du
+ * compte et résultat. Connexion : téléphone, code.</p>
  */
 public class RegistrationActivity extends AppCompatActivity {
 
     private static final String EXTRA_LOGIN = "login";
 
-    /** Âge, consentements, téléphone, code. */
-    private static final int REGISTRATION_STEPS = 1 + ConsentType.values().length + 2;
+    /** Âge, consentements, téléphone, code, profil. */
+    private static final int REGISTRATION_STEPS = 1 + ConsentType.values().length + 3;
     private static final int LOGIN_STEPS = 2;
 
     private MaterialToolbar toolbar;
@@ -98,9 +100,15 @@ public class RegistrationActivity extends AppCompatActivity {
             DemoSession.open(RegistrationViewModel.existingAccount());
             HomeActivity.open(this);
         } else {
-            DemoSession.open(viewModel.createAccount());
-            replaceAll(new RegistrationResultFragment());
+            // Le compte n'est créé qu'après la saisie du profil.
+            openStep(ProfileFragment.forRegistration());
         }
+    }
+
+    /** Appelé par l'étape profil, une fois le compte créé dans la base. */
+    public void onAccountCreated(DemoAccount account) {
+        DemoSession.open(account);
+        replaceAll(new RegistrationResultFragment());
     }
 
     void onCodeConfirmed(String accessToken) {
@@ -135,9 +143,18 @@ public class RegistrationActivity extends AppCompatActivity {
                 .hide(WindowInsetsCompat.Type.ime());
     }
 
-    /** Étape « téléphone » (fromEnd = 1) ou « code » (fromEnd = 0), comptée depuis la fin. */
+    /**
+     * Étape « téléphone » (fromEnd = 1) ou « code » (fromEnd = 0), comptée depuis l'étape
+     * « code ». À l'inscription, l'étape profil vient encore après.
+     */
     void showStepFromEnd(int fromEnd) {
-        showStep((isLogin() ? LOGIN_STEPS : REGISTRATION_STEPS) - fromEnd);
+        int codeStep = isLogin() ? LOGIN_STEPS : REGISTRATION_STEPS - 1;
+        showStep(codeStep - fromEnd);
+    }
+
+    /** Étape profil : la dernière de l'inscription. */
+    public void showProfileStep() {
+        showStep(REGISTRATION_STEPS);
     }
 
     /** Met à jour le titre et la barre de progression (étape numérotée à partir de 1). */

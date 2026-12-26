@@ -33,7 +33,9 @@ public class RegistrationResultFragment extends Fragment {
         ((TextView) view.findViewById(R.id.text_result_title)).setText(account.nickname.isEmpty()
                 ? getString(R.string.result_title)
                 : getString(R.string.result_title_name, account.nickname));
-        ((TextView) view.findViewById(R.id.text_result_id)).setText(account.pseudonym);
+        // Identifiant pseudonyme enregistré dans la base (users.user_pid).
+        ((TextView) view.findViewById(R.id.text_result_id)).setText(
+                account.getUserPid() != null ? account.getUserPid() : account.pseudonym);
 
         showChoice(view, R.id.text_choice_service, account, ConsentType.SERVICE);
         showChoice(view, R.id.text_choice_health, account, ConsentType.HEALTH_DATA);

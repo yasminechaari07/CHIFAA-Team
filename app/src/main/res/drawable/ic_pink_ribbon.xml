@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Ruban rose : symbole de la lutte contre le cancer du sein.
+    Une boucle en haut, deux pans qui se croisent puis descendent en s'écartant.
+    Le pan arrière (foncé) est dessiné d'abord, le pan avant (clair) passe par-dessus au croisement.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="100"
+    android:viewportHeight="100">
+
+    <!-- Pan arrière : moitié gauche de la boucle, puis descente vers la droite. -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M50,7 C31,7 27,31 42,49 L71,91"
+        android:strokeWidth="13"
+        android:strokeColor="@color/ribbon_pink_dark"
+        android:strokeLineCap="butt"
+        android:strokeLineJoin="round" />
+
+    <!-- Pan avant : moitié droite de la boucle, puis descente vers la gauche. -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M29,91 L58,49 C73,31 69,7 50,7"
+        android:strokeWidth="13"
+        android:strokeColor="@color/ribbon_pink"
+        android:strokeLineCap="butt"
+        android:strokeLineJoin="round" />
+</vector>

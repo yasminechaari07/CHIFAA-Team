@@ -2,9 +2,14 @@ package com.example.projet_chifaa.registration;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertSame;
 import static org.junit.Assert.assertThrows;
 import static org.junit.Assert.assertTrue;
 
+import com.example.projet_chifaa.profile.AgeBand;
+import com.example.projet_chifaa.profile.Governorate;
+import com.example.projet_chifaa.profile.PreferredLanguage;
+import com.example.projet_chifaa.profile.UserProfile;
 import com.example.projet_chifaa.session.DemoAccount;
 
 import org.junit.Before;
@@ -13,12 +18,16 @@ import org.junit.Test;
 /** Vérifie que les consentements sont indépendants et jamais accordés d'office. */
 public class RegistrationConsentTest {
 
+    private static final UserProfile PROFILE = new UserProfile(AgeBand.FROM_40_TO_49,
+            Governorate.SOUSSE, PreferredLanguage.DARIJA);
+
     private RegistrationViewModel viewModel;
 
     @Before
     public void setUp() {
         viewModel = new RegistrationViewModel();
         viewModel.setAdult(true);
+        viewModel.setProfile(PROFILE);
     }
 
     private void answer(ConsentStatus service, ConsentStatus health, ConsentStatus survey) {
@@ -71,5 +80,13 @@ public class RegistrationConsentTest {
         assertTrue(account.hasConsent(ConsentType.SERVICE));
         assertFalse(account.hasConsent(ConsentType.HEALTH_DATA));
         assertFalse(account.hasConsent(ConsentType.SURVEY));
+        assertSame(PROFILE, account.getProfile());
+    }
+
+    @Test
+    public void profileMustBeFilledBeforeTheAccountIsCreated() {
+        answer(ConsentStatus.ACCEPTED, ConsentStatus.ACCEPTED, ConsentStatus.ACCEPTED);
+        viewModel.setProfile(null);
+        assertThrows(IllegalStateException.class, () -> viewModel.createAccount());
     }
 }

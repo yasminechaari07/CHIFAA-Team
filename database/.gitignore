@@ -1,8 +1,0 @@
-# Secrets locaux
-.env
-
-# Python (seed)
-__pycache__/
-*.pyc
-.venv/
-venv/

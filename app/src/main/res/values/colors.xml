@@ -13,6 +13,11 @@
     <color name="pink_pale">#FFFFB1CB</color>
     <color name="pink_background">#FFFFF6F9</color>
     <color name="pink_ink">#FF3F0B22</color>
+
+    <!-- Ruban rose, symbole de la lutte contre le cancer du sein : pan avant clair, pan arrière foncé. -->
+    <color name="ribbon_pink">#FFEC6A9C</color>
+    <color name="ribbon_pink_dark">#FFB93A6B</color>
+    <color name="launcher_background">#FFFCE1EB</color>
     <color name="text_primary">#FF2B2230</color>
     <color name="text_secondary">#FF5F5266</color>
     <color name="outline">#FF85768C</color>

@@ -78,7 +78,7 @@
     <string name="phone_title">Votre numéro de téléphone</string>
     <string name="phone_subtitle_register">Il servira uniquement à vous connecter.</string>
     <string name="phone_subtitle_login">Saisissez le numéro utilisé à l\'inscription.</string>
-    <string name="phone_demo_notice">Démonstration : saisissez un numéro fictif. Aucun SMS ne sera envoyé.</string>
+    <string name="phone_demo_notice">Démonstration : saisissez un numéro fictif. Le code arrive par SMS sur l\'émulateur, jamais sur ce numéro.</string>
     <string name="label_phone">Numéro de téléphone</string>
     <string name="label_nickname">Prénom ou surnom (facultatif)</string>
     <string name="helper_nickname">Pour vous saluer. Vous pouvez laisser ce champ vide.</string>
@@ -94,6 +94,10 @@
     <string name="error_name">Utilisez seulement des lettres, espaces, tirets ou apostrophes.</string>
     <string name="error_phone">Numéro invalide : 8 à 15 chiffres, avec un + si besoin.</string>
     <string name="error_code">Ce code n\'est pas le bon. Vérifiez-le et réessayez.</string>
+    <string name="code_sent_notice">Un code à 6 chiffres vient d\'être envoyé par SMS. Il est valable 5 minutes.</string>
+    <string name="error_code_expired">Ce code a expiré. Revenez en arrière pour en recevoir un nouveau.</string>
+    <string name="error_code_too_many_attempts">Trop d\'essais. Revenez en arrière pour recevoir un nouveau code.</string>
+    <string name="error_verification_expired">La vérification du numéro a expiré. Revenez à l\'étape du téléphone pour recevoir un nouveau code.</string>
 
     <!-- M1 : arrêt du parcours. Aucun numéro ici : il doit être fourni par l'équipe CHIFAA. -->
     <string name="stop_age_title">CHIFAA est réservée aux adultes</string>
@@ -139,6 +143,10 @@
     <string name="error_choice_required">Choisissez une réponse.</string>
     <string name="action_save">Enregistrer</string>
     <string name="profile_saved">Votre profil est à jour.</string>
+    <string name="progress_saving">Enregistrement en cours…</string>
+    <string name="error_api_unreachable">Impossible de joindre le serveur CHIFAA. Vérifiez la connexion, puis réessayez.</string>
+    <string name="error_local_network_denied">Sans l\'accès au réseau local, l\'application ne peut pas joindre le serveur de test. Appuyez de nouveau sur « Recevoir un code » pour l\'autoriser.</string>
+    <string name="error_phone_already_registered">Ce numéro a déjà un compte. Utilisez « J\'ai déjà un compte » pour vous connecter.</string>
     <string name="unsaved_title">Quitter sans enregistrer ?</string>
     <string name="unsaved_message">Vos modifications seront perdues.</string>
     <string name="action_keep_editing">Continuer à modifier</string>

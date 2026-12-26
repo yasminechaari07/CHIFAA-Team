@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ajouts à la version debug uniquement (fusionnés avec src/main/AndroidManifest.xml). -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!--
+        Android 17 (SDK 37) bloque l'accès au réseau local sans cette permission.
+        Le backend de développement est sur le PC, joint depuis l'émulateur par 10.0.2.2 :
+        c'est une adresse locale. La version release (serveur distant) n'en a pas besoin.
+    -->
+    <uses-permission android:name="android.permission.ACCESS_LOCAL_NETWORK" />
+</manifest>

@@ -160,5 +160,16 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/space_large"
             android:text="@string/action_save" />
+
+        <!-- Visible pendant l'envoi au serveur (création du compte ou enregistrement). -->
+        <com.google.android.material.progressindicator.LinearProgressIndicator
+            android:id="@+id/progress_save"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_small"
+            android:contentDescription="@string/progress_saving"
+            android:indeterminate="true"
+            android:visibility="gone"
+            app:trackCornerRadius="4dp" />
     </LinearLayout>
 </androidx.core.widget.NestedScrollView>

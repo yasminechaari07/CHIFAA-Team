@@ -31,11 +31,20 @@ public class RegistrationViewModel extends ViewModel {
     private String phone = "";
     private String demoCode;
     private String accessToken;
+    private String verificationToken;
+    /** Profil saisi pendant l'inscription ; null tant que l'étape profil n'est pas validée. */
+    @Nullable
+    private UserProfile profile;
 
     void setPhone(String phone) { this.phone = phone; }
-    String getPhone() { return phone; }
+    /** Numéro au format international (+216...). */
+    public String getPhone() { return phone; }
+    public String getNickname() { return nickname; }
     void setDemoCode(String demoCode) { this.demoCode = demoCode; }
     String getDemoCode() { return demoCode; }
+    /** Jeton reçu quand le code SMS est validé ; exigé par le serveur pour créer le compte. */
+    void setVerificationToken(String verificationToken) { this.verificationToken = verificationToken; }
+    public String getVerificationToken() { return verificationToken; }
     void setAccessToken(String accessToken) { this.accessToken = accessToken; }
     String getAccessToken() { return accessToken; }
 
@@ -73,6 +82,15 @@ public class RegistrationViewModel extends ViewModel {
         consents.put(type, status);
     }
 
+    @Nullable
+    public UserProfile getProfile() {
+        return profile;
+    }
+
+    public void setProfile(UserProfile profile) {
+        this.profile = profile;
+    }
+
     public void setNickname(String nickname) {
         this.nickname = nickname.trim();
     }
@@ -92,7 +110,12 @@ public class RegistrationViewModel extends ViewModel {
         if (consents.get(ConsentType.SERVICE) != ConsentStatus.ACCEPTED) {
             throw new IllegalStateException("Compte impossible sans accord pour le service");
         }
-        return new DemoAccount(nickname, consents, new HealthRecord());
+        if (profile == null) {
+            throw new IllegalStateException("Profil non rempli");
+        }
+        DemoAccount account = new DemoAccount(nickname, consents, new HealthRecord());
+        account.setProfile(profile);
+        return account;
     }
 
     /** Compte fictif utilisé pour la connexion : consentements donnés, profil et santé remplis. */

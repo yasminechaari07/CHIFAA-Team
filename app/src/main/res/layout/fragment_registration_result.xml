@@ -19,9 +19,8 @@
             android:layout_gravity="center_horizontal"
             android:background="@drawable/bg_icon_circle"
             android:importantForAccessibility="no"
-            android:padding="24dp"
-            android:src="@drawable/ic_heart"
-            app:tint="?attr/colorSecondary" />
+            android:padding="14dp"
+            android:src="@drawable/ic_pink_ribbon" />
 
         <TextView
             android:id="@+id/text_result_title"

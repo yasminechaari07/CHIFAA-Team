@@ -76,7 +76,7 @@
     <string name="phone_title">رقم هاتفك</string>
     <string name="phone_subtitle_register">سيُستعمل فقط لتسجيل دخولك.</string>
     <string name="phone_subtitle_login">أدخلي الرقم الذي استعملته عند التسجيل.</string>
-    <string name="phone_demo_notice">نسخة تجريبية: أدخلي رقمًا وهميًا. لن تُرسل أي رسالة قصيرة.</string>
+    <string name="phone_demo_notice">نسخة تجريبية: أدخلي رقمًا وهميًا. يصل الرمز في رسالة قصيرة إلى المحاكي، وليس إلى هذا الرقم.</string>
     <string name="label_phone">رقم الهاتف</string>
     <string name="label_nickname">الاسم أو الكنية (اختياري)</string>
     <string name="helper_nickname">لنرحّب بك. يمكنك ترك هذه الخانة فارغة.</string>
@@ -92,6 +92,10 @@
     <string name="error_name">استعملي الحروف والمسافات والشرطات والفواصل العليا فقط.</string>
     <string name="error_phone">رقم غير صالح: من 8 إلى 15 رقمًا، مع علامة + عند الحاجة.</string>
     <string name="error_code">هذا الرمز غير صحيح. تحقّقي منه وحاولي من جديد.</string>
+    <string name="code_sent_notice">أُرسل إليكِ رمز من 6 أرقام في رسالة قصيرة. صالح لمدة 5 دقائق.</string>
+    <string name="error_code_expired">انتهت صلاحية هذا الرمز. ارجعي إلى الخلف لتلقي رمز جديد.</string>
+    <string name="error_code_too_many_attempts">محاولات كثيرة جدًا. ارجعي إلى الخلف لتلقي رمز جديد.</string>
+    <string name="error_verification_expired">انتهت صلاحية التحقق من الرقم. ارجعي إلى خطوة الهاتف لتلقي رمز جديد.</string>
 
     <!-- M1 : arrêt du parcours. Aucun numéro ici : il doit être fourni par l'équipe CHIFAA. -->
     <string name="stop_age_title">تطبيق شفاء مخصّص للبالغات</string>
@@ -133,6 +137,10 @@
     <string name="error_choice_required">اختاري إجابة.</string>
     <string name="action_save">حفظ</string>
     <string name="profile_saved">تم تحديث ملفك الشخصي.</string>
+    <string name="progress_saving">جارٍ الحفظ…</string>
+    <string name="error_api_unreachable">تعذّر الاتصال بخادم شفاء. تحقّقي من الاتصال ثم أعيدي المحاولة.</string>
+    <string name="error_local_network_denied">بدون الوصول إلى الشبكة المحلية، لا يمكن للتطبيق الاتصال بخادم الاختبار. اضغطي مجددًا على « الحصول على رمز » للسماح بذلك.</string>
+    <string name="error_phone_already_registered">لهذا الرقم حساب من قبل. استعملي « لديّ حساب » لتسجيل الدخول.</string>
     <string name="unsaved_title">المغادرة دون حفظ؟</string>
     <string name="unsaved_message">ستفقدين التغييرات التي قمت بها.</string>
     <string name="action_keep_editing">مواصلة التعديل</string>
