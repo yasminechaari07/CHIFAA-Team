@@ -46,7 +46,7 @@ public class IdentityCrypto {
         this.hmacKey = new SecretKeySpec(hmac, "HmacSHA256");
     }
 
-    private static byte[] decodeKey(String base64, String name) {
+    static byte[] decodeKey(String base64, String name) {
         byte[] key;
         try {
             key = Base64.getDecoder().decode(base64.trim());

@@ -1,6 +1,7 @@
 package tn.chifaa.api.repository;
 
 import java.util.List;
+import java.util.Optional;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
@@ -14,4 +15,11 @@ public interface ConsentRepository extends JpaRepository<Consent, String> {
     String findMaxConsentId();
 
     List<Consent> findByUserUserPid(String userPid);
+
+    /** Du plus ancien au plus récent. */
+    List<Consent> findByUserUserPidOrderByGivenAtAscConsentIdAsc(String userPid);
+
+    /** Consentement le plus récent pour une finalité. */
+    Optional<Consent> findFirstByUserUserPidAndConsentPurposeOrderByGivenAtDescConsentIdDesc(
+            String userPid, String consentPurpose);
 }
