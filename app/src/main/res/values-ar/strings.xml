@@ -93,6 +93,7 @@
     <string name="error_phone">رقم غير صالح: من 8 إلى 15 رقمًا، مع علامة + عند الحاجة.</string>
     <string name="error_code">هذا الرمز غير صحيح. تحقّقي منه وحاولي من جديد.</string>
     <string name="code_sent_notice">أُرسل إليكِ رمز من 6 أرقام في رسالة قصيرة. صالح لمدة 5 دقائق.</string>
+    <string name="error_no_account">لا يوجد حساب لهذا الرقم. ارجعي إلى شاشة الترحيب لإنشاء حساب.</string>
     <string name="error_code_expired">انتهت صلاحية هذا الرمز. ارجعي إلى الخلف لتلقي رمز جديد.</string>
     <string name="error_code_too_many_attempts">محاولات كثيرة جدًا. ارجعي إلى الخلف لتلقي رمز جديد.</string>
     <string name="error_verification_expired">انتهت صلاحية التحقق من الرقم. ارجعي إلى خطوة الهاتف لتلقي رمز جديد.</string>
@@ -138,6 +139,10 @@
     <string name="action_save">حفظ</string>
     <string name="profile_saved">تم تحديث ملفك الشخصي.</string>
     <string name="progress_saving">جارٍ الحفظ…</string>
+    <string name="progress_loading">جارٍ التحميل…</string>
+    <string name="action_retry">إعادة المحاولة</string>
+    <string name="error_session_expired">انتهت صلاحية جلستك. سجّلي الخروج ثم سجّلي الدخول من جديد.</string>
+    <string name="error_health_consent">موافقتك على استعمال البيانات الصحية لم تعد سارية: هذا الفضاء مغلق.</string>
     <string name="error_api_unreachable">تعذّر الاتصال بخادم شفاء. تحقّقي من الاتصال ثم أعيدي المحاولة.</string>
     <string name="error_local_network_denied">بدون الوصول إلى الشبكة المحلية، لا يمكن للتطبيق الاتصال بخادم الاختبار. اضغطي مجددًا على « الحصول على رمز » للسماح بذلك.</string>
     <string name="error_phone_already_registered">لهذا الرقم حساب من قبل. استعملي « لديّ حساب » لتسجيل الدخول.</string>
@@ -281,6 +286,7 @@
     <string name="action_clear_filters">عرض كل البطاقات</string>
     <string name="sheet_title">بطاقة</string>
     <string name="sheet_info">%1$s · %2$s</string>
+    <string name="offline_copies">لا يوجد اتصال: هذا ما هو محفوظ على هذا الهاتف.</string>
     <string name="sheet_offline">متاحة دون اتصال</string>
     <string name="sheet_fictional_notice">محتوى وهمي – غير مصادق عليه. هذه البطاقة للعرض التجريبي ولا تعوّض رأي الطبيب.</string>
     <string name="sheet_about_heading">حول هذه البطاقة</string>
@@ -288,8 +294,10 @@
     <string name="sheet_review_date">تاريخ المراجعة</string>
     <string name="sheet_expiry_date">المراجعة القادمة قبل</string>
     <string name="sheet_evidence">مستوى الدليل</string>
+    <string name="not_specified">غير محدّد</string>
+    <string name="error_sheet_unavailable">هذه البطاقة لم تعد متاحة.</string>
     <string name="sheet_reference_heading">المرجع</string>
-    <string name="sheet_reference">%1$s · %2$s · %3$s</string>
+    <string name="sheet_reference">%1$s · %2$s</string>
     <string name="about_title">حول شفاء</string>
     <string name="about_intro">يرافق تطبيق شفاء النساء المصابات بسرطان الثدي.</string>
     <string name="about_content_heading">ما الذي يتضمنه المشروع</string>
@@ -308,5 +316,54 @@
         <item quantity="few">%1$d بطاقات</item>
         <item quantity="many">%1$d بطاقة</item>
         <item quantity="other">%1$d بطاقة</item>
+    </plurals>
+
+    <!-- M5 : compagnon. Textes À RELIRE. -->
+    <string name="chat_privacy_reminder">لا تكتبي معلومات شخصية (الاسم، الهاتف، العنوان).</string>
+    <string name="chat_history_title">محادثاتي</string>
+    <string name="chat_history_empty">لا توجد محادثات حاليًا.</string>
+    <string name="action_new_chat">محادثة جديدة</string>
+    <string name="chat_hint">اكتبي رسالتكِ</string>
+    <string name="action_send">إرسال</string>
+    <string name="action_open_sheet">فتح البطاقة</string>
+    <string name="action_open_directory">فتح الدليل</string>
+    <string name="chat_rating_question">هل ساعدتكِ هذه الإجابة؟ قيّميها من 1 إلى 5.</string>
+    <string name="chat_rating_saved">تم حفظ تقييمكِ.</string>
+
+    <!-- M6 : annuaire. Types de service PROVISOIRES (AT-032). -->
+    <string name="service_title">الخدمة</string>
+    <string name="filter_all_governorates">كل الولايات</string>
+    <string name="filter_service_type">نوع الخدمة</string>
+    <string name="directory_empty">لا توجد خدمة تطابق هذا الاختيار.</string>
+    <string name="action_all_services">عرض كل الخدمات</string>
+    <string name="directory_offline">لا يوجد اتصال: هذا الدليل محفوظ بتاريخ %1$s.</string>
+    <string name="error_service_unavailable">لم تعد هذه الخدمة في الدليل.</string>
+    <string name="service_address">العنوان</string>
+    <string name="service_phone">الهاتف</string>
+    <string name="service_languages">اللغات</string>
+    <string name="service_cost">التكلفة</string>
+    <string name="service_verified_date">آخر تحقّق</string>
+    <string name="action_call">اتصال</string>
+    <string name="call_notice">تُفتح لوحة الاتصال مع الرقم. لا تبدأ المكالمة تلقائيًا.</string>
+    <string name="error_no_dialer">لا يمكن إجراء مكالمة من هذا الجهاز.</string>
+    <string name="cost_free">مجاني</string>
+    <string name="cost_covered">تتكفّل به CNAM</string>
+    <string name="cost_paid">بمقابل</string>
+    <string name="service_oncology">علاج الأورام</string>
+    <string name="service_psychology">دعم نفسي</string>
+    <string name="service_legal">مساعدة قانونية</string>
+    <string name="service_fertility">الخصوبة</string>
+    <string name="service_financial">مساعدة مالية</string>
+    <string name="service_peers">دعم بين النظيرات</string>
+    <string name="service_prostheses">أطراف اصطناعية وشعر مستعار</string>
+    <string name="service_transport">النقل</string>
+    <string name="service_cnam">مساعدة CNAM</string>
+    <plurals name="service_count" tools:ignore="ImpliedQuantity">
+        <item quantity="zero">لا توجد خدمات</item>
+        <item quantity="one">خدمة واحدة</item>
+        <item quantity="two">خدمتان</item>
+        <item quantity="few">%1$d خدمات</item>
+        <item quantity="many">%1$d خدمة</item>
+        <item quantity="other">%1$d خدمة</item>
     </plurals>
 </resources>

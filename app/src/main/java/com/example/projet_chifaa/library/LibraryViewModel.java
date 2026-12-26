@@ -5,12 +5,15 @@ import androidx.lifecycle.ViewModel;
 
 import com.example.projet_chifaa.ui.TextSearch;
 
+import java.util.Collections;
 import java.util.List;
 import java.util.stream.Collectors;
 
 /** Recherche et filtres. Ils restent en place quand on change d'onglet. */
 public class LibraryViewModel extends ViewModel {
 
+    /** Fiches reçues du serveur pour la recherche et les filtres choisis. */
+    List<Sheet> sheets = Collections.emptyList();
     String query = "";
     /** null = tous les sujets. */
     @Nullable
@@ -43,8 +46,9 @@ public class LibraryViewModel extends ViewModel {
         chooseLanguage(null);
     }
 
-    List<Sheet> filter(List<Sheet> sheets) {
-        return sheets.stream()
+    /** Sans réseau : la recherche et les filtres s'appliquent aux copies du téléphone. */
+    List<Sheet> filterOffline(List<Sheet> copies) {
+        return copies.stream()
                 .filter(sheet -> topic == null || sheet.topic == topic)
                 .filter(sheet -> language == null || sheet.language == language)
                 .filter(sheet -> TextSearch.matches(query, sheet.title + " " + sheet.text))

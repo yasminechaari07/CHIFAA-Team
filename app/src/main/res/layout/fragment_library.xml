@@ -77,6 +77,16 @@
                 app:singleSelection="true" />
         </HorizontalScrollView>
 
+        <com.google.android.material.progressindicator.LinearProgressIndicator
+            android:id="@+id/progress_library"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_small"
+            android:contentDescription="@string/progress_loading"
+            android:indeterminate="true"
+            android:visibility="gone"
+            app:trackCornerRadius="4dp" />
+
         <TextView
             android:id="@+id/text_result_count"
             android:layout_marginTop="@dimen/space_medium"

@@ -11,11 +11,17 @@ import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 
 import com.example.projet_chifaa.R;
+import com.example.projet_chifaa.api.ApiErrors;
+import com.example.projet_chifaa.api.ChifaaApi;
 import com.example.projet_chifaa.navigation.Destination;
 import com.example.projet_chifaa.navigation.DetailActivity;
 import com.example.projet_chifaa.session.DemoAccount;
 import com.example.projet_chifaa.session.DemoSession;
 import com.example.projet_chifaa.ui.Dates;
+import com.google.android.material.snackbar.Snackbar;
+
+import org.json.JSONArray;
+import org.json.JSONException;
 
 import java.util.List;
 import java.util.stream.Collectors;
@@ -43,8 +49,26 @@ public class CheckinHistoryFragment extends Fragment {
         // Ici plutôt que dans onViewCreated : un bilan a pu être ajouté entre-temps.
         DemoAccount account = DemoSession.getAccount();
         if (account != null) {
-            show(account.getHealth().getCheckins());
+            load(account);
         }
+    }
+
+    private void load(DemoAccount account) {
+        View progress = requireView().findViewById(R.id.progress_history);
+        progress.setVisibility(View.VISIBLE);
+        ChifaaApi.loadCheckins(account.getAccessToken(), (json, error) -> {
+            if (getView() == null) return;
+            progress.setVisibility(View.GONE);
+            if (error != null) {
+                Snackbar.make(requireView(), ApiErrors.messageOf(error),
+                                Snackbar.LENGTH_INDEFINITE)
+                        .setAction(R.string.action_retry, v -> load(account)).show();
+                return;
+            }
+            try {
+                show(Checkin.listFromJson(new JSONArray(json)));
+            } catch (JSONException exception) { throw new IllegalStateException(exception); }
+        });
     }
 
     private void show(List<Checkin> checkins) {

@@ -3,10 +3,10 @@ package com.example.projet_chifaa.profile;
 import androidx.annotation.StringRes;
 
 import com.example.projet_chifaa.R;
-import com.example.projet_chifaa.ui.Choice;
+import com.example.projet_chifaa.ui.ApiChoice;
 
 /** Les 24 gouvernorats, dans l'ordre des codes ISO 3166-2:TN. */
-public enum Governorate implements Choice {
+public enum Governorate implements ApiChoice {
     TUNIS(R.string.governorate_tunis, "TN-11"),
     ARIANA(R.string.governorate_ariana, "TN-12"),
     BEN_AROUS(R.string.governorate_ben_arous, "TN-13"),
@@ -46,5 +46,10 @@ public enum Governorate implements Choice {
     @Override
     public int getLabelRes() {
         return labelRes;
+    }
+
+    @Override
+    public String getApiCode() {
+        return apiCode;
     }
 }

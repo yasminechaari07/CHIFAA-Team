@@ -20,7 +20,6 @@ import androidx.test.ext.junit.runners.AndroidJUnit4;
 
 import com.example.projet_chifaa.AppTest;
 import com.example.projet_chifaa.R;
-import com.example.projet_chifaa.health.HealthRecord;
 import com.example.projet_chifaa.registration.ConsentStatus;
 import com.example.projet_chifaa.registration.ConsentType;
 import com.example.projet_chifaa.session.DemoAccount;
@@ -58,7 +57,7 @@ public class ProfileTest extends AppTest {
     public void newProfileNeedsEveryAnswer() {
         login();
         DemoAccount account = new DemoAccount("",
-                new EnumMap<ConsentType, ConsentStatus>(ConsentType.class), new HealthRecord());
+                new EnumMap<ConsentType, ConsentStatus>(ConsentType.class));
         DemoSession.open(account);
         tap(R.id.action_profile);
         tap(R.id.button_save_profile);

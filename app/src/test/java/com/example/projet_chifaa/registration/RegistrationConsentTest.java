@@ -15,6 +15,8 @@ import com.example.projet_chifaa.session.DemoAccount;
 import org.junit.Before;
 import org.junit.Test;
 
+import java.util.Collections;
+
 /** Vérifie que les consentements sont indépendants et jamais accordés d'office. */
 public class RegistrationConsentTest {
 
@@ -88,5 +90,17 @@ public class RegistrationConsentTest {
         answer(ConsentStatus.ACCEPTED, ConsentStatus.ACCEPTED, ConsentStatus.ACCEPTED);
         viewModel.setProfile(null);
         assertThrows(IllegalStateException.class, () -> viewModel.createAccount());
+    }
+
+    @Test
+    public void loggedInAccountOnlyHasTheConsentsSentByTheServer() {
+        DemoAccount account = RegistrationViewModel.existingAccount("pid-fictif", "jeton-fictif",
+                "40\u201349", "TN-51", "Darija", Collections.singletonList("Service use"));
+        assertEquals("pid-fictif", account.getUserPid());
+        assertEquals("jeton-fictif", account.getAccessToken());
+        assertTrue(account.hasConsent(ConsentType.SERVICE));
+        assertFalse(account.hasConsent(ConsentType.HEALTH_DATA));
+        assertFalse(account.hasConsent(ConsentType.SURVEY));
+        assertEquals(Governorate.SOUSSE, account.getProfile().governorate);
     }
 }

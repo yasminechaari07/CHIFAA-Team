@@ -111,10 +111,8 @@ public class RegistrationFlowTest extends AppTest {
     @Test
     public void loginThenTabsMenuAndBack() {
         login();
-        for (int tab : new int[]{R.id.nav_companion, R.id.nav_directory}) {
-            onView(withId(tab)).perform(click());
-            onView(withId(R.id.text_coming_soon_title)).check(matches(isDisplayed()));
-        }
+        onView(withId(R.id.nav_directory)).perform(click());
+        onView(withId(R.id.input_filter_governorate)).check(matches(isDisplayed()));
         pressBack();
         onView(withId(R.id.text_greeting)).check(matches(isDisplayed()));
         onView(withId(R.id.action_profile)).perform(click());

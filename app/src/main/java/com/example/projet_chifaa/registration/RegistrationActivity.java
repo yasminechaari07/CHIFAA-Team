@@ -95,14 +95,8 @@ public class RegistrationActivity extends AppCompatActivity {
     }
 
     void onCodeConfirmed() {
-        hideKeyboard();
-        if (isLogin()) {
-            DemoSession.open(RegistrationViewModel.existingAccount());
-            HomeActivity.open(this);
-        } else {
-            // Le compte n'est créé qu'après la saisie du profil.
-            openStep(ProfileFragment.forRegistration());
-        }
+        // Le compte n'est créé qu'après la saisie du profil.
+        openStep(ProfileFragment.forRegistration());
     }
 
     /** Appelé par l'étape profil, une fois le compte créé dans la base. */
@@ -111,10 +105,8 @@ public class RegistrationActivity extends AppCompatActivity {
         replaceAll(new RegistrationResultFragment());
     }
 
-    void onCodeConfirmed(String accessToken) {
-        viewModel.setAccessToken(accessToken);
-        DemoAccount account = RegistrationViewModel.existingAccount();
-        account.setAccessToken(accessToken);
+    /** Connexion : le compte vient du serveur. */
+    void onLoggedIn(DemoAccount account) {
         DemoSession.open(account);
         hideKeyboard();
         HomeActivity.open(this);

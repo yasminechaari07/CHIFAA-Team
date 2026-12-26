@@ -25,6 +25,9 @@ import com.google.android.material.snackbar.Snackbar;
 import com.google.android.material.textfield.MaterialAutoCompleteTextView;
 import com.google.android.material.textfield.TextInputLayout;
 
+import org.json.JSONException;
+import org.json.JSONObject;
+
 import java.text.Collator;
 import java.util.Arrays;
 import java.util.Comparator;
@@ -172,7 +175,7 @@ public class ProfileFragment extends Fragment {
                 account.getProfile(), ConsentType.TEXT_VERSION,
                 account.hasConsent(ConsentType.SERVICE),
                 account.hasConsent(ConsentType.HEALTH_DATA),
-                account.hasConsent(ConsentType.SURVEY), (userPid, error) -> {
+                account.hasConsent(ConsentType.SURVEY), (json, error) -> {
             if (!isAdded()) return;
             setSaving(false);
             if (error != null) {
@@ -183,7 +186,11 @@ public class ProfileFragment extends Fragment {
                         : R.string.error_api_unreachable, Snackbar.LENGTH_LONG).show();
                 return;
             }
-            account.setUserPid(userPid);
+            try {
+                JSONObject response = new JSONObject(json);
+                account.setUserPid(response.getString("userPid"));
+                account.setAccessToken(response.getString("accessToken"));
+            } catch (JSONException exception) { throw new IllegalStateException(exception); }
             ((RegistrationActivity) requireActivity()).onAccountCreated(account);
         });
     }

@@ -11,7 +11,15 @@ import androidx.fragment.app.Fragment;
 
 import com.example.projet_chifaa.R;
 import com.example.projet_chifaa.api.ChifaaApi;
+import com.example.projet_chifaa.session.DemoAccount;
 import com.google.android.material.textfield.TextInputLayout;
+
+import org.json.JSONArray;
+import org.json.JSONException;
+import org.json.JSONObject;
+
+import java.util.ArrayList;
+import java.util.List;
 
 /** Code de vérification. Aucun SMS n'est envoyé : le code est affiché à l'écran. */
 public class CodeFragment extends Fragment {
@@ -54,23 +62,53 @@ public class CodeFragment extends Fragment {
                 verifyForRegistration(activity);
                 return;
             }
-            submitting = true;
-            View button = requireView().findViewById(R.id.button_confirm_code);
-            button.setEnabled(false);
-            RegistrationViewModel model = new androidx.lifecycle.ViewModelProvider(requireActivity())
-                    .get(RegistrationViewModel.class);
-            ChifaaApi.login(model.getPhone(), FormFields.text(codeLayout), (token, error) -> {
-                submitting = false;
+            login(activity);
+        }
+    }
+
+    /** Connexion : code vérifié, puis lecture du compte avec le jeton reçu. */
+    private void login(RegistrationActivity activity) {
+        setSubmitting(true);
+        RegistrationViewModel model = new androidx.lifecycle.ViewModelProvider(requireActivity())
+                .get(RegistrationViewModel.class);
+        String code = RegistrationValidator.normalizeNumber(FormFields.text(codeLayout));
+        ChifaaApi.login(model.getPhone(), code, (token, error) -> {
+            if (!isAdded()) return;
+            if (error != null) {
+                setSubmitting(false);
+                int status = ChifaaApi.statusOf(error);
+                codeLayout.setError(getString(status == 404
+                        ? R.string.error_no_account : codeErrorMessage(status)));
+                return;
+            }
+            ChifaaApi.loadAccount(token, (json, accountError) -> {
                 if (!isAdded()) return;
-                button.setEnabled(true);
-                if (error != null) {
-                    codeLayout.setError(error);
+                setSubmitting(false);
+                if (accountError != null) {
+                    codeLayout.setError(getString(R.string.error_api_unreachable));
                     return;
                 }
-                model.setAccessToken(token);
-                activity.onCodeConfirmed(token);
+                activity.onLoggedIn(readAccount(token, json));
             });
-        }
+        });
+    }
+
+    private void setSubmitting(boolean value) {
+        submitting = value;
+        requireView().findViewById(R.id.button_confirm_code).setEnabled(!value);
+    }
+
+    private static DemoAccount readAccount(String token, String json) {
+        try {
+            JSONObject response = new JSONObject(json);
+            JSONObject user = response.getJSONObject("user");
+            JSONArray purposes = response.getJSONArray("consentPurposes");
+            List<String> given = new ArrayList<>();
+            for (int i = 0; i < purposes.length(); i++) given.add(purposes.getString(i));
+            return RegistrationViewModel.existingAccount(user.getString("userPid"), token,
+                    user.getString("ageBand"), user.getString("governorate"),
+                    user.getString("preferredLanguage"), given);
+        } catch (JSONException exception) { throw new IllegalStateException(exception); }
     }
 
     /** Inscription : le serveur vérifie le code et renvoie un jeton pour créer le compte. */

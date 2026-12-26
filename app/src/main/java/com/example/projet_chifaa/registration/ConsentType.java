@@ -10,15 +10,15 @@ import com.example.projet_chifaa.R;
  * Chacun possède ses propres textes et reçoit sa propre réponse.
  */
 public enum ConsentType {
-    SERVICE(
+    SERVICE("Service use",
             R.string.consent_service_title,
             R.string.consent_service_description,
             R.string.consent_service_refusal),
-    HEALTH_DATA(
+    HEALTH_DATA("Health data",
             R.string.consent_health_title,
             R.string.consent_health_description,
             R.string.consent_health_refusal),
-    SURVEY(
+    SURVEY("Survey",
             R.string.consent_survey_title,
             R.string.consent_survey_description,
             R.string.consent_survey_refusal);
@@ -26,6 +26,8 @@ public enum ConsentType {
     /** Version des textes affichés, à changer dès qu'un texte est modifié. */
     public static final String TEXT_VERSION = "v0.1";
 
+    /** Valeur enregistrée dans la base (colonne consents.consent_purpose). */
+    public final String apiCode;
     @StringRes
     public final int titleRes;
     /** À quoi sert ce consentement. */
@@ -35,7 +37,9 @@ public enum ConsentType {
     @StringRes
     public final int refusalRes;
 
-    ConsentType(@StringRes int titleRes, @StringRes int descriptionRes, @StringRes int refusalRes) {
+    ConsentType(String apiCode, @StringRes int titleRes, @StringRes int descriptionRes,
+                @StringRes int refusalRes) {
+        this.apiCode = apiCode;
         this.titleRes = titleRes;
         this.descriptionRes = descriptionRes;
         this.refusalRes = refusalRes;

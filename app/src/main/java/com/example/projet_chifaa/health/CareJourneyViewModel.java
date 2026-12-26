@@ -1,28 +1,33 @@
 package com.example.projet_chifaa.health;
 
+import androidx.annotation.Nullable;
 import androidx.lifecycle.ViewModel;
 
 /** Réponses en cours de modification : elles survivent à une rotation. */
 public class CareJourneyViewModel extends ViewModel {
 
-    /** null tant que le parcours n'a pas été chargé. */
+    /** null tant que le parcours n'a pas été chargé depuis le serveur. */
+    @Nullable
     private CareJourney saved;
+    @Nullable
     private CareJourney draft;
 
-    CareJourney load(HealthRecord record) {
-        if (draft == null) {
-            saved = record.getJourney();
-            draft = saved.copy();
-        }
+    void load(CareJourney fromServer) {
+        saved = fromServer;
+        draft = fromServer.copy();
+    }
+
+    @Nullable
+    CareJourney getDraft() {
         return draft;
     }
 
     boolean hasUnsavedChanges() {
-        return !draft.sameAs(saved);
+        return draft != null && !draft.sameAs(saved);
     }
 
-    void save(HealthRecord record) {
-        record.setJourney(draft);
-        saved = draft.copy();
+    /** À appeler avec les réponses envoyées, une fois acceptées par le serveur. */
+    void markSaved(CareJourney sent) {
+        saved = sent;
     }
 }

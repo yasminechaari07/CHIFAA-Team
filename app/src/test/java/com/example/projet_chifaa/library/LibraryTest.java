@@ -1,48 +1,52 @@
 package com.example.projet_chifaa.library;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
 
 import org.junit.Test;
 
-/** Vérifie ce que la bibliothèque montre, et surtout ce qu'elle cache. */
+import java.time.LocalDate;
+import java.util.List;
+
+/** Lecture des fiches envoyées par le serveur, et choix de la langue. Fiches fictives. */
 public class LibraryTest {
+
+    private static final String LIST = "[{\"contentId\":\"KB-0001\",\"title\":\"Émotions fictives\","
+            + "\"topic\":\"" + SheetTopic.EMOTIONS.getApiCode() + "\",\"language\":\"French\",\"fictional\":true},"
+            + "{\"contentId\":\"KB-0002\",\"title\":\"الخصوبة\",\"topic\":\"INCONNU\","
+            + "\"language\":\"MSA\",\"fictional\":false}]";
 
     private final LibraryViewModel viewModel = new LibraryViewModel();
 
-    private int count() {
-        return viewModel.filter(DemoLibrary.getVisible()).size();
+    @Test
+    public void listIsReadWithItsCodes() throws Exception {
+        List<Sheet> sheets = Sheet.listFromJson(LIST);
+        assertEquals(2, sheets.size());
+        assertEquals("KB-0001", sheets.get(0).id);
+        assertEquals(SheetTopic.EMOTIONS, sheets.get(0).topic);
+        assertEquals(SheetLanguage.FRENCH, sheets.get(0).language);
+        assertTrue(sheets.get(0).fictional);
+        assertNull(sheets.get(1).topic); // Sujet inconnu de l'app : pas d'erreur.
+        assertFalse(sheets.get(1).fictional);
     }
 
     @Test
-    public void draftExpiredAndRetiredSheetsAreHidden() {
-        assertEquals(12, DemoLibrary.getVisible().size());
-        assertTrue(DemoLibrary.getVisible().stream()
-                .noneMatch(s -> s.title.contains("démonstration")));
-        assertNull(DemoLibrary.findVisible("KB-0013"));
-        assertNull(DemoLibrary.findVisible("KB-0014"));
-        assertNull(DemoLibrary.findVisible("KB-0015"));
-    }
+    public void detailIsReadEvenWithoutExpiryDateOrEvidence() throws Exception {
+        String start = "{\"contentId\":\"KB-0001\",\"title\":\"Titre\",\"contentText\":\"Texte fictif\","
+                + "\"sourceReference\":\"Source fictive\",\"reviewDate\":\"2026-01-05\",";
+        Sheet full = Sheet.fromJson(start + "\"expiryDate\":\"2027-01-05\",\"evidenceLevel\":\"Expert opinion\"}");
+        assertEquals("Texte fictif", full.text);
+        assertEquals("Source fictive", full.source);
+        assertEquals(LocalDate.of(2026, 1, 5), full.reviewDate);
+        assertEquals(LocalDate.of(2027, 1, 5), full.expiryDate);
+        assertEquals(EvidenceLevel.EXPERT_OPINION, full.evidence);
+        assertTrue(full.fictional); // Marquage absent : fictive par prudence.
 
-    @Test
-    public void filtersCombine() {
-        viewModel.topic = SheetTopic.FERTILITY;
-        assertEquals(3, count());
-        viewModel.chooseLanguage(SheetLanguage.STANDARD_ARABIC);
-        assertEquals(1, count());
-        viewModel.clear();
-        assertEquals(12, count());
-    }
-
-    @Test
-    public void searchIgnoresAccentsAndArabicVowels() {
-        viewModel.query = "EMOTIONS colere";
-        assertEquals(1, count());
-        viewModel.query = "الخصوبه";
-        assertEquals(1, count());
-        viewModel.query = "introuvable";
-        assertEquals(0, count());
+        Sheet partial = Sheet.fromJson(start + "\"expiryDate\":null,\"evidenceLevel\":null}");
+        assertNull(partial.expiryDate);
+        assertNull(partial.evidence);
     }
 
     @Test

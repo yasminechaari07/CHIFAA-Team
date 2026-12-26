@@ -3,7 +3,10 @@ package com.example.projet_chifaa.ui;
 import java.text.Normalizer;
 import java.util.Locale;
 
-/** Recherche par mots-clés, sans tenir compte des accents ni des voyelles arabes. */
+/**
+ * Recherche par mots-clés, sans tenir compte des accents ni des voyelles arabes.
+ * Sert hors ligne ; même règle que TextSearch du serveur.
+ */
 public final class TextSearch {
 
     private TextSearch() {

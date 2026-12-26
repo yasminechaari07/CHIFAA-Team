@@ -10,4 +10,7 @@ import java.util.Set;
 public class CheckinViewModel extends ViewModel {
     LocalDate date = LocalDate.now();
     final Set<SideEffect> effects = EnumSet.noneOf(SideEffect.class);
+    /** Envoi en cours, puis bilan enregistré : évite un doublon après une rotation. */
+    boolean sending;
+    boolean saved;
 }

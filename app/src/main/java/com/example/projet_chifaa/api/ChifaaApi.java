@@ -1,5 +1,6 @@
 package com.example.projet_chifaa.api;
 
+import android.net.Uri;
 import android.os.Handler;
 import android.os.Looper;
 
@@ -63,8 +64,8 @@ public final class ChifaaApi {
     }
 
     /**
-     * Crée le compte en une fois (users, identities, consents). Le callback reçoit le
-     * userPid ; en cas de numéro déjà inscrit, l'erreur vérifie {@link #isConflict}.
+     * Crée le compte en une fois (users, identities, consents). Le callback reçoit la
+     * réponse JSON (userPid, accessToken) ; en cas de numéro déjà inscrit, l'erreur vérifie {@link #isConflict}.
      */
     public static void register(String phone, String verificationToken, String nickname,
                                 UserProfile profile,
@@ -85,7 +86,7 @@ public final class ChifaaApi {
             request.put("healthDataConsent", healthData);
             request.put("surveyConsent", survey);
         } catch (Exception exception) { throw new IllegalStateException(exception); }
-        send("POST", "/api/auth/register", request, callback, "userPid");
+        send("POST", "/api/auth/register", request, callback, null);
     }
 
     /** Code HTTP contenu dans le message d'erreur, ou 0 si le serveur n'a pas répondu. */
@@ -95,11 +96,17 @@ public final class ChifaaApi {
         return matcher.find() ? Integer.parseInt(matcher.group(1)) : 0;
     }
 
+    /** Vrai si le serveur n'a pas répondu du tout : pas de réseau, ou serveur arrêté. */
+    public static boolean isOffline(@Nullable String error) {
+        return error != null && statusOf(error) == 0;
+    }
+
     /** Vrai si le serveur a répondu 409 : ce numéro a déjà un compte. */
     public static boolean isConflict(@Nullable String error) {
         return statusOf(error) == 409;
     }
 
+    /** Connexion : le callback reçoit le jeton du compte existant. */
     public static void login(String phone, String code, Callback callback) {
         JSONObject request = body("phone", phone);
         try { request.put("code", code); } catch (Exception exception) { throw new IllegalStateException(exception); }
@@ -107,14 +114,116 @@ public final class ChifaaApi {
                 "accessToken");
     }
 
-    private static JSONObject body(String key, String value) {
+    /** Compte désigné par le jeton ; le callback reçoit la réponse JSON (user, consentPurposes). */
+    public static void loadAccount(String accessToken, Callback callback) {
+        send("GET", "/api/v1/auth/me", null, accessToken, callback, null);
+    }
+
+    /** « Mon parcours » : réponses enregistrées, en JSON. */
+    public static void loadJourney(String accessToken, Callback callback) {
+        send("GET", "/api/health/journey", null, accessToken, callback, null);
+    }
+
+    public static void saveJourney(String accessToken, JSONObject journey, Callback callback) {
+        send("PUT", "/api/health/journey", journey, accessToken, callback, null);
+    }
+
+    /** Nouveau bilan : date et effets secondaires. */
+    public static void createCheckin(String accessToken, JSONObject checkin, Callback callback) {
+        send("POST", "/api/health/checkins", checkin, accessToken, callback, null);
+    }
+
+    /** Bilans enregistrés, du plus ancien au plus récent (tableau JSON). */
+    public static void loadCheckins(String accessToken, Callback callback) {
+        send("GET", "/api/health/checkins", null, accessToken, callback, null);
+    }
+
+    /** Choix fertilité ; le callback reçoit la réponse JSON (interested : true, false ou null). */
+    public static void loadFertility(String accessToken, Callback callback) {
+        send("GET", "/api/health/fertility", null, accessToken, callback, null);
+    }
+
+    public static void saveFertility(String accessToken, @Nullable Boolean interested, Callback callback) {
+        send("PUT", "/api/health/fertility",
+                body("interested", interested == null ? JSONObject.NULL : interested),
+                accessToken, callback, null);
+    }
+
+    /** Fiches visibles de la bibliothèque (tableau JSON) ; un filtre null est ignoré.
+     * La recherche porte sur le titre et le texte. */
+    public static void loadSheets(String accessToken, @Nullable String topic,
+                                  @Nullable String language, @Nullable String query, Callback callback) {
+        Uri.Builder path = new Uri.Builder().path("/api/library/sheets");
+        if (topic != null) path.appendQueryParameter("topic", topic);
+        if (language != null) path.appendQueryParameter("language", language);
+        if (query != null) path.appendQueryParameter("q", query);
+        send("GET", path.build().toString(), null, accessToken, callback, null);
+    }
+
+    /** Fiche complète, en JSON ; erreur 404 si elle n'est pas ou plus visible. */
+    public static void loadSheet(String accessToken, String contentId, Callback callback) {
+        send("GET", "/api/library/sheets/" + Uri.encode(contentId), null, accessToken, callback, null);
+    }
+
+    /** Services de l'annuaire (tableau JSON) ; un filtre null est ignoré. */
+    public static void loadServices(String accessToken, @Nullable String governorate,
+                                    @Nullable String serviceType, Callback callback) {
+        Uri.Builder path = new Uri.Builder().path("/api/directory/services");
+        if (governorate != null) path.appendQueryParameter("governorate", governorate);
+        if (serviceType != null) path.appendQueryParameter("serviceType", serviceType);
+        send("GET", path.build().toString(), null, accessToken, callback, null);
+    }
+
+    /** Service en JSON ; erreur 404 s'il n'est plus dans l'annuaire. */
+    public static void loadService(String accessToken, String id, Callback callback) {
+        send("GET", "/api/directory/services/" + Uri.encode(id), null, accessToken, callback, null);
+    }
+
+    /** Ouvre une conversation ; le callback reçoit la réponse JSON (sessionId, privacyNotice). */
+    public static void openChat(String accessToken, Callback callback) {
+        send("POST", "/api/chat/sessions", new JSONObject(), accessToken, callback, null);
+    }
+
+    /** Conversations de l'utilisatrice, de la plus récente à la plus ancienne (tableau JSON). */
+    public static void loadChats(String accessToken, Callback callback) {
+        send("GET", "/api/chat/sessions", null, accessToken, callback, null);
+    }
+
+    public static void loadMessages(String accessToken, String sessionId, Callback callback) {
+        send("GET", messagesPath(sessionId), null, accessToken, callback, null);
+    }
+
+    /** Le callback reçoit le message enregistré et sa réponse (tableau JSON). */
+    public static void sendMessage(String accessToken, String sessionId, String text, Callback callback) {
+        send("POST", messagesPath(sessionId), body("text", text), accessToken, callback, null);
+    }
+
+    /** Note de 1 à 5 sur une réponse. */
+    public static void rateAnswer(String accessToken, String sessionId, String messageId, int rating,
+                                  Callback callback) {
+        send("PUT", messagesPath(sessionId) + "/" + Uri.encode(messageId) + "/feedback",
+                body("rating", rating), accessToken, callback, null);
+    }
+
+    private static String messagesPath(String sessionId) {
+        return "/api/chat/sessions/" + Uri.encode(sessionId) + "/messages";
+    }
+
+    private static JSONObject body(String key, Object value) {
         JSONObject result = new JSONObject();
         try { result.put(key, value); } catch (Exception exception) { throw new IllegalStateException(exception); }
         return result;
     }
 
     private static void send(String method, String path, JSONObject body, Callback callback,
-                             String resultKey) {
+                             @Nullable String resultKey) {
+        send(method, path, body, null, callback, resultKey);
+    }
+
+    /** Le callback reçoit le champ resultKey de la réponse, ou toute la réponse s'il est null. */
+    private static void send(String method, String path, @Nullable JSONObject body,
+                             @Nullable String accessToken, Callback callback,
+                             @Nullable String resultKey) {
         IO.execute(() -> {
             HttpURLConnection connection = null;
             try {
@@ -123,9 +232,14 @@ public final class ChifaaApi {
                 connection.setConnectTimeout(5000);
                 connection.setReadTimeout(5000);
                 connection.setRequestProperty("Content-Type", "application/json; charset=utf-8");
-                connection.setDoOutput(true);
-                try (OutputStream output = connection.getOutputStream()) {
-                    output.write(body.toString().getBytes(StandardCharsets.UTF_8));
+                if (accessToken != null) {
+                    connection.setRequestProperty("Authorization", "Bearer " + accessToken);
+                }
+                if (body != null) {
+                    connection.setDoOutput(true);
+                    try (OutputStream output = connection.getOutputStream()) {
+                        output.write(body.toString().getBytes(StandardCharsets.UTF_8));
+                    }
                 }
                 int status = connection.getResponseCode();
                 InputStream stream = status >= 400 ? connection.getErrorStream() : connection.getInputStream();
@@ -140,8 +254,8 @@ public final class ChifaaApi {
                 if (status < 200 || status >= 300) {
                     throw new IllegalStateException("Erreur API (HTTP " + status + ")");
                 }
-                JSONObject response = new JSONObject(text.toString());
-                String value = response.optString(resultKey, "");
+                String value = resultKey == null ? text.toString()
+                        : new JSONObject(text.toString()).optString(resultKey, "");
                 MAIN.post(() -> callback.complete(value, null));
             } catch (Exception exception) {
                 // Visible dans Logcat (filtre « ChifaaApi ») : cause exacte de l'échec.

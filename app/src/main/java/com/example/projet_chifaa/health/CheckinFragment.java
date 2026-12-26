@@ -14,6 +14,8 @@ import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
 
 import com.example.projet_chifaa.R;
+import com.example.projet_chifaa.api.ApiErrors;
+import com.example.projet_chifaa.api.ChifaaApi;
 import com.example.projet_chifaa.session.DemoAccount;
 import com.example.projet_chifaa.session.DemoSession;
 import com.example.projet_chifaa.ui.Dates;
@@ -21,6 +23,10 @@ import com.example.projet_chifaa.ui.LeaveConfirmation;
 import com.google.android.material.datepicker.CalendarConstraints;
 import com.google.android.material.datepicker.DateValidatorPointBackward;
 import com.google.android.material.datepicker.MaterialDatePicker;
+import com.google.android.material.snackbar.Snackbar;
+
+import org.json.JSONException;
+import org.json.JSONObject;
 
 import java.time.Instant;
 import java.time.LocalDate;
@@ -56,14 +62,7 @@ public class CheckinFragment extends Fragment {
             addEffect(list, effect);
         }
 
-        view.findViewById(R.id.button_save_checkin).setOnClickListener(v -> {
-            if (requireActivity().isFinishing()) {
-                return; // Double appui : le bilan est déjà enregistré.
-            }
-            account.getHealth().addCheckin(new Checkin(viewModel.date, viewModel.effects));
-            Toast.makeText(requireContext(), R.string.checkin_saved, Toast.LENGTH_LONG).show();
-            requireActivity().finish();
-        });
+        view.findViewById(R.id.button_save_checkin).setOnClickListener(v -> save(account));
 
         // Après une rotation, le calendrier est recréé par Android : on le rebranche.
         Fragment existing = getChildFragmentManager().findFragmentByTag(DATE_PICKER_TAG);
@@ -73,6 +72,39 @@ public class CheckinFragment extends Fragment {
             listenToDatePicker(picker);
         }
         onChanged();
+    }
+
+    /** L'écran ne se ferme qu'une fois le bilan enregistré ; sinon la saisie est gardée. */
+    private void save(DemoAccount account) {
+        if (viewModel.saved) {
+            requireActivity().finish(); // Enregistré pendant une rotation.
+            return;
+        }
+        if (viewModel.sending) {
+            return; // Double appui.
+        }
+        JSONObject request;
+        try {
+            request = new Checkin(viewModel.date, viewModel.effects).toJson();
+        } catch (JSONException exception) { throw new IllegalStateException(exception); }
+        View button = requireView().findViewById(R.id.button_save_checkin);
+        button.setEnabled(false);
+        viewModel.sending = true;
+        ChifaaApi.createCheckin(account.getAccessToken(), request, (json, error) -> {
+            viewModel.sending = false;
+            if (error == null) {
+                viewModel.saved = true;
+            }
+            if (getView() == null) return;
+            button.setEnabled(true);
+            if (error != null) {
+                Snackbar.make(requireView(), ApiErrors.messageOf(error),
+                        Snackbar.LENGTH_LONG).show();
+                return;
+            }
+            Toast.makeText(requireContext(), R.string.checkin_saved, Toast.LENGTH_LONG).show();
+            requireActivity().finish();
+        });
     }
 
     private void addEffect(ViewGroup list, SideEffect effect) {

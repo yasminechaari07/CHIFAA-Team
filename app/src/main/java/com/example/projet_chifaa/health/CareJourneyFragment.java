@@ -9,12 +9,17 @@ import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
 
 import com.example.projet_chifaa.R;
+import com.example.projet_chifaa.api.ApiErrors;
+import com.example.projet_chifaa.api.ChifaaApi;
 import com.example.projet_chifaa.session.DemoAccount;
 import com.example.projet_chifaa.session.DemoSession;
 import com.example.projet_chifaa.ui.ChoiceChips;
 import com.example.projet_chifaa.ui.LeaveConfirmation;
 import com.google.android.material.snackbar.Snackbar;
 import com.google.android.material.textfield.MaterialAutoCompleteTextView;
+
+import org.json.JSONException;
+import org.json.JSONObject;
 
 import java.time.Year;
 
@@ -38,11 +43,38 @@ public class CareJourneyFragment extends Fragment {
         if (account == null) {
             return; // L'activité est en train de revenir à l'écran de bienvenue.
         }
-        HealthRecord record = account.getHealth();
         viewModel = new ViewModelProvider(this).get(CareJourneyViewModel.class);
-        CareJourney draft = viewModel.load(record);
         confirmBeforeLeaving = LeaveConfirmation.attachTo(this);
+        if (viewModel.getDraft() != null) {
+            showForm(account, viewModel.getDraft()); // Après une rotation.
+        } else {
+            load(account);
+        }
+    }
 
+    /** Le formulaire reste caché tant que les réponses enregistrées ne sont pas connues. */
+    private void load(DemoAccount account) {
+        View progress = requireView().findViewById(R.id.progress_journey);
+        progress.setVisibility(View.VISIBLE);
+        ChifaaApi.loadJourney(account.getAccessToken(), (json, error) -> {
+            if (getView() == null) return;
+            progress.setVisibility(View.GONE);
+            if (error != null) {
+                Snackbar.make(requireView(), ApiErrors.messageOf(error),
+                                Snackbar.LENGTH_INDEFINITE)
+                        .setAction(R.string.action_retry, v -> load(account)).show();
+                return;
+            }
+            try {
+                viewModel.load(CareJourney.fromJson(new JSONObject(json)));
+            } catch (JSONException exception) { throw new IllegalStateException(exception); }
+            showForm(account, viewModel.getDraft());
+        });
+    }
+
+    private void showForm(DemoAccount account, CareJourney draft) {
+        View view = requireView();
+        view.findViewById(R.id.form_journey).setVisibility(View.VISIBLE);
         ChoiceChips.fill(view.findViewById(R.id.group_cancer_type), CancerType.values(),
                 draft.cancerType, value -> {
                     draft.cancerType = value;
@@ -67,12 +99,28 @@ public class CareJourneyFragment extends Fragment {
                     onChanged();
                 });
 
-        view.findViewById(R.id.button_save_journey).setOnClickListener(v -> {
-            viewModel.save(record);
-            onChanged();
-            Snackbar.make(requireView(), R.string.journey_saved, Snackbar.LENGTH_LONG).show();
-        });
+        view.findViewById(R.id.button_save_journey).setOnClickListener(
+                v -> save(account, draft.copy()));
         onChanged();
+    }
+
+    private void save(DemoAccount account, CareJourney sent) {
+        View button = requireView().findViewById(R.id.button_save_journey);
+        button.setEnabled(false);
+        JSONObject request;
+        try {
+            request = sent.toJson();
+        } catch (JSONException exception) { throw new IllegalStateException(exception); }
+        ChifaaApi.saveJourney(account.getAccessToken(), request, (json, error) -> {
+            if (error == null) {
+                viewModel.markSaved(sent);
+            }
+            if (getView() == null) return;
+            button.setEnabled(true);
+            onChanged();
+            Snackbar.make(requireView(), error == null ? R.string.journey_saved
+                    : ApiErrors.messageOf(error), Snackbar.LENGTH_LONG).show();
+        });
     }
 
     /** « Je préfère ne pas répondre », puis les années de la plus récente à la plus ancienne. */

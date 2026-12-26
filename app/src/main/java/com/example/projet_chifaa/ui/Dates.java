@@ -2,7 +2,9 @@ package com.example.projet_chifaa.ui;
 
 import android.content.Context;
 
+import java.time.Instant;
 import java.time.LocalDate;
+import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
 import java.time.format.FormatStyle;
 import java.util.Locale;
@@ -18,6 +20,12 @@ public final class Dates {
     public static String full(Context context, LocalDate date) {
         return date.format(DateTimeFormatter.ofLocalizedDate(FormatStyle.LONG)
                 .withLocale(locale(context)));
+    }
+
+    /** Date et heure du téléphone. Exemple : « 17 déc. 2026, 14:05 ». */
+    public static String withTime(Context context, Instant instant) {
+        return DateTimeFormatter.ofLocalizedDateTime(FormatStyle.MEDIUM, FormatStyle.SHORT)
+                .withLocale(locale(context)).format(instant.atZone(ZoneId.systemDefault()));
     }
 
     /** Exemple : « 17/12 ». */

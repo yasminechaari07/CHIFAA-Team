@@ -3,13 +3,13 @@ package com.example.projet_chifaa.registration;
 import androidx.annotation.Nullable;
 import androidx.lifecycle.ViewModel;
 
-import com.example.projet_chifaa.health.HealthRecord;
 import com.example.projet_chifaa.profile.AgeBand;
 import com.example.projet_chifaa.profile.Governorate;
 import com.example.projet_chifaa.profile.PreferredLanguage;
 import com.example.projet_chifaa.profile.UserProfile;
 import com.example.projet_chifaa.session.DemoAccount;
 
+import java.util.Collection;
 import java.util.EnumMap;
 import java.util.Map;
 
@@ -30,7 +30,6 @@ public class RegistrationViewModel extends ViewModel {
     private String nickname = "";
     private String phone = "";
     private String demoCode;
-    private String accessToken;
     private String verificationToken;
     /** Profil saisi pendant l'inscription ; null tant que l'étape profil n'est pas validée. */
     @Nullable
@@ -45,8 +44,6 @@ public class RegistrationViewModel extends ViewModel {
     /** Jeton reçu quand le code SMS est validé ; exigé par le serveur pour créer le compte. */
     void setVerificationToken(String verificationToken) { this.verificationToken = verificationToken; }
     public String getVerificationToken() { return verificationToken; }
-    void setAccessToken(String accessToken) { this.accessToken = accessToken; }
-    String getAccessToken() { return accessToken; }
 
     public RegistrationViewModel() {
         // Aucun consentement n'est accordé par défaut.
@@ -113,20 +110,42 @@ public class RegistrationViewModel extends ViewModel {
         if (profile == null) {
             throw new IllegalStateException("Profil non rempli");
         }
-        DemoAccount account = new DemoAccount(nickname, consents, new HealthRecord());
+        DemoAccount account = new DemoAccount(nickname, consents);
         account.setProfile(profile);
         return account;
     }
 
-    /** Compte fictif utilisé pour la connexion : consentements donnés, profil et santé remplis. */
-    public static DemoAccount existingAccount() {
-        Map<ConsentType, ConsentStatus> all = new EnumMap<>(ConsentType.class);
+    /**
+     * Compte connecté, reconstruit avec les données du serveur. Une finalité absente
+     * de la liste n'est pas acceptée.
+     */
+    static DemoAccount existingAccount(String userPid, String accessToken, String ageBand,
+                                       String governorate, String preferredLanguage,
+                                       Collection<String> consentPurposes) {
+        Map<ConsentType, ConsentStatus> consents = new EnumMap<>(ConsentType.class);
         for (ConsentType type : ConsentType.values()) {
-            all.put(type, ConsentStatus.ACCEPTED);
+            consents.put(type, consentPurposes.contains(type.apiCode)
+                    ? ConsentStatus.ACCEPTED : ConsentStatus.REFUSED);
         }
-        DemoAccount account = new DemoAccount("", all, HealthRecord.demo());
-        account.setProfile(new UserProfile(AgeBand.FROM_40_TO_49, Governorate.SOUSSE,
-                PreferredLanguage.DARIJA));
+        DemoAccount account = new DemoAccount("", consents);
+        account.setUserPid(userPid);
+        account.setAccessToken(accessToken);
+
+        AgeBand age = null;
+        for (AgeBand value : AgeBand.values()) {
+            if (value.apiCode.equals(ageBand)) age = value;
+        }
+        Governorate place = null;
+        for (Governorate value : Governorate.values()) {
+            if (value.apiCode.equals(governorate)) place = value;
+        }
+        PreferredLanguage language = null;
+        for (PreferredLanguage value : PreferredLanguage.values()) {
+            if (value.apiCode.equals(preferredLanguage)) language = value;
+        }
+        if (age != null && place != null && language != null) {
+            account.setProfile(new UserProfile(age, place, language));
+        }
         return account;
     }
 }

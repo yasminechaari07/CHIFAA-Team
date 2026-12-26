@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Fiche proposée, toujours marquée comme fictive. -->
+<!-- Fiche proposée, marquée comme fictive tant qu'elle n'est pas validée. -->
 <com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     style="@style/Widget.Chifaa.Card"
@@ -33,6 +33,7 @@
             android:textColor="?attr/colorOnSurfaceVariant" />
 
         <TextView
+            android:id="@+id/text_sheet_fictional"
             android:layout_marginTop="4dp"
             android:text="@string/fictional_content"
             android:layout_width="match_parent"

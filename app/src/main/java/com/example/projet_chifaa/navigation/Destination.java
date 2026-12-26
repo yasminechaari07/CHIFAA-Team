@@ -7,6 +7,10 @@ import androidx.annotation.StringRes;
 import androidx.fragment.app.Fragment;
 
 import com.example.projet_chifaa.R;
+import com.example.projet_chifaa.companion.ChatFragment;
+import com.example.projet_chifaa.companion.ChatHistoryFragment;
+import com.example.projet_chifaa.directory.DirectoryFragment;
+import com.example.projet_chifaa.directory.ServiceFragment;
 import com.example.projet_chifaa.health.CareJourneyFragment;
 import com.example.projet_chifaa.health.CheckinFragment;
 import com.example.projet_chifaa.health.CheckinHistoryFragment;
@@ -51,6 +55,14 @@ public enum Destination {
     /** S'ouvre avec l'identifiant d'une fiche. */
     SHEET("M4", false, 0, R.drawable.ic_library,
             R.string.sheet_title, R.string.nav_library_description),
+    /** S'ouvre avec l'identifiant d'un service. */
+    SERVICE("M6", false, 0, R.drawable.ic_place,
+            R.string.service_title, R.string.nav_directory_description),
+    CHAT_HISTORY("M5", false, 0, R.drawable.ic_chat,
+            R.string.chat_history_title, R.string.nav_companion_description),
+    /** S'ouvre avec l'identifiant d'une conversation. */
+    CHAT("M5", false, 0, R.drawable.ic_chat,
+            R.string.nav_companion, R.string.nav_companion_description),
     ABOUT("M1", false, 0, R.drawable.ic_heart,
             R.string.about_title, R.string.about_intro),
     STAFF("B1", false, 0, R.drawable.ic_staff,
@@ -98,6 +110,15 @@ public enum Destination {
                 return new LibraryFragment();
             case SHEET:
                 return new SheetFragment();
+            case DIRECTORY:
+                return new DirectoryFragment();
+            case SERVICE:
+                return new ServiceFragment();
+            case COMPANION:
+            case CHAT:
+                return new ChatFragment();
+            case CHAT_HISTORY:
+                return new ChatHistoryFragment();
             case ABOUT:
                 return new AboutFragment();
             default:
