@@ -33,8 +33,11 @@ public class RequestListFragment extends StaffListFragment {
         }
 
         static State of(JSONObject request) {
-            return !request.isNull("closedAt") ? CLOSED
-                    : request.isNull("handledBy") ? OPEN : IN_PROGRESS;
+            switch (request.optString("status")) {
+                case "CLOSED": return CLOSED;
+                case "IN_PROGRESS": return IN_PROGRESS;
+                default: return OPEN; // PENDING
+            }
         }
     }
 

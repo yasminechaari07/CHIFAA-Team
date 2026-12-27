@@ -56,7 +56,7 @@ public class HealthCheckinServiceImpl implements HealthCheckinService {
                 .map(HealthCheckinServiceImpl::toDto).toList();
     }
 
-    private static HealthCheckinDTO toDto(HealthCheckin checkin) {
+    static HealthCheckinDTO toDto(HealthCheckin checkin) {
         return new HealthCheckinDTO(checkin.getCheckinId(), LocalDate.parse(checkin.getCheckinDate()),
                 Set.copyOf(checkin.getSideEffects()));
     }

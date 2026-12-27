@@ -1,5 +1,6 @@
 package com.example.projet_chifaa.api;
 
+import android.content.ContentResolver;
 import android.net.Uri;
 import android.os.Handler;
 import android.os.Looper;
@@ -12,6 +13,8 @@ import com.example.projet_chifaa.profile.UserProfile;
 import org.json.JSONObject;
 
 import java.io.BufferedReader;
+import java.io.ByteArrayOutputStream;
+import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.io.OutputStream;
@@ -24,6 +27,11 @@ import java.util.concurrent.Executors;
 /** Small HTTP client for the CHIFAA API used by the Android debug build. */
 public final class ChifaaApi {
     public interface Callback { void complete(String value, String error); }
+
+    /** Erreur de {@link #exportMyData} : le serveur a répondu, mais le fichier n'a pas pu être écrit. */
+    public static final String FILE_ERROR = "Fichier non enregistré";
+    /** Un export complet est plus long à préparer qu'une réponse ordinaire. */
+    private static final int EXPORT_TIMEOUT = 30000;
 
     private static final ExecutorService IO = Executors.newSingleThreadExecutor();
     private static final Handler MAIN = new Handler(Looper.getMainLooper());
@@ -193,6 +201,78 @@ public final class ChifaaApi {
     /** Nouvelle demande ; erreur 409 si une demande du même type est déjà ouverte. */
     public static void sendMyRequest(String accessToken, String type, Callback callback) {
         send("POST", "/api/my-data/requests", body("type", type), accessToken, callback, null);
+    }
+
+    /** Consentements de l'utilisatrice, du plus ancien au plus récent (tableau JSON). */
+    public static void loadMyConsents(String accessToken, Callback callback) {
+        send("GET", "/api/my-data/consents", null, accessToken, callback, null);
+    }
+
+    /** Retire un seul consentement ; erreur 409 s'il n'est plus en cours. */
+    public static void withdrawMyConsent(String accessToken, String consentId, Callback callback) {
+        send("POST", "/api/my-data/consents/" + Uri.encode(consentId) + "/withdraw", null, accessToken,
+                callback, null);
+    }
+
+    /**
+     * Écrit l'export de ses données dans le fichier choisi, octet par octet : send() perdrait les
+     * fins de ligne du CSV.
+     *
+     * @param format « json » ou « csv »
+     * @param callback erreur {@link #FILE_ERROR} si le téléphone n'a pas pu écrire le fichier
+     */
+    public static void exportMyData(ContentResolver resolver, String accessToken, String format,
+                                    Uri target, Callback callback) {
+        IO.execute(() -> {
+            HttpURLConnection connection = null;
+            String error = null;
+            try {
+                connection = (HttpURLConnection) new URL(BuildConfig.API_BASE_URL
+                        + "/api/my-data/export?format=" + Uri.encode(format)).openConnection();
+                connection.setConnectTimeout(5000);
+                connection.setReadTimeout(EXPORT_TIMEOUT);
+                connection.setRequestProperty("Authorization", "Bearer " + accessToken);
+                int status = connection.getResponseCode();
+                if (status != 200) {
+                    throw new IllegalStateException("Erreur API (HTTP " + status + ")");
+                }
+                // Tout est reçu avant d'écrire : une coupure ne laisse pas un fichier à moitié rempli.
+                ByteArrayOutputStream content = new ByteArrayOutputStream();
+                try (InputStream input = connection.getInputStream()) {
+                    copy(input, content);
+                }
+                if (!write(resolver, target, content)) {
+                    error = FILE_ERROR;
+                }
+            } catch (Exception exception) {
+                android.util.Log.w("ChifaaApi", "L'export a échoué", exception);
+                error = exception instanceof IllegalStateException
+                        ? exception.getMessage() : "API CHIFAA injoignable";
+            } finally {
+                if (connection != null) connection.disconnect();
+            }
+            String result = error;
+            MAIN.post(() -> callback.complete(null, result));
+        });
+    }
+
+    private static void copy(InputStream input, OutputStream output) throws IOException {
+        byte[] buffer = new byte[8192];
+        int length;
+        while ((length = input.read(buffer)) != -1) {
+            output.write(buffer, 0, length);
+        }
+    }
+
+    private static boolean write(ContentResolver resolver, Uri target, ByteArrayOutputStream content) {
+        try (OutputStream output = resolver.openOutputStream(target, "wt")) {
+            if (output == null) return false;
+            content.writeTo(output);
+            return true;
+        } catch (IOException | RuntimeException exception) {
+            android.util.Log.w("ChifaaApi", "Fichier d'export non écrit", exception);
+            return false;
+        }
     }
 
     /** Ouvre une conversation ; le callback reçoit la réponse JSON (sessionId, privacyNotice). */

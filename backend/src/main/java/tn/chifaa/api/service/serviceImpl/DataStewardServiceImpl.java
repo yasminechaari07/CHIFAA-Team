@@ -56,20 +56,16 @@ public class DataStewardServiceImpl implements DataStewardService {
         accessLogService.record(staffId, "consents", AccessLogService.WHOLE_LIST, "Read", PURPOSE);
         return consentRepository.findAll().stream()
                 .sorted(Comparator.comparing(Consent::getGivenAt).thenComparing(Consent::getConsentId).reversed())
-                .map(DataStewardServiceImpl::toDto).toList();
+                .map(ConsentServiceImpl::toDto).toList();
     }
 
     @Override
     public ConsentDTO withdrawConsent(String staffId, String consentId) {
         Consent consent = consentRepository.findById(consentId)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Consentement introuvable"));
-        if (!"Given".equals(consent.getConsentStatus())) {
-            throw new ResponseStatusException(HttpStatus.CONFLICT, "Ce consentement n'est plus en cours");
-        }
-        consent.setConsentStatus("Withdrawn");
-        consent.setWithdrawnAt(Instant.now().truncatedTo(ChronoUnit.SECONDS).toString());
+        ConsentServiceImpl.withdraw(consent);
         accessLogService.record(staffId, "consents", consentId, "Edit", PURPOSE);
-        return toDto(consent);
+        return ConsentServiceImpl.toDto(consent);
     }
 
     @Override
@@ -131,11 +127,5 @@ public class DataStewardServiceImpl implements DataStewardService {
 
     private static String pidOf(User user) {
         return user == null ? null : user.getUserPid();
-    }
-
-    private static ConsentDTO toDto(Consent consent) {
-        return new ConsentDTO(consent.getConsentId(), pidOf(consent.getUser()), consent.getConsentPurpose(),
-                consent.getConsentVersion(), consent.getConsentStatus(), consent.getGivenAt(),
-                consent.getWithdrawnAt());
     }
 }

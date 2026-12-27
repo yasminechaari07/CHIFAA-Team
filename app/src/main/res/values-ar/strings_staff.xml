@@ -229,8 +229,8 @@
     </plurals>
 
     <!-- B5 : demandes sur les données -->
-    <string name="my_data_intro">بياناتك ملك لك. اختاري طلبًا: سيعالجه فريق شفاء ويردّ عليك هنا.</string>
-    <string name="my_data_new">طلب جديد</string>
+    <string name="my_data_intro">بياناتك ملك لك. يمكنك هنا سحب موافقة أو تصدير بياناتك أو تقديم طلب إلى فريق شفاء.</string>
+    <string name="my_data_new">طلب آخر</string>
     <string name="my_data_send">إرسال طلبي</string>
     <string name="my_data_list">طلباتي</string>
     <string name="my_data_empty">لم تقدّمي أي طلب.</string>
@@ -240,6 +240,28 @@
     <string name="my_data_already_open">لديك طلب من هذا النوع قيد المعالجة.</string>
     <string name="my_data_sent_on">%1$s · أُرسل في %2$s</string>
     <string name="my_data_answer">الرد: %1$s</string>
+    <!-- M7 : consentements, export et suppression -->
+    <string name="my_consents">موافقاتي</string>
+    <string name="my_consents_help">يمكنك سحب كل موافقة على حدة، في أي وقت.</string>
+    <string name="my_consents_empty">لا توجد أي موافقة مسجّلة.</string>
+    <string name="my_consent_given_on">مُنحت في %1$s · النسخة %2$s</string>
+    <string name="my_consent_withdraw">سحب هذه الموافقة</string>
+    <string name="my_consent_question">سحب هذه الموافقة؟</string>
+    <string name="my_consent_details">« %1$s »: لا يمكنك منحها من جديد في التطبيق حاليًا.</string>
+    <string name="my_consent_details_health">لن يمكنك الوصول إلى الفضاء الصحي. إجاباتك المسجّلة لا تُمحى: يمكنك تصديرها أو طلب حذفها.</string>
+    <string name="my_consent_details_service">هذه الموافقة ضرورية لخدمة شفاء. لن يُحذف حسابك: لذلك يجب تقديم طلب حذف.</string>
+    <string name="my_consent_withdrawn">تم سحب الموافقة.</string>
+    <string name="my_consent_not_active">هذه الموافقة لم تعد سارية.</string>
+    <string name="my_consent_then_delete">تم سحب الموافقة. هل تريدين أيضًا طلب حذف حسابك؟</string>
+    <string name="my_export">تصدير بياناتي</string>
+    <string name="my_export_help">يحتوي الملف على رقمك وملفك وبياناتك الصحية ومحادثاتك. احتفظي به في مكان آمن. يُفتح ملف CSV ببرنامج جداول.</string>
+    <string name="my_export_json">تصدير بصيغة JSON</string>
+    <string name="my_export_csv">تصدير بصيغة CSV</string>
+    <string name="my_export_done">تم حفظ بياناتك في الملف المختار.</string>
+    <string name="my_export_file_error">تعذّر حفظ الملف. اختاري مكانًا آخر.</string>
+    <string name="my_deletion">حذف الحساب</string>
+    <string name="my_deletion_help">يعالج فريق شفاء طلبك: لا يُحذف حسابك فورًا.</string>
+    <string name="my_deletion_ask">طلب حذف الحساب</string>
     <string name="request_state_open">للمعالجة</string>
     <string name="request_in_progress">قيد المعالجة</string>
     <string name="request_state_closed">تمت معالجتها</string>
@@ -261,7 +283,7 @@
     <string name="answer_no">لا</string>
 
     <!-- B5 : suppression d'un compte -->
-    <string name="my_data_deletion_warning">سيُحذف حسابك وملفك وبياناتك الصحية ومحادثاتك نهائيًا. لن يمكنك تسجيل الدخول بعد ذلك.</string>
+    <string name="my_data_deletion_warning">لا يُحذف أي شيء فورًا: يعالج فريق شفاء طلبك أولًا.\n\nإذا قُبل الطلب، سيُحذف حسابك وملفك وبياناتك الصحية ومحادثاتك نهائيًا. لن يمكنك تسجيل الدخول بعد ذلك.</string>
     <string name="request_help_deletion">احذف الحساب لقبول الطلب: سيُغلق الطلب تلقائيًا. إذا تعذّر قبوله، أجب المستعملة ثم أغلق الطلب.</string>
     <string name="delete_account">حذف الحساب نهائيًا</string>
     <string name="delete_account_question">حذف هذا الحساب نهائيًا؟</string>

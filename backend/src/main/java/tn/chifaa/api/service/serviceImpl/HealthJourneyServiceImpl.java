@@ -87,7 +87,7 @@ public class HealthJourneyServiceImpl implements HealthJourneyService {
         return profile;
     }
 
-    private static HealthJourneyDTO toDto(HealthProfile profile) {
+    static HealthJourneyDTO toDto(HealthProfile profile) {
         return new HealthJourneyDTO(profile.getCancerType(), profile.getCarePhase(),
                 profile.getDiagnosisPeriodBand(), profile.getDiagnosisYear(),
                 Set.copyOf(profile.getTreatments()), profile.getFacilityType());

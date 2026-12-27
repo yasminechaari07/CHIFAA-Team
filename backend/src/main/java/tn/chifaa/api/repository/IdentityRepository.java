@@ -10,5 +10,7 @@ public interface IdentityRepository extends JpaRepository<Identity, String> {
 
     boolean existsByPhoneHash(String phoneHash);
 
+    Optional<Identity> findByUserUserPid(String userPid);
+
     Optional<Identity> findByPhoneHash(String phoneHash);
 }

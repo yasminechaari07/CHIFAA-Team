@@ -204,6 +204,8 @@ CREATE TABLE IF NOT EXISTS data_requests (
     user_pid       TEXT REFERENCES users(user_pid) ON DELETE SET NULL,
     handled_by     TEXT REFERENCES staff(staff_id) ON DELETE RESTRICT,
     record_type    TEXT NOT NULL CHECK (record_type IN ('Access request','Rectification','Deletion request','Consent withdrawal','Incident / breach')),
+    -- Base créée avant cette colonne : ajoutée au démarrage par config/DataRequestStatusMigration.java
+    status         TEXT NOT NULL DEFAULT 'PENDING' CHECK (status IN ('PENDING','IN_PROGRESS','CLOSED')),
     received_at    TEXT NOT NULL,
     closed_at      TEXT CHECK (closed_at >= received_at),
     outcome        TEXT,

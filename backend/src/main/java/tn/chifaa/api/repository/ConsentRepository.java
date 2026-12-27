@@ -19,6 +19,9 @@ public interface ConsentRepository extends JpaRepository<Consent, String> {
     /** Du plus ancien au plus récent. */
     List<Consent> findByUserUserPidOrderByGivenAtAscConsentIdAsc(String userPid);
 
+    /** Vide si le consentement n'existe pas ou appartient à une autre utilisatrice. */
+    Optional<Consent> findByConsentIdAndUserUserPid(String consentId, String userPid);
+
     /** Consentement le plus récent pour une finalité. */
     Optional<Consent> findFirstByUserUserPidAndConsentPurposeOrderByGivenAtDescConsentIdDesc(
             String userPid, String consentPurpose);

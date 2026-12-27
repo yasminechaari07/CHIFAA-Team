@@ -58,6 +58,11 @@ public class DemoAccount {
 
     public void setAccessToken(String accessToken) { this.accessToken = accessToken; }
 
+    /** À appeler quand le serveur annonce un consentement donné ou retiré. */
+    public void setConsent(ConsentType type, boolean given) {
+        consents.put(type, given ? ConsentStatus.ACCEPTED : ConsentStatus.REFUSED);
+    }
+
     /** Seul un accord explicite compte. */
     public boolean hasConsent(ConsentType type) {
         return consents.get(type) == ConsentStatus.ACCEPTED;

@@ -13,6 +13,10 @@ import jakarta.persistence.Table;
 @Table(name = "data_requests")
 public class DataRequest {
 
+    public static final String PENDING = "PENDING";
+    public static final String IN_PROGRESS = "IN_PROGRESS";
+    public static final String CLOSED = "CLOSED";
+
     /** Format 'REQ-001', attribué par l'application. */
     @Id
     @Column(name = "request_id")
@@ -29,6 +33,10 @@ public class DataRequest {
     /** 'Access request', 'Rectification', 'Deletion request', 'Consent withdrawal', 'Incident / breach' */
     @Column(name = "record_type", nullable = false)
     private String recordType;
+
+    /** 'PENDING' à l'envoi, puis 'IN_PROGRESS', puis 'CLOSED'. */
+    @Column(name = "status", nullable = false)
+    private String status = PENDING;
 
     @Column(name = "received_at", nullable = false)
     private String receivedAt;
@@ -54,6 +62,9 @@ public class DataRequest {
 
     public String getRecordType() { return recordType; }
     public void setRecordType(String recordType) { this.recordType = recordType; }
+
+    public String getStatus() { return status; }
+    public void setStatus(String status) { this.status = status; }
 
     public String getReceivedAt() { return receivedAt; }
     public void setReceivedAt(String receivedAt) { this.receivedAt = receivedAt; }

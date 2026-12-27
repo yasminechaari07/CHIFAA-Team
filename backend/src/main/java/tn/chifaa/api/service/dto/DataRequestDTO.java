@@ -6,6 +6,8 @@ public record DataRequestDTO(
         String userPid,
         /** 'Access request', 'Rectification', 'Deletion request', 'Consent withdrawal', 'Incident / breach' */
         String type,
+        /** 'PENDING', 'IN_PROGRESS', 'CLOSED' */
+        String status,
         String receivedAt,
         /** null tant que la demande est ouverte. */
         String closedAt,

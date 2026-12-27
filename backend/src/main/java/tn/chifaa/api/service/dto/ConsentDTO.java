@@ -1,6 +1,6 @@
 package tn.chifaa.api.service.dto;
 
-/** Consentement vu par le responsable des données. */
+/** Consentement, vu par son utilisatrice ou par le responsable des données. */
 public record ConsentDTO(
         String consentId,
         /** null si le compte a été supprimé. */

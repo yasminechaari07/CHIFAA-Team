@@ -226,8 +226,8 @@
     </plurals>
 
     <!-- B5 : demandes sur les données -->
-    <string name="my_data_intro">Vos données vous appartiennent. Choisissez une demande : l\'équipe CHIFAA la traite et vous répond ici.</string>
-    <string name="my_data_new">Nouvelle demande</string>
+    <string name="my_data_intro">Vos données vous appartiennent. Ici, vous pouvez retirer un accord, exporter vos données ou faire une demande à l\'équipe CHIFAA.</string>
+    <string name="my_data_new">Autre demande</string>
     <string name="my_data_send">Envoyer ma demande</string>
     <string name="my_data_list">Mes demandes</string>
     <string name="my_data_empty">Vous n\'avez fait aucune demande.</string>
@@ -237,6 +237,28 @@
     <string name="my_data_already_open">Vous avez déjà une demande de ce type en cours.</string>
     <string name="my_data_sent_on">%1$s · envoyée le %2$s</string>
     <string name="my_data_answer">Réponse : %1$s</string>
+    <!-- M7 : consentements, export et suppression -->
+    <string name="my_consents">Mes consentements</string>
+    <string name="my_consents_help">Vous pouvez retirer chaque accord séparément, à tout moment.</string>
+    <string name="my_consents_empty">Aucun consentement enregistré.</string>
+    <string name="my_consent_given_on">Donné le %1$s · version %2$s</string>
+    <string name="my_consent_withdraw">Retirer cet accord</string>
+    <string name="my_consent_question">Retirer cet accord ?</string>
+    <string name="my_consent_details">« %1$s » : vous ne pourrez pas le redonner dans l\'application pour le moment.</string>
+    <string name="my_consent_details_health">Vous n\'aurez plus accès à l\'espace santé. Vos réponses déjà enregistrées ne sont pas effacées : vous pouvez les exporter ou demander leur suppression.</string>
+    <string name="my_consent_details_service">Cet accord est nécessaire au service CHIFAA. Votre compte ne sera pas supprimé : pour cela, il faut faire une demande de suppression.</string>
+    <string name="my_consent_withdrawn">Accord retiré.</string>
+    <string name="my_consent_not_active">Cet accord n\'est plus en cours.</string>
+    <string name="my_consent_then_delete">Accord retiré. Voulez-vous aussi demander la suppression de votre compte ?</string>
+    <string name="my_export">Exporter mes données</string>
+    <string name="my_export_help">Le fichier contient votre numéro, votre profil, vos données de santé et vos conversations. Gardez-le dans un endroit sûr. CSV s\'ouvre avec un tableur.</string>
+    <string name="my_export_json">Exporter en JSON</string>
+    <string name="my_export_csv">Exporter en CSV</string>
+    <string name="my_export_done">Vos données sont enregistrées dans le fichier choisi.</string>
+    <string name="my_export_file_error">Le fichier n\'a pas pu être enregistré. Choisissez un autre emplacement.</string>
+    <string name="my_deletion">Suppression du compte</string>
+    <string name="my_deletion_help">L\'équipe CHIFAA traite votre demande : votre compte n\'est pas supprimé tout de suite.</string>
+    <string name="my_deletion_ask">Demander la suppression</string>
     <string name="request_state_open">À traiter</string>
     <string name="request_in_progress">En cours de traitement</string>
     <string name="request_state_closed">Traitées</string>
@@ -258,7 +280,7 @@
     <string name="answer_no">Non</string>
 
     <!-- B5 : suppression d'un compte -->
-    <string name="my_data_deletion_warning">Votre compte, votre profil, vos données de santé et vos conversations seront supprimés définitivement. Vous ne pourrez plus vous connecter.</string>
+    <string name="my_data_deletion_warning">Rien n\'est supprimé tout de suite : l\'équipe CHIFAA traite d\'abord votre demande.\n\nSi elle est acceptée, votre compte, votre profil, vos données de santé et vos conversations seront supprimés définitivement. Vous ne pourrez plus vous connecter.</string>
     <string name="request_help_deletion">Supprimez le compte pour accepter la demande : elle sera close toute seule. Si vous ne pouvez pas l\'accepter, répondez à l\'utilisatrice, puis clôturez la demande.</string>
     <string name="delete_account">Supprimer définitivement le compte</string>
     <string name="delete_account_question">Supprimer ce compte définitivement ?</string>

@@ -63,6 +63,7 @@ public class DataRequestServiceImpl implements DataRequestService {
         request.setRequestId(nextId());
         request.setUser(user);
         request.setRecordType(type);
+        request.setStatus(DataRequest.PENDING);
         request.setReceivedAt(now());
         return toMyDto(dataRequestRepository.save(request));
     }
@@ -87,6 +88,7 @@ public class DataRequestServiceImpl implements DataRequestService {
     public DataRequestDTO take(String staffId, String requestId) {
         DataRequest request = getOpenRequest(requestId);
         request.setHandledBy(staffRepository.getReferenceById(staffId));
+        request.setStatus(DataRequest.IN_PROGRESS);
         accessLogService.record(staffId, TABLE, requestId, "Edit", PURPOSE);
         return toDto(request);
     }
@@ -100,6 +102,7 @@ public class DataRequestServiceImpl implements DataRequestService {
         request.setHandledBy(staffRepository.getReferenceById(staffId));
         request.setOutcome(closing.outcome().trim());
         request.setInpdpNotified(closing.inpdpNotified());
+        request.setStatus(DataRequest.CLOSED);
         request.setClosedAt(now());
         accessLogService.record(staffId, TABLE, requestId, "Edit", PURPOSE);
         return toDto(request);
@@ -122,6 +125,7 @@ public class DataRequestServiceImpl implements DataRequestService {
         for (DataRequest open : dataRequestRepository.findByUserUserPidAndClosedAtIsNull(userPid)) {
             open.setHandledBy(staffRepository.getReferenceById(staffId));
             open.setOutcome(DELETED);
+            open.setStatus(DataRequest.CLOSED);
             open.setClosedAt(now());
         }
         // Le journal garde le numéro de la demande, pas l'identifiant du compte effacé.
@@ -160,13 +164,13 @@ public class DataRequestServiceImpl implements DataRequestService {
         // user_pid est vide si le compte a été supprimé.
         return new DataRequestDTO(request.getRequestId(),
                 request.getUser() == null ? null : request.getUser().getUserPid(),
-                request.getRecordType(), request.getReceivedAt(), request.getClosedAt(),
+                request.getRecordType(), request.getStatus(), request.getReceivedAt(), request.getClosedAt(),
                 request.getHandledBy() == null ? null : request.getHandledBy().getStaffId(),
                 request.getOutcome(), request.getInpdpNotified());
     }
 
     private static MyDataRequestDTO toMyDto(DataRequest request) {
-        return new MyDataRequestDTO(request.getRequestId(), request.getRecordType(), request.getReceivedAt(),
-                request.getHandledBy() != null, request.getClosedAt(), request.getOutcome());
+        return new MyDataRequestDTO(request.getRequestId(), request.getRecordType(), request.getStatus(),
+                request.getReceivedAt(), request.getHandledBy() != null, request.getClosedAt(), request.getOutcome());
     }
 }

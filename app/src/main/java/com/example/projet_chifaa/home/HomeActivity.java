@@ -93,7 +93,30 @@ public class HomeActivity extends AppCompatActivity {
         super.onPostCreate(savedInstanceState);
         if (tabs != null) {
             // Après une rotation, l'onglet sélectionné vient d'être restauré.
+            refreshHealthAccess();
             updateBars(tabs.getSelectedItemId());
+        }
+    }
+
+    @Override
+    protected void onStart() {
+        super.onStart();
+        refreshHealthAccess();
+    }
+
+    /** Le consentement santé a pu être retiré dans « Mes données » : l'espace santé disparaît aussitôt. */
+    private void refreshHealthAccess() {
+        if (tabs == null || DemoSession.getAccount() == null) {
+            return;
+        }
+        boolean allowed = Destination.HEALTH.isAllowed(DemoSession.getAccount());
+        MenuItem health = tabs.getMenu().findItem(R.id.nav_health);
+        boolean changed = health.isVisible() != allowed;
+        health.setVisible(allowed);
+        if (!allowed && tabs.getSelectedItemId() == R.id.nav_health) {
+            tabs.setSelectedItemId(R.id.nav_home);
+        } else if (changed && tabs.getSelectedItemId() == R.id.nav_home) {
+            showTab(R.id.nav_home); // Refait les cartes de l'accueil.
         }
     }
 
