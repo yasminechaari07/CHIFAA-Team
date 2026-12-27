@@ -3,6 +3,8 @@ package tn.chifaa.api.controller;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.atLeastOnce;
+import static org.mockito.Mockito.clearInvocations;
+import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
@@ -114,6 +116,30 @@ class LoginTest {
                 .andExpect(jsonPath("$.user.governorate").value("TN-51"))
                 .andExpect(jsonPath("$.consentPurposes[0]").value("Service use"))
                 .andExpect(jsonPath("$.consentPurposes[1]").value("Health data"));
+    }
+
+    private ResultActions requestLoginCode(String phone) throws Exception {
+        return mvc.perform(post("/api/v1/auth/login/otp").contentType(MediaType.APPLICATION_JSON)
+                .content("{\"phone\":\"" + phone + "\"}"));
+    }
+
+    @Test
+    void registeredNumberReceivesACodeThatOpensTheAccount() throws Exception {
+        register(AMEL, true);
+        clearInvocations(smsService);
+        requestLoginCode(AMEL).andExpect(status().isOk()).andExpect(jsonPath("$.expiresIn").value(300));
+        ArgumentCaptor<String> sms = ArgumentCaptor.forClass(String.class);
+        verify(smsService).send(sms.capture());
+        login(AMEL, sms.getValue().replaceAll(".*est ([0-9]{6}).*", "$1")).andExpect(status().isOk())
+                .andExpect(jsonPath("$.accessToken").isNotEmpty());
+    }
+
+    @Test
+    void unknownNumberIsToldToRegisterWithoutAnySms() throws Exception {
+        register(AMEL, true);
+        clearInvocations(smsService);
+        requestLoginCode(SONIA).andExpect(status().isNotFound());
+        verify(smsService, never()).send(anyString());
     }
 
     @Test

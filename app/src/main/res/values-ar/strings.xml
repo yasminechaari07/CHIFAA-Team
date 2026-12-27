@@ -31,9 +31,8 @@
     <string name="nav_profile">ملفي الشخصي</string>
     <string name="nav_profile_description">الفئة العمرية والولاية واللغة</string>
     <string name="nav_my_data">بياناتي</string>
-    <string name="nav_my_data_description">موافقاتي وتصدير بياناتي وحذفها</string>
+    <string name="nav_my_data_description">طلب الاطلاع على بياناتي أو تصحيحها أو حذفها</string>
     <string name="nav_staff">فضاء الفريق</string>
-    <string name="nav_staff_description">مخصّص لأعضاء فريق شفاء</string>
     <string name="action_logout">تسجيل الخروج</string>
     <string name="coming_soon">ستتوفر هذه الشاشة مع الوحدة %1$s.</string>
 
@@ -93,7 +92,7 @@
     <string name="error_phone">رقم غير صالح: من 8 إلى 15 رقمًا، مع علامة + عند الحاجة.</string>
     <string name="error_code">هذا الرمز غير صحيح. تحقّقي منه وحاولي من جديد.</string>
     <string name="code_sent_notice">أُرسل إليكِ رمز من 6 أرقام في رسالة قصيرة. صالح لمدة 5 دقائق.</string>
-    <string name="error_no_account">لا يوجد حساب لهذا الرقم. ارجعي إلى شاشة الترحيب لإنشاء حساب.</string>
+    <string name="error_no_account">لا يوجد حساب لهذا الرقم: يجب إنشاء حساب.</string>
     <string name="error_code_expired">انتهت صلاحية هذا الرمز. ارجعي إلى الخلف لتلقي رمز جديد.</string>
     <string name="error_code_too_many_attempts">محاولات كثيرة جدًا. ارجعي إلى الخلف لتلقي رمز جديد.</string>
     <string name="error_verification_expired">انتهت صلاحية التحقق من الرقم. ارجعي إلى خطوة الهاتف لتلقي رمز جديد.</string>

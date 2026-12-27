@@ -2,7 +2,6 @@ package tn.chifaa.api.controller;
 
 import static org.hamcrest.Matchers.contains;
 import static org.hamcrest.Matchers.empty;
-import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.jwt;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
@@ -52,7 +51,7 @@ class DirectoryTest {
     }
 
     private ResultActions list(String filters) throws Exception {
-        return mvc.perform(get("/api/directory/services" + filters).with(jwt())).andExpect(status().isOk());
+        return mvc.perform(get("/api/directory/services" + filters).with(TestTokens.user("pid-fictif"))).andExpect(status().isOk());
     }
 
     @Test
@@ -83,7 +82,7 @@ class DirectoryTest {
         jdbc.update("update organisations set contact_phone = '00000000', address = 'TEST - adresse',"
                 + " cost = 'Free' where org_id = 'ORG-901'");
         jdbc.update("insert into organisation_languages values ('ORG-901', 'French'), ('ORG-901', 'Darija')");
-        mvc.perform(get("/api/directory/services/ORG-901").with(jwt())).andExpect(status().isOk())
+        mvc.perform(get("/api/directory/services/ORG-901").with(TestTokens.user("pid-fictif"))).andExpect(status().isOk())
                 .andExpect(jsonPath("$.name").value("TEST - ORG-901"))
                 .andExpect(jsonPath("$.address").value("TEST - adresse"))
                 .andExpect(jsonPath("$.phone").value("00000000"))
@@ -96,14 +95,14 @@ class DirectoryTest {
 
     @Test
     void missingDetailsAreEmpty() throws Exception {
-        mvc.perform(get("/api/directory/services/ORG-902").with(jwt())).andExpect(status().isOk())
+        mvc.perform(get("/api/directory/services/ORG-902").with(TestTokens.user("pid-fictif"))).andExpect(status().isOk())
                 .andExpect(jsonPath("$.phone").isEmpty())
                 .andExpect(jsonPath("$.languages", empty()));
     }
 
     @Test
     void unknownServiceOrNoToken() throws Exception {
-        mvc.perform(get("/api/directory/services/ORG-999").with(jwt())).andExpect(status().isNotFound());
+        mvc.perform(get("/api/directory/services/ORG-999").with(TestTokens.user("pid-fictif"))).andExpect(status().isNotFound());
         mvc.perform(get("/api/directory/services")).andExpect(status().isUnauthorized());
         mvc.perform(get("/api/directory/services/ORG-901")).andExpect(status().isUnauthorized());
     }

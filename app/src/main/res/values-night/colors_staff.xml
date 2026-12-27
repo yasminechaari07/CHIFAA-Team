@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Une couleur par espace de l'équipe (mode sombre). -->
+<resources>
+    <!-- Responsable des données : bleu -->
+    <color name="staff_data">#FFBCC6FF</color>
+    <color name="staff_data_on">#FF151D4A</color>
+    <color name="staff_data_container">#FF2E3A72</color>
+    <color name="staff_data_on_container">#FFE3E7FA</color>
+    <!-- Relecteur clinique : vert d'eau -->
+    <color name="staff_clinical">#FF93D8D1</color>
+    <color name="staff_clinical_on">#FF05302D</color>
+    <color name="staff_clinical_container">#FF1C4F4B</color>
+    <color name="staff_clinical_on_container">#FFD6F1EE</color>
+    <!-- Référent sécurité : orangé -->
+    <color name="staff_safety">#FFFFB596</color>
+    <color name="staff_safety_on">#FF3D1504</color>
+    <color name="staff_safety_container">#FF6B3116</color>
+    <color name="staff_safety_on_container">#FFFCE5DA</color>
+    <!-- Équipe contenu : vert -->
+    <color name="staff_content">#FFBBDC96</color>
+    <color name="staff_content_on">#FF1B2A08</color>
+    <color name="staff_content_container">#FF36511E</color>
+    <color name="staff_content_on_container">#FFE6F1D8</color>
+    <!-- Admin : gris ardoise -->
+    <color name="staff_admin">#FFBCC8D4</color>
+    <color name="staff_admin_on">#FF18222B</color>
+    <color name="staff_admin_container">#FF37434E</color>
+    <color name="staff_admin_on_container">#FFE2E8EE</color>
+</resources>

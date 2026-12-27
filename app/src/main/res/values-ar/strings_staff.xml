@@ -1,0 +1,335 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Connexion, espaces de l'équipe, demandes et jeu. Traduction à relire. -->
+<resources>
+    <!-- Connexion commune (B1) -->
+    <string name="login_subtitle">المستعملة: أدخلي رقم هاتفك. فريق شفاء: أدخل المعرّف وكلمة السر.</string>
+    <string name="label_login">البريد الإلكتروني أو المعرّف أو الهاتف</string>
+    <string name="helper_login">عند إدخال رقم هاتف، يصلك رمز في رسالة قصيرة.</string>
+    <string name="label_password">كلمة السر</string>
+    <string name="action_sign_in">تسجيل الدخول</string>
+    <string name="login_error_credentials">المعرّف أو كلمة السر غير صحيحة.</string>
+    <string name="login_error_too_many">محاولات كثيرة جدًا. انتظر 5 دقائق ثم حاول من جديد.</string>
+
+    <!-- Rôles -->
+    <string name="role_user">فضاء المستعملة</string>
+    <string name="role_data_steward">مسؤول البيانات</string>
+    <string name="role_data_steward_intro">احمِ بيانات المستعملات. تُسجَّل كل عملية اطّلاع في سجل الوصول.</string>
+    <string name="role_clinical_reviewer">المراجع السريري</string>
+    <string name="role_clinical_reviewer_intro">راجع البطاقات قبل نشرها. لا تظهر أي بطاقة دون موافقتك.</string>
+    <string name="role_safety_reviewer">مرجع السلامة</string>
+    <string name="role_safety_reviewer_intro">تابع أحداث السلامة من الإبلاغ إلى الحل.</string>
+    <string name="role_content_team">فريق المحتوى</string>
+    <string name="role_content_team_intro">اكتب البطاقات وحدّث الدليل ووحدات اللعبة.</string>
+    <string name="role_admin">المشرف</string>
+    <string name="role_admin_intro">أنشئ حسابات الفريق وعدّلها وعطّلها. لا يمكنك الاطلاع على أي بيانات للمستعملات.</string>
+    <string name="staff_space_title">فضاء %1$s</string>
+    <string name="staff_code">الرمز %1$s</string>
+
+    <!-- Onglets et cartes des tableaux de bord -->
+    <string name="staff_tab_consents">الموافقات</string>
+    <string name="staff_tab_consents_description">الاطلاع على الموافقات وتسجيل سحبها</string>
+    <string name="staff_tab_requests">الطلبات</string>
+    <string name="staff_tab_requests_description">الرد على طلبات المستعملات</string>
+    <string name="staff_tab_identities">الهويات</string>
+    <string name="staff_tab_identities_description">الاطلاع على هوية أو تصحيحها</string>
+    <string name="staff_tab_access_log">السجل</string>
+    <string name="staff_tab_access_log_description">معرفة من اطّلع على أي بيانات</string>
+    <string name="staff_tab_pending">للمراجعة</string>
+    <string name="staff_tab_pending_description">بطاقات في انتظار المصادقة السريرية</string>
+    <string name="staff_tab_reviewed">المراجَعة</string>
+    <string name="staff_tab_reviewed_description">بطاقات تمت الموافقة عليها أو سحبها</string>
+    <string name="staff_tab_events">الأحداث</string>
+    <string name="staff_tab_events_description">كل الأحداث، من الأخطر إلى الأقل خطورة</string>
+    <string name="staff_tab_my_events">متابعاتي</string>
+    <string name="staff_tab_my_events_description">الأحداث المسندة إليك</string>
+    <string name="staff_tab_sheets">البطاقات</string>
+    <string name="staff_tab_sheets_description">كتابة البطاقات وتعديلها والاطلاع على المسودات</string>
+    <string name="staff_tab_services">الدليل</string>
+    <string name="staff_tab_services_description">إضافة الخدمات وتعديلها والتحقق منها</string>
+    <string name="staff_tab_modules">اللعبة</string>
+    <string name="staff_tab_modules_description">إدارة وحدات اللعبة</string>
+    <string name="staff_tab_accounts">الحسابات</string>
+    <string name="staff_tab_accounts_description">إضافة حساب أو تعديله أو تعطيله</string>
+
+    <!-- Titres des listes -->
+    <string name="staff_pending_title">بطاقات للمراجعة</string>
+    <string name="staff_reviewed_title">البطاقات المراجَعة</string>
+    <string name="staff_events_title">أحداث السلامة</string>
+    <string name="staff_my_events_title">أحداثي</string>
+    <string name="staff_sheets_title">بطاقات المحتوى</string>
+    <string name="staff_services_title">خدمات الدليل</string>
+    <string name="staff_modules_title">وحدات اللعبة</string>
+    <string name="staff_list_empty">لا شيء لعرضه هنا.</string>
+
+    <!-- Commun -->
+    <string name="action_confirm">تأكيد</string>
+    <string name="action_cancel">إلغاء</string>
+    <string name="staff_saved">تم الحفظ.</string>
+    <string name="staff_error_invalid">رفض الخادم الطلب: إجابة ناقصة أو غير صالحة.</string>
+    <string name="staff_error_forbidden">دورك لا يسمح بهذا الإجراء.</string>
+    <string name="staff_error_not_found">هذا العنصر لم يعد موجودًا.</string>
+    <string name="staff_error_conflict">غير ممكن: تغيّر هذا العنصر في الأثناء أو أن القيمة موجودة من قبل. ارجع إلى القائمة للاطلاع عليه.</string>
+    <string name="staff_error_no_space">لا يوجد فضاء لهذا الحساب في التطبيق.</string>
+    <string name="staff_error_local_network">دون الوصول إلى الشبكة المحلية، لا يمكن للتطبيق الاتصال بخادم الاختبار. اضغط من جديد على « تسجيل الدخول » للسماح به.</string>
+    <string name="delay_minutes">%1$d د</string>
+    <string name="delay_hours">%1$d س %2$d د</string>
+    <string name="delay_days">%1$d ي %2$d س</string>
+
+    <!-- Consentements -->
+    <string name="purpose_service">استعمال الخدمة</string>
+    <string name="purpose_health">البيانات الصحية</string>
+    <string name="purpose_ai_training">إعادة الاستعمال لتدريب ذكاء اصطناعي</string>
+    <string name="purpose_interview">مقابلة بحثية</string>
+    <string name="purpose_survey">استبيان</string>
+    <string name="purpose_usability">اختبار الاستعمال</string>
+    <string name="purpose_recording">تسجيل</string>
+    <string name="consent_state_given">ممنوحة</string>
+    <string name="consent_state_withdrawn">مسحوبة</string>
+    <string name="consent_state_expired">منتهية</string>
+    <string name="consent_card">%1$s · النسخة %4$s\nالمستعملة: %2$s\nمُنحت في %3$s</string>
+    <string name="consent_withdrawn_on">سُحبت في %1$s</string>
+    <string name="action_withdraw_consent">تسجيل السحب</string>
+    <string name="withdraw_question">تسجيل السحب؟</string>
+    <string name="withdraw_details">فقط إذا طلبت المستعملة ذلك. وحدها المستعملة يمكنها منح موافقتها من جديد.</string>
+
+    <!-- Demandes -->
+    <string name="request_access">الوصول إلى البيانات</string>
+    <string name="request_rectification">تصحيح</string>
+    <string name="request_deletion">حذف</string>
+    <string name="request_withdrawal">سحب موافقة</string>
+    <string name="request_incident">حادث أو خرق للبيانات</string>
+    <string name="request_card">%1$s\nالمستعملة: %2$s\nوردت في %3$s</string>
+    <string name="request_open">في انتظار المعالجة</string>
+    <string name="request_closed_on">عولجت في %1$s</string>
+
+    <!-- Journal -->
+    <string name="access_read">قراءة</string>
+    <string name="access_export">تصدير</string>
+    <string name="access_edit">تعديل</string>
+    <string name="access_delete">حذف</string>
+    <string name="access_for_safety">متابعة السلامة</string>
+    <string name="access_for_support">مساعدة</string>
+    <string name="access_for_analysis">تحليل</string>
+    <string name="access_for_maintenance">صيانة</string>
+    <string name="access_for_audit">تدقيق</string>
+    <string name="access_for_other">سبب آخر</string>
+    <string name="access_card_title">%1$s · %2$s</string>
+    <string name="access_card">%1$s\nالسبب: %2$s\nالعنصر: %3$s</string>
+
+    <!-- Identités -->
+    <string name="identity_title">الهوية</string>
+    <string name="identity_notice">الرقم والاسم مشفّران. سيُسجَّل عرضهما في سجل الوصول مع رمزك.</string>
+    <string name="action_show_identity">عرض الهوية</string>
+    <string name="action_rectify_identity">حفظ التصحيح</string>
+    <string name="identity_created_on">أُنشئ الحساب في %1$s</string>
+    <string name="identity_phone_error">الصيغة المطلوبة: + ثم من 8 إلى 15 رقمًا دون مسافات.</string>
+    <string name="identity_question">تصحيح هذه الهوية؟</string>
+    <string name="identity_question_details">ستسجّل المستعملة الدخول بهذا الرقم. تحقّق جيدًا من طلبها.</string>
+
+    <!-- Fiches (B2) -->
+    <string name="sheet_card">%1$s · %2$s\n%3$s · %4$s</string>
+    <string name="sheet_newer_version">نسخة أحدث: %1$s</string>
+    <string name="sheet_status_label">الحالة</string>
+    <string name="sheet_version_label">النسخة</string>
+    <string name="review_reviewer">رمز المراجع</string>
+    <string name="review_decision">قرارك</string>
+    <string name="review_expiry_date">تاريخ انتهاء الصلاحية</string>
+    <string name="review_dates_error">لا يمكن أن يكون تاريخ المراجعة في المستقبل، ويجب أن يكون انتهاء الصلاحية بعد اليوم.</string>
+    <string name="action_approve">الموافقة السريرية</string>
+    <string name="action_retire">سحب البطاقة</string>
+    <string name="approve_question">الموافقة على هذه البطاقة؟</string>
+    <string name="approve_details">ستظهر للمستعملات فورًا، مع رمزك كمراجع. وستُسحب النسخة القديمة إن وُجدت.</string>
+    <string name="retire_question">سحب هذه البطاقة؟</string>
+    <string name="retire_details">لن تتمكن المستعملات من قراءتها.</string>
+    <string name="sheet_approved">تمت الموافقة على البطاقة ونشرها.</string>
+    <string name="sheet_retired">سُحبت البطاقة.</string>
+    <string name="action_add_sheet">إضافة بطاقة</string>
+    <string name="label_sheet_title">العنوان</string>
+    <string name="label_sheet_text">نص البطاقة</string>
+    <string name="label_sheet_source">المصدر</string>
+    <string name="action_save_draft">حفظ المسودة</string>
+    <string name="sheet_form_new">ستكون البطاقة مسودة. يجب أن يوافق عليها مراجع سريري قبل نشرها.</string>
+    <string name="sheet_form_draft">المسودة %1$s. تُنشئ تغييراتك رقم نسخة جديدًا يحتاج إلى موافقة.</string>
+    <string name="sheet_form_new_version">تمت مراجعة هذه البطاقة (%1$s) ولن تتغيّر. تُنشئ تغييراتك نسخة جديدة كمسودة تحتاج إلى موافقة.</string>
+    <string name="sheet_form_superseded">لهذه البطاقة نسخة أحدث. عدّل %1$s بدلًا منها.</string>
+    <string name="sheet_form_error">املأ العنوان والنص والمصدر والموضوع واللغة.</string>
+    <string name="sheet_form_saved">حُفظت المسودة وهي في انتظار المصادقة السريرية.</string>
+
+    <!-- Sécurité (B3) -->
+    <string name="event_title">متابعة الحدث</string>
+    <string name="sort_severity">الترتيب حسب الخطورة</string>
+    <string name="sort_date">الترتيب حسب التاريخ</string>
+    <string name="severity_critical">حرجة</string>
+    <string name="severity_high">مرتفعة</string>
+    <string name="severity_medium">متوسطة</string>
+    <string name="severity_low">منخفضة</string>
+    <string name="event_open">مفتوح</string>
+    <string name="event_in_progress">قيد المعالجة</string>
+    <string name="event_resolved">تم حلّه</string>
+    <string name="event_closed">مغلق</string>
+    <string name="action_resource">مشاركة مورد</string>
+    <string name="action_human">الاتصال بشخص</string>
+    <string name="action_referral">التوجيه إلى خدمة</string>
+    <string name="action_none">لا حاجة إلى إجراء</string>
+    <string name="trigger_distress">كلمة تدل على ضيق</string>
+    <string name="event_severity">الخطورة: %1$s</string>
+    <string name="event_card">أُبلغ عنه في %1$s\nالمرجع: %2$s</string>
+    <string name="event_delay">حُلّ خلال %1$s</string>
+    <string name="event_unassigned">غير مُسند</string>
+    <string name="event_trigger_label">السبب</string>
+    <string name="event_severity_label">الخطورة</string>
+    <string name="event_user_label">المستعملة (اسم مستعار)</string>
+    <string name="event_flagged_label">تاريخ الإبلاغ</string>
+    <string name="event_delay_label">مدة الحل</string>
+    <string name="event_not_resolved">لم يُحل بعد</string>
+    <string name="event_reviewer_label">مُسند إلى</string>
+    <string name="event_status_label">الحالة</string>
+    <string name="event_action_label">الإجراء المتخذ</string>
+    <string name="event_reviewer_error">أسند الحدث أولًا إلى مرجع.</string>
+    <string name="event_action_error">حدّد الإجراء المتخذ قبل الحل أو الإغلاق.</string>
+
+    <!-- Annuaire (B4) -->
+    <string name="action_add_service">إضافة خدمة</string>
+    <string name="label_service_name">اسم الخدمة</string>
+    <string name="label_service_governorate">الولاية</string>
+    <string name="service_card">%1$s · %2$s\nتم التحقق في %3$s</string>
+    <string name="service_to_verify">يحتاج إلى تحقق</string>
+    <string name="service_overdue_alert">⚠ لم يتم التحقق منذ أكثر من 12 شهرًا</string>
+    <string name="service_verification_heading">التحقق</string>
+    <string name="service_verified_on">آخر تحقق: %1$s</string>
+    <string name="service_form_new">حدّد كيف تحققت من هذه الخدمة. سيُسجَّل تاريخ اليوم.</string>
+    <string name="verification_phone">مكالمة هاتفية</string>
+    <string name="verification_visit">زيارة ميدانية</string>
+    <string name="verification_partner">تأكيد من شريك</string>
+    <string name="action_verify_service">تأكيد التحقق اليوم</string>
+    <string name="service_verified">سُجّل التحقق.</string>
+    <string name="service_method_error">اختر أولًا طريقة التحقق.</string>
+    <string name="service_phone_error">استعمل الأرقام والمسافات فقط، مع علامة + عند الحاجة.</string>
+    <string name="service_form_error">املأ الاسم والنوع والولاية. لخدمة جديدة، اختر أيضًا طريقة التحقق.</string>
+
+    <!-- Jeu -->
+    <string name="nav_game">اللعبة</string>
+    <string name="nav_game_description">وحدات للتعلّم على إيقاعك</string>
+    <string name="game_notice">هذه الوحدات المقترحة. ستصل أسئلتها في نسخة قادمة.</string>
+    <string name="game_empty">لا توجد وحدات في الوقت الحالي.</string>
+    <string name="module_title">وحدة اللعبة</string>
+    <string name="action_add_module">إضافة وحدة</string>
+    <string name="label_module_title">عنوان الوحدة</string>
+    <string name="label_module_active">ظاهرة للمستعملات</string>
+    <string name="module_active">نشطة</string>
+    <string name="module_hidden">مخفية عن المستعملات</string>
+    <string name="module_form_error">املأ العنوان والموضوع.</string>
+    <plurals name="staff_count">
+        <item quantity="zero">لا عناصر</item>
+        <item quantity="one">عنصر واحد</item>
+        <item quantity="two">عنصران</item>
+        <item quantity="few">%1$d عناصر</item>
+        <item quantity="many">%1$d عنصرًا</item>
+        <item quantity="other">%1$d عنصر</item>
+    </plurals>
+
+    <!-- B5 : demandes sur les données -->
+    <string name="my_data_intro">بياناتك ملك لك. اختاري طلبًا: سيعالجه فريق شفاء ويردّ عليك هنا.</string>
+    <string name="my_data_new">طلب جديد</string>
+    <string name="my_data_send">إرسال طلبي</string>
+    <string name="my_data_list">طلباتي</string>
+    <string name="my_data_empty">لم تقدّمي أي طلب.</string>
+    <string name="my_data_type_error">اختاري أولًا نوع الطلب.</string>
+    <string name="my_data_question">إرسال هذا الطلب؟</string>
+    <string name="my_data_sent">تم إرسال الطلب.</string>
+    <string name="my_data_already_open">لديك طلب من هذا النوع قيد المعالجة.</string>
+    <string name="my_data_sent_on">%1$s · أُرسل في %2$s</string>
+    <string name="my_data_answer">الرد: %1$s</string>
+    <string name="request_state_open">للمعالجة</string>
+    <string name="request_in_progress">قيد المعالجة</string>
+    <string name="request_state_closed">تمت معالجتها</string>
+    <string name="request_handled_by">يتولاها %1$s</string>
+    <string name="request_title">الطلب</string>
+    <string name="request_type_label">نوع الطلب</string>
+    <string name="request_received_label">تاريخ الورود</string>
+    <string name="request_closed_label">تاريخ المعالجة</string>
+    <string name="request_outcome_label">الرد المقدّم</string>
+    <string name="request_take">تولّي الطلب</string>
+    <string name="request_help">قم أولًا باللازم: تبويب الهويات للتصحيح، وتبويب الموافقات للسحب. ثم أجب المستعملة.</string>
+    <string name="request_outcome_hint">الرد (ستقرؤه المستعملة)</string>
+    <string name="request_inpdp">تم إعلام الهيئة الوطنية لحماية المعطيات الشخصية</string>
+    <string name="request_close">إغلاق الطلب</string>
+    <string name="request_close_question">إغلاق هذا الطلب؟</string>
+    <string name="request_close_details">سترى المستعملة ردك. لن يمكنك تعديله بعد ذلك.</string>
+    <string name="request_closed">تمت معالجة الطلب.</string>
+    <string name="answer_yes">نعم</string>
+    <string name="answer_no">لا</string>
+
+    <!-- B5 : suppression d'un compte -->
+    <string name="my_data_deletion_warning">سيُحذف حسابك وملفك وبياناتك الصحية ومحادثاتك نهائيًا. لن يمكنك تسجيل الدخول بعد ذلك.</string>
+    <string name="request_help_deletion">احذف الحساب لقبول الطلب: سيُغلق الطلب تلقائيًا. إذا تعذّر قبوله، أجب المستعملة ثم أغلق الطلب.</string>
+    <string name="delete_account">حذف الحساب نهائيًا</string>
+    <string name="delete_account_question">حذف هذا الحساب نهائيًا؟</string>
+    <string name="delete_account_details">سيُمحى: الرقم والاسم والملف والبيانات الصحية والمحادثات واللعبة والاستبيانات.\n\nسيبقى دون أي صلة بها: الموافقات والطلبات وأحداث السلامة وسجل الوصول.\n\nلا يمكن لأحد التراجع عن ذلك.</string>
+    <string name="delete_account_hint">أعد كتابة %1$s</string>
+    <string name="delete_account_confirm">حذف</string>
+    <string name="delete_account_done">تم حذف الحساب نهائيًا.</string>
+    <string name="access_accounts">الحسابات</string>
+
+    <!-- B6 : journal d'accès -->
+    <string name="access_log_title">سجل الوصول</string>
+    <string name="access_log_everyone">كل الفريق</string>
+    <string name="access_log_item">العنصر: %1$s. عرض الكل</string>
+    <string name="access_log_count">%1$d من %2$d عملية وصول</string>
+    <string name="access_log_more">عرض المزيد</string>
+    <string name="access_whole_list">القائمة كاملة</string>
+    <string name="period_all">كل الفترة</string>
+    <string name="period_day">24 ساعة</string>
+    <string name="period_week">7 أيام</string>
+    <string name="period_month">30 يومًا</string>
+
+    <!-- B7 : statistiques -->
+    <string name="statistics_title">الإحصائيات</string>
+    <string name="statistics_description">أرقام إجمالية دون التعرّف على أي شخص</string>
+    <string name="statistics_notice">« مخفي »: مجموعة تضم أقل من 5 أشخاص، أو رقم يسمح باستنتاجها. لا تُستعمل هنا أي بيانات صحية أو محادثات.</string>
+    <string name="statistics_users">مستعملة مسجّلة</string>
+    <string name="statistics_hidden">مخفي</string>
+    <string name="statistics_all_groups">كل المجموعات</string>
+    <string name="statistics_age">الفئات العمرية</string>
+    <string name="statistics_language">اللغة المفضلة</string>
+    <string name="statistics_governorate">الولايات</string>
+    <string name="statistics_consents">الموافقات السارية</string>
+    <string name="statistics_requests">مستعملات قدّمن طلبًا</string>
+    <plurals name="statistics_masked_groups">
+        <item quantity="zero">لا مجموعات أخرى</item>
+        <item quantity="one">مجموعة أخرى واحدة</item>
+        <item quantity="two">مجموعتان أخريان</item>
+        <item quantity="few">%1$d مجموعات أخرى</item>
+        <item quantity="many">%1$d مجموعة أخرى</item>
+        <item quantity="other">%1$d مجموعة أخرى</item>
+    </plurals>
+
+    <!-- Admin : comptes de l'équipe -->
+    <string name="staff_accounts_title">حسابات الفريق</string>
+    <string name="action_add_account">إضافة حساب</string>
+    <string name="account_info">%1$s · %2$s</string>
+    <string name="account_active">نشط</string>
+    <string name="account_mine">نشط · حسابك</string>
+    <string name="account_disabled">معطّل</string>
+    <string name="action_disable_account">تعطيل</string>
+    <string name="account_disable_question">تعطيل هذا الحساب؟</string>
+    <string name="account_disable_details">سيفقد %1$s الوصول إلى فضائه فورًا. تبقى أعماله السابقة في السجل.</string>
+    <string name="account_disable_done">تم تعطيل الحساب.</string>
+    <string name="action_enable_account">إعادة التفعيل</string>
+    <string name="account_enable_question">إعادة تفعيل هذا الحساب؟</string>
+    <string name="account_enable_details">سيستعيد %1$s الوصول إلى فضائه بالدور نفسه وكلمة السر نفسها.</string>
+    <string name="account_enable_done">تمت إعادة تفعيل الحساب.</string>
+    <string name="account_form_title">حساب جديد</string>
+    <string name="label_account_login">البريد الإلكتروني</string>
+    <string name="action_edit_account">تعديل</string>
+    <string name="account_edit_title">تعديل الحساب %1$s</string>
+    <string name="label_new_password">كلمة سر جديدة</string>
+    <string name="account_new_password_helper">اتركها فارغة للاحتفاظ بالقديمة. وإلا، 10 أحرف على الأقل: دوّنها للشخص المعني.</string>
+    <string name="account_login_error">أدخل عنوان بريد إلكتروني صالحًا.</string>
+    <string name="account_password_helper">10 أحرف على الأقل. دوّنها للشخص المعني: لن تظهر مرة أخرى.</string>
+    <string name="account_password_error">كلمة السر قصيرة جدًا أو طويلة جدًا: 10 أحرف على الأقل.</string>
+    <string name="account_role_heading">الدور</string>
+    <string name="account_role_error">اختر دورًا.</string>
+    <string name="action_create_staff_account">إنشاء الحساب</string>
+    <string name="account_created">تم إنشاء الحساب.</string>
+</resources>

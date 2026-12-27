@@ -29,4 +29,15 @@ public interface KbItemRepository extends JpaRepository<KbItem, String> {
     /** Vide si la fiche n'existe pas ou n'est pas visible. */
     @Query("select k from KbItem k where " + VISIBLE + " and k.contentId = :contentId")
     Optional<KbItem> findVisibleById(@Param("today") String today, @Param("contentId") String contentId);
+
+    /** Toutes les fiches d'un statut, pour l'équipe seulement ; un filtre null est ignoré. */
+    @Query("select k from KbItem k where (:status is null or k.approvalStatus = :status) order by k.contentId desc")
+    List<KbItem> findForStaff(@Param("status") String status);
+
+    /** Anciennes versions remplacées par cette fiche. */
+    List<KbItem> findBySupersededByContentId(String contentId);
+
+    /** Plus grand identifiant 'KB-0042' existant, ou null si la table est vide. */
+    @Query("select max(k.contentId) from KbItem k")
+    String findMaxContentId();
 }

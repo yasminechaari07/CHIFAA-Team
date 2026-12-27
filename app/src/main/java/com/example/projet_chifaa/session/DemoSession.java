@@ -20,7 +20,9 @@ public final class DemoSession {
         return account;
     }
 
+    /** Une seule personne connectée à la fois : la session de l'équipe est fermée. */
     public static void open(DemoAccount newAccount) {
+        StaffSession.close();
         account = newAccount;
     }
 

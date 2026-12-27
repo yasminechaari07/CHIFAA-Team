@@ -52,10 +52,10 @@ public abstract class AppTest {
     }
 
     protected void login() {
+        // Connexion commune : un numéro de téléphone mène au code reçu par SMS.
         tap(R.id.button_login);
-        checkText(R.id.toolbar, "Étape 1 sur 2");
-        type(R.id.input_phone, "00000000");
-        tap(R.id.button_receive_code);
+        type(R.id.input_login, "00000000");
+        tap(R.id.button_sign_in);
         type(R.id.input_code, DemoSession.SMS_CODE);
         tap(R.id.button_confirm_code);
         onView(withId(R.id.text_greeting)).check(matches(isDisplayed()));

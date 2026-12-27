@@ -2,7 +2,6 @@ package tn.chifaa.api.controller;
 
 import static org.hamcrest.Matchers.contains;
 import static org.hamcrest.Matchers.empty;
-import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.jwt;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
@@ -56,7 +55,7 @@ class LibraryTest {
     }
 
     private ResultActions list(String filters) throws Exception {
-        return mvc.perform(get("/api/library/sheets" + filters).with(jwt())).andExpect(status().isOk());
+        return mvc.perform(get("/api/library/sheets" + filters).with(TestTokens.user("pid-fictif"))).andExpect(status().isOk());
     }
 
     @Test
@@ -104,7 +103,7 @@ class LibraryTest {
     }
 
     private ResultActions read(String contentId) throws Exception {
-        return mvc.perform(get("/api/library/sheets/" + contentId).with(jwt()));
+        return mvc.perform(get("/api/library/sheets/" + contentId).with(TestTokens.user("pid-fictif")));
     }
 
     @Test
@@ -144,7 +143,7 @@ class LibraryTest {
     }
 
     private ResultActions search(String query) throws Exception {
-        return mvc.perform(get("/api/library/sheets").param("q", query).with(jwt()));
+        return mvc.perform(get("/api/library/sheets").param("q", query).with(TestTokens.user("pid-fictif")));
     }
 
     private void addText(String id, String title, String text) {

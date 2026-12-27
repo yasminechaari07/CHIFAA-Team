@@ -60,6 +60,7 @@ public class HomeActivity extends AppCompatActivity {
         ScreenInsets.applyExceptBottom(findViewById(R.id.home_root));
 
         toolbar = findViewById(R.id.toolbar);
+        toolbar.setSubtitle(R.string.role_user);
         toolbar.setOnMenuItemClickListener(this::onMenuItem);
 
         tabs = findViewById(R.id.bottom_navigation);

@@ -1,6 +1,8 @@
 package com.example.projet_chifaa.registration;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertTrue;
 
 import com.example.projet_chifaa.R;
 import com.example.projet_chifaa.session.DemoSession;
@@ -27,6 +29,16 @@ public class RegistrationValidatorTest {
         assertEquals(OK, RegistrationValidator.validatePhone("01.00-00 00(00)"));
         assertEquals(R.string.error_phone, RegistrationValidator.validatePhone("1234567"));
         assertEquals(R.string.error_phone, RegistrationValidator.validatePhone("0100abcd00"));
+    }
+
+    @Test
+    public void theLoginFieldTellsPhonesFromStaffIdentifiers() {
+        assertTrue(RegistrationValidator.looksLikePhone("20 123 456"));
+        assertTrue(RegistrationValidator.looksLikePhone("+216 20 123 456"));
+        assertTrue(RegistrationValidator.looksLikePhone("٢٠١٢٣٤٥٦"));
+        assertFalse(RegistrationValidator.looksLikePhone("donnees@chifaa.test"));
+        assertFalse(RegistrationValidator.looksLikePhone("DS-01"));
+        assertFalse(RegistrationValidator.looksLikePhone(""));
     }
 
     @Test

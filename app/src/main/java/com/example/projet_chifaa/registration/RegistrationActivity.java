@@ -6,6 +6,7 @@ import android.os.Bundle;
 import android.view.View;
 
 import androidx.activity.EdgeToEdge;
+import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
@@ -31,6 +32,7 @@ import com.google.android.material.progressindicator.LinearProgressIndicator;
 public class RegistrationActivity extends AppCompatActivity {
 
     private static final String EXTRA_LOGIN = "login";
+    private static final String EXTRA_PHONE = "phone";
 
     /** Âge, consentements, téléphone, code, profil. */
     private static final int REGISTRATION_STEPS = 1 + ConsentType.values().length + 3;
@@ -44,9 +46,11 @@ public class RegistrationActivity extends AppCompatActivity {
         context.startActivity(new Intent(context, RegistrationActivity.class));
     }
 
-    public static void openLogin(Context context) {
+    /** Connexion d'une utilisatrice, avec le numéro déjà saisi dans LoginActivity. */
+    public static void openLogin(Context context, String phone) {
         context.startActivity(new Intent(context, RegistrationActivity.class)
-                .putExtra(EXTRA_LOGIN, true));
+                .putExtra(EXTRA_LOGIN, true)
+                .putExtra(EXTRA_PHONE, phone));
     }
 
     @Override
@@ -71,6 +75,14 @@ public class RegistrationActivity extends AppCompatActivity {
 
     boolean isLogin() {
         return getIntent().getBooleanExtra(EXTRA_LOGIN, false);
+    }
+
+    /** Numéro venant de l'écran de connexion, une seule fois ; null ensuite. */
+    @Nullable
+    String takePhone() {
+        String phone = getIntent().getStringExtra(EXTRA_PHONE);
+        getIntent().removeExtra(EXTRA_PHONE);
+        return phone;
     }
 
     void onAgeAnswered(boolean adult) {

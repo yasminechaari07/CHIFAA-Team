@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Menu du responsable des données. La description sert aussi aux cartes du tableau de bord. -->
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item
+        android:id="@+id/staff_home"
+        android:icon="@drawable/ic_home"
+        android:title="@string/nav_home" />
+    <item
+        android:id="@+id/staff_consents"
+        android:icon="@drawable/ic_check"
+        android:title="@string/staff_tab_consents"
+        app:contentDescription="@string/staff_tab_consents_description" />
+    <item
+        android:id="@+id/staff_requests"
+        android:icon="@drawable/ic_list"
+        android:title="@string/staff_tab_requests"
+        app:contentDescription="@string/staff_tab_requests_description" />
+    <item
+        android:id="@+id/staff_identities"
+        android:icon="@drawable/ic_person"
+        android:title="@string/staff_tab_identities"
+        app:contentDescription="@string/staff_tab_identities_description" />
+    <item
+        android:id="@+id/staff_access_log"
+        android:icon="@drawable/ic_calendar"
+        android:title="@string/staff_tab_access_log"
+        app:contentDescription="@string/staff_tab_access_log_description" />
+</menu>

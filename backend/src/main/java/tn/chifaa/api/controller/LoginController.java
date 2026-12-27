@@ -12,6 +12,8 @@ import jakarta.validation.Valid;
 import tn.chifaa.api.service.AccountService;
 import tn.chifaa.api.service.dto.AccountDTO;
 import tn.chifaa.api.service.dto.LoginResponseDTO;
+import tn.chifaa.api.service.dto.OtpRequestDTO;
+import tn.chifaa.api.service.dto.OtpSentDTO;
 import tn.chifaa.api.service.dto.OtpVerifyRequestDTO;
 
 /** Connexion d'un compte existant et lecture de son propre compte. */
@@ -25,6 +27,13 @@ public class LoginController {
         this.accountService = accountService;
     }
 
+    /** Étape 1 : code envoyé seulement si le numéro a un compte, sinon 404. */
+    @PostMapping("/login/otp")
+    public OtpSentDTO requestCode(@Valid @RequestBody OtpRequestDTO request) {
+        return new OtpSentDTO(accountService.sendLoginCode(request.phone()));
+    }
+
+    /** Étape 2 : code vérifié, jeton de connexion renvoyé. */
     @PostMapping("/login")
     public LoginResponseDTO login(@Valid @RequestBody OtpVerifyRequestDTO request) {
         return new LoginResponseDTO(accountService.login(request.phone(), request.code()));

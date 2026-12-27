@@ -14,7 +14,7 @@ import com.example.projet_chifaa.home.HomeActivity;
 import com.example.projet_chifaa.session.DemoSession;
 import com.google.android.material.appbar.MaterialToolbar;
 
-/** Affiche un module qui n'a pas d'onglet : profil, mes données, espace équipe. */
+/** Affiche un module qui n'a pas d'onglet : profil, mes données. */
 public class DetailActivity extends AppCompatActivity {
 
     /** Argument du fragment : identifiant de l'élément à afficher, s'il y en a un. */

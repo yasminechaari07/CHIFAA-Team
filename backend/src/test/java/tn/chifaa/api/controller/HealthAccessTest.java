@@ -1,6 +1,5 @@
 package tn.chifaa.api.controller;
 
-import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.jwt;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
@@ -10,7 +9,7 @@ import org.junit.jupiter.api.Test;
 class HealthAccessTest extends HealthTestBase {
 
     private void checkAccess(String userPid, int expectedStatus) throws Exception {
-        mvc.perform(get("/api/health/access").with(jwt().jwt(token -> token.subject(userPid))))
+        mvc.perform(get("/api/health/access").with(TestTokens.user(userPid)))
                 .andExpect(status().is(expectedStatus));
     }
 

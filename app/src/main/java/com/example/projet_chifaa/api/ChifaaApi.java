@@ -31,10 +31,10 @@ public final class ChifaaApi {
     private ChifaaApi() {}
 
     /**
-     * Enregistre l'utilisatrice dans la base : création (POST) si userPid est null,
-     * sinon mise à jour (PUT). Le callback reçoit le userPid attribué par le serveur.
+     * Met à jour le profil du compte connecté : le serveur refuse tout autre compte.
+     * Le callback reçoit le userPid.
      */
-    public static void saveUser(@Nullable String userPid, UserProfile profile, Callback callback) {
+    public static void saveUser(String accessToken, String userPid, UserProfile profile, Callback callback) {
         JSONObject request = new JSONObject();
         try {
             request.put("ageBand", profile.ageBand.apiCode);
@@ -44,14 +44,10 @@ public final class ChifaaApi {
             // L'âge est confirmé pendant l'inscription : impossible d'arriver ici sans.
             request.put("ageConfirmed18plus", true);
         } catch (Exception exception) { throw new IllegalStateException(exception); }
-        if (userPid == null) {
-            send("POST", "/api/users", request, callback, "userPid");
-        } else {
-            send("PUT", "/api/users/" + userPid, request, callback, "userPid");
-        }
+        send("PUT", "/api/users/" + Uri.encode(userPid), request, accessToken, callback, "userPid");
     }
 
-    /** Demande un code : le serveur l'envoie par SMS à l'émulateur, jamais au numéro saisi. */
+    /** Inscription : demande un code. Le serveur l'envoie par SMS à l'émulateur, jamais au numéro saisi. */
     public static void requestCode(String phone, Callback callback) {
         send("POST", "/api/auth/otp", body("phone", phone), callback, "expiresIn");
     }
@@ -104,6 +100,11 @@ public final class ChifaaApi {
     /** Vrai si le serveur a répondu 409 : ce numéro a déjà un compte. */
     public static boolean isConflict(@Nullable String error) {
         return statusOf(error) == 409;
+    }
+
+    /** Connexion : demande un code ; erreur 404, sans SMS, si le numéro n'a pas de compte. */
+    public static void requestLoginCode(String phone, Callback callback) {
+        send("POST", "/api/v1/auth/login/otp", body("phone", phone), callback, "expiresIn");
     }
 
     /** Connexion : le callback reçoit le jeton du compte existant. */
@@ -179,6 +180,21 @@ public final class ChifaaApi {
         send("GET", "/api/directory/services/" + Uri.encode(id), null, accessToken, callback, null);
     }
 
+    /** Modules du jeu proposés aux utilisatrices (tableau JSON). */
+    public static void loadGameModules(String accessToken, Callback callback) {
+        send("GET", "/api/game/modules", null, accessToken, callback, null);
+    }
+
+    /** Demandes de l'utilisatrice sur ses données (tableau JSON). */
+    public static void loadMyRequests(String accessToken, Callback callback) {
+        send("GET", "/api/my-data/requests", null, accessToken, callback, null);
+    }
+
+    /** Nouvelle demande ; erreur 409 si une demande du même type est déjà ouverte. */
+    public static void sendMyRequest(String accessToken, String type, Callback callback) {
+        send("POST", "/api/my-data/requests", body("type", type), accessToken, callback, null);
+    }
+
     /** Ouvre une conversation ; le callback reçoit la réponse JSON (sessionId, privacyNotice). */
     public static void openChat(String accessToken, Callback callback) {
         send("POST", "/api/chat/sessions", new JSONObject(), accessToken, callback, null);
@@ -221,9 +237,9 @@ public final class ChifaaApi {
     }
 
     /** Le callback reçoit le champ resultKey de la réponse, ou toute la réponse s'il est null. */
-    private static void send(String method, String path, @Nullable JSONObject body,
-                             @Nullable String accessToken, Callback callback,
-                             @Nullable String resultKey) {
+    static void send(String method, String path, @Nullable JSONObject body,
+                     @Nullable String accessToken, Callback callback,
+                     @Nullable String resultKey) {
         IO.execute(() -> {
             HttpURLConnection connection = null;
             try {

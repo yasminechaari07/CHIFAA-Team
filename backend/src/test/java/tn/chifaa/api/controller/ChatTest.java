@@ -4,7 +4,6 @@ import static org.hamcrest.Matchers.contains;
 import static org.hamcrest.Matchers.containsString;
 import static org.hamcrest.Matchers.empty;
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.jwt;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
@@ -59,19 +58,19 @@ class ChatTest {
     }
 
     private String openSession(String userPid) throws Exception {
-        String body = mvc.perform(post("/api/chat/sessions").with(jwt().jwt(token -> token.subject(userPid))))
+        String body = mvc.perform(post("/api/chat/sessions").with(TestTokens.user(userPid)))
                 .andExpect(status().isCreated()).andReturn().getResponse().getContentAsString();
         return body.replaceAll(".*\"sessionId\":\"([^\"]+)\".*", "$1");
     }
 
     private ResultActions send(String userPid, String sessionId, String text) throws Exception {
         return mvc.perform(post("/api/chat/sessions/" + sessionId + "/messages")
-                .with(jwt().jwt(token -> token.subject(userPid)))
+                .with(TestTokens.user(userPid))
                 .contentType(MediaType.APPLICATION_JSON).content("{\"text\":\"" + text + "\"}"));
     }
 
     private ResultActions read(String userPid, String path) throws Exception {
-        return mvc.perform(get("/api/chat/sessions" + path).with(jwt().jwt(token -> token.subject(userPid))));
+        return mvc.perform(get("/api/chat/sessions" + path).with(TestTokens.user(userPid)));
     }
 
     @Test
@@ -133,7 +132,7 @@ class ChatTest {
 
     @Test
     void privacyNoticeIsGivenWhenAConversationOpens() throws Exception {
-        mvc.perform(post("/api/chat/sessions").with(jwt().jwt(token -> token.subject(AMEL))))
+        mvc.perform(post("/api/chat/sessions").with(TestTokens.user(AMEL)))
                 .andExpect(jsonPath("$.privacyNotice", containsString("informations personnelles")))
                 .andExpect(jsonPath("$.privacyNotice", containsString("معلومات شخصية")));
     }
@@ -236,7 +235,7 @@ class ChatTest {
 
     private ResultActions rate(String userPid, String session, String messageId, String rating) throws Exception {
         return mvc.perform(put("/api/chat/sessions/" + session + "/messages/" + messageId + "/feedback")
-                .with(jwt().jwt(token -> token.subject(userPid)))
+                .with(TestTokens.user(userPid))
                 .contentType(MediaType.APPLICATION_JSON).content("{\"rating\":" + rating + "}"));
     }
 

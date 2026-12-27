@@ -11,6 +11,7 @@ import com.example.projet_chifaa.companion.ChatFragment;
 import com.example.projet_chifaa.companion.ChatHistoryFragment;
 import com.example.projet_chifaa.directory.DirectoryFragment;
 import com.example.projet_chifaa.directory.ServiceFragment;
+import com.example.projet_chifaa.game.GameFragment;
 import com.example.projet_chifaa.health.CareJourneyFragment;
 import com.example.projet_chifaa.health.CheckinFragment;
 import com.example.projet_chifaa.health.CheckinHistoryFragment;
@@ -18,6 +19,7 @@ import com.example.projet_chifaa.health.FertilityFragment;
 import com.example.projet_chifaa.health.HealthFragment;
 import com.example.projet_chifaa.library.LibraryFragment;
 import com.example.projet_chifaa.library.SheetFragment;
+import com.example.projet_chifaa.mydata.MyDataFragment;
 import com.example.projet_chifaa.profile.ProfileFragment;
 import com.example.projet_chifaa.registration.ConsentType;
 import com.example.projet_chifaa.session.DemoAccount;
@@ -37,6 +39,8 @@ public enum Destination {
             R.string.nav_companion, R.string.nav_companion_description),
     DIRECTORY("M6", true, R.id.nav_directory, R.drawable.ic_place,
             R.string.nav_directory, R.string.nav_directory_description),
+    GAME("Jeu", true, 0, R.drawable.ic_game,
+            R.string.nav_game, R.string.nav_game_description),
     PROFILE("M2", true, 0, R.drawable.ic_person,
             R.string.nav_profile, R.string.nav_profile_description),
     MY_DATA("M7", true, 0, R.drawable.ic_lock,
@@ -64,9 +68,7 @@ public enum Destination {
     CHAT("M5", false, 0, R.drawable.ic_chat,
             R.string.nav_companion, R.string.nav_companion_description),
     ABOUT("M1", false, 0, R.drawable.ic_heart,
-            R.string.about_title, R.string.about_intro),
-    STAFF("B1", false, 0, R.drawable.ic_staff,
-            R.string.nav_staff, R.string.nav_staff_description);
+            R.string.about_title, R.string.about_intro);
 
     /** Code du module dans le cahier des charges. */
     public final String moduleCode;
@@ -114,6 +116,10 @@ public enum Destination {
                 return new DirectoryFragment();
             case SERVICE:
                 return new ServiceFragment();
+            case MY_DATA:
+                return new MyDataFragment();
+            case GAME:
+                return new GameFragment();
             case COMPANION:
             case CHAT:
                 return new ChatFragment();
@@ -129,7 +135,6 @@ public enum Destination {
     /** Il faut un compte, et en plus le consentement santé pour tout l'espace santé. */
     public boolean isAllowed(@Nullable DemoAccount account) {
         switch (this) {
-            case STAFF:
             case ABOUT:
                 return true;
             case HEALTH:

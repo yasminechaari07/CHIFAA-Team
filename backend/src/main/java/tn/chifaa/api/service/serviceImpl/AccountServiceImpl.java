@@ -1,6 +1,5 @@
 package tn.chifaa.api.service.serviceImpl;
 
-import java.time.Duration;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.time.ZoneOffset;
@@ -11,13 +10,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
-import org.springframework.security.oauth2.jose.jws.MacAlgorithm;
-import org.springframework.security.oauth2.jwt.JwsHeader;
-import org.springframework.security.oauth2.jwt.JwtClaimsSet;
-import org.springframework.security.oauth2.jwt.JwtEncoder;
-import org.springframework.security.oauth2.jwt.JwtEncoderParameters;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
@@ -29,6 +22,7 @@ import tn.chifaa.api.repository.ConsentRepository;
 import tn.chifaa.api.repository.IdentityRepository;
 import tn.chifaa.api.repository.UserRepository;
 import tn.chifaa.api.security.IdentityCrypto;
+import tn.chifaa.api.security.TokenFactory;
 import tn.chifaa.api.service.AccountService;
 import tn.chifaa.api.service.OtpService;
 import tn.chifaa.api.service.dto.AccountDTO;
@@ -50,21 +44,18 @@ public class AccountServiceImpl implements AccountService {
     private final UserMapper userMapper;
     private final IdentityCrypto crypto;
     private final OtpService otpService;
-    private final JwtEncoder jwtEncoder;
-    private final Duration tokenTtl;
+    private final TokenFactory tokenFactory;
 
     public AccountServiceImpl(UserRepository userRepository, IdentityRepository identityRepository,
                               ConsentRepository consentRepository, UserMapper userMapper,
-                              IdentityCrypto crypto, OtpService otpService, JwtEncoder jwtEncoder,
-                              @Value("${chifaa.jwt.ttl:PT12H}") Duration tokenTtl) {
+                              IdentityCrypto crypto, OtpService otpService, TokenFactory tokenFactory) {
         this.userRepository = userRepository;
         this.identityRepository = identityRepository;
         this.consentRepository = consentRepository;
         this.userMapper = userMapper;
         this.crypto = crypto;
         this.otpService = otpService;
-        this.jwtEncoder = jwtEncoder;
-        this.tokenTtl = tokenTtl;
+        this.tokenFactory = tokenFactory;
     }
 
     /** Si une insertion échoue, rien n'est enregistré (rollback des trois tables). */
@@ -123,17 +114,25 @@ public class AccountServiceImpl implements AccountService {
             consent.setCaptureMethod("In-app");
             consentRepository.save(consent);
         }
-        return new RegisterResponseDTO(user.getUserPid(), purposes, createToken(user.getUserPid()));
+        return new RegisterResponseDTO(user.getUserPid(), purposes, tokenFactory.forUser(user.getUserPid()));
+    }
+
+    @Override
+    public long sendLoginCode(String phone) {
+        // Le numéro est chiffré dans la base : on le cherche par son empreinte.
+        if (!identityRepository.existsByPhoneHash(crypto.hash(phone))) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Aucun compte pour ce numéro");
+        }
+        return otpService.sendCode(phone);
     }
 
     @Override
     @Transactional(readOnly = true)
     public String login(String phone, String code) {
-        // Le code est vérifié d'abord : on ne révèle pas à une inconnue si un numéro est inscrit.
         otpService.consumeVerification(phone, otpService.verifyCode(phone, code));
         Identity identity = identityRepository.findByPhoneHash(crypto.hash(phone))
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Aucun compte pour ce numéro"));
-        return createToken(identity.getUser().getUserPid());
+        return tokenFactory.forUser(identity.getUser().getUserPid());
     }
 
     @Override
@@ -148,15 +147,6 @@ public class AccountServiceImpl implements AccountService {
         }
         latest.values().removeIf(status -> !"Given".equals(status));
         return new AccountDTO(userMapper.toDto(user), List.copyOf(latest.keySet()));
-    }
-
-    /** Jeton signé : il contient seulement l'identifiant pseudonyme et les dates. */
-    private String createToken(String userPid) {
-        Instant now = Instant.now();
-        JwtClaimsSet claims = JwtClaimsSet.builder()
-                .subject(userPid).issuedAt(now).expiresAt(now.plus(tokenTtl)).build();
-        JwsHeader header = JwsHeader.with(MacAlgorithm.HS256).build();
-        return jwtEncoder.encode(JwtEncoderParameters.from(header, claims)).getTokenValue();
     }
 
     /** Numéro suivant pour les identifiants 'CS-00001' (format imposé par schema.sql). */

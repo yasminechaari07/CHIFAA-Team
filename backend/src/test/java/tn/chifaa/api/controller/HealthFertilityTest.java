@@ -1,7 +1,6 @@
 package tn.chifaa.api.controller;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.jwt;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
@@ -26,11 +25,11 @@ class HealthFertilityTest extends HealthTestBase {
     }
 
     private ResultActions read(String userPid) throws Exception {
-        return mvc.perform(get("/api/health/fertility").with(jwt().jwt(token -> token.subject(userPid))));
+        return mvc.perform(get("/api/health/fertility").with(TestTokens.user(userPid)));
     }
 
     private ResultActions save(String path, String userPid, String json) throws Exception {
-        return mvc.perform(put("/api/health/" + path).with(jwt().jwt(token -> token.subject(userPid)))
+        return mvc.perform(put("/api/health/" + path).with(TestTokens.user(userPid))
                 .contentType(MediaType.APPLICATION_JSON).content(json));
     }
 
@@ -49,7 +48,7 @@ class HealthFertilityTest extends HealthTestBase {
     void choiceDoesNotChangeTheJourney() throws Exception {
         save("journey", AMEL, "{\"cancerType\":\"Breast\",\"treatments\":[\"Surgery\"]}").andExpect(status().isOk());
         save("fertility", AMEL, "{\"interested\":true}").andExpect(status().isOk());
-        mvc.perform(get("/api/health/journey").with(jwt().jwt(token -> token.subject(AMEL))))
+        mvc.perform(get("/api/health/journey").with(TestTokens.user(AMEL)))
                 .andExpect(jsonPath("$.cancerType").value("Breast"))
                 .andExpect(jsonPath("$.treatments[0]").value("Surgery"));
     }

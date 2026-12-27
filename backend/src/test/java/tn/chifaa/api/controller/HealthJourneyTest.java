@@ -1,7 +1,6 @@
 package tn.chifaa.api.controller;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.jwt;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
@@ -38,11 +37,11 @@ class HealthJourneyTest extends HealthTestBase {
     }
 
     private ResultActions read(String userPid) throws Exception {
-        return mvc.perform(get("/api/health/journey").with(jwt().jwt(token -> token.subject(userPid))));
+        return mvc.perform(get("/api/health/journey").with(TestTokens.user(userPid)));
     }
 
     private ResultActions save(String userPid, String json) throws Exception {
-        return mvc.perform(put("/api/health/journey").with(jwt().jwt(token -> token.subject(userPid)))
+        return mvc.perform(put("/api/health/journey").with(TestTokens.user(userPid))
                 .contentType(MediaType.APPLICATION_JSON).content(json));
     }
 

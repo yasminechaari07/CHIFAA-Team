@@ -35,6 +35,11 @@ public final class RegistrationValidator {
         return name.isEmpty() || NAME.matcher(name).matches() ? OK : R.string.error_name;
     }
 
+    /** Vrai pour « 20 123 456 » ou « +216... », faux pour un e-mail ou un identifiant. */
+    public static boolean looksLikePhone(String value) {
+        return normalizeNumber(value).matches("\\+?[0-9]+");
+    }
+
     @StringRes
     public static int validatePhone(String value) {
         String phone = normalizeNumber(value);

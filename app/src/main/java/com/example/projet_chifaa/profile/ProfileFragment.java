@@ -208,8 +208,7 @@ public class ProfileFragment extends Fragment {
         UserProfile profile = new UserProfile(viewModel.ageBand, viewModel.governorate,
                 viewModel.preferredLanguage);
         setSaving(true);
-        // POST si le compte n'est pas encore dans la base, PUT sinon.
-        ChifaaApi.saveUser(account.getUserPid(), profile, (userPid, error) -> {
+        ChifaaApi.saveUser(account.getAccessToken(), account.getUserPid(), profile, (userPid, error) -> {
             if (!isAdded()) return;
             setSaving(false);
             if (error != null) {

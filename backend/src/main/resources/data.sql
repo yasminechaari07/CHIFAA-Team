@@ -180,3 +180,53 @@ INSERT INTO organisation_languages (org_id, language) VALUES
 ('ORG-911', 'French'),
 ('ORG-911', 'MSA')
 ON CONFLICT (org_id, language) DO NOTHING;;
+
+-- Back-office : données TEST, pour essayer les espaces du personnel. À RETIRER avant toute vraie
+-- utilisation. Aucune ne désigne une utilisatrice (user_pid vide).
+INSERT INTO game_modules (module_id, title, topic, active) VALUES
+('GM-01', 'TEST - Préparer son rendez-vous', 'TMP-APPOINTMENTS', 1),
+('GM-02', 'TEST - Reconnaître ses émotions', 'TMP-EMOTIONS', 1),
+('GM-03', 'TEST - Module désactivé', 'TMP-RIGHTS', 0)
+ON CONFLICT (module_id) DO NOTHING;;
+
+INSERT INTO safety_events (event_id, trigger_type, severity, event_status, flagged_at) VALUES
+('TEST-EVENT-1', 'TEST - déclencheur fictif', 'Medium', 'Open', strftime('%Y-%m-%dT%H:%M:%SZ', 'now', '-3 days')),
+('TEST-EVENT-2', 'TEST - déclencheur fictif', 'Critical', 'Open', strftime('%Y-%m-%dT%H:%M:%SZ', 'now', '-2 hours')),
+('TEST-EVENT-3', 'TEST - déclencheur fictif', 'Low', 'Open', strftime('%Y-%m-%dT%H:%M:%SZ', 'now', '-5 days'))
+ON CONFLICT (event_id) DO NOTHING;;
+
+INSERT INTO data_requests (request_id, record_type, received_at, closed_at, outcome) VALUES
+('REQ-901', 'Access request', strftime('%Y-%m-%dT%H:%M:%SZ', 'now', '-4 days'), NULL, NULL),
+('REQ-902', 'Rectification', strftime('%Y-%m-%dT%H:%M:%SZ', 'now', '-20 days'),
+ strftime('%Y-%m-%dT%H:%M:%SZ', 'now', '-15 days'), 'TEST - demande fictive traitée')
+ON CONFLICT (request_id) DO NOTHING;;
+
+-- Statistiques (B7) : 24 utilisatrices TEST, sans identité ni téléphone (connexion impossible). Sans elles,
+-- presque tous les groupes ont moins de 5 personnes et sont masqués. À RETIRER avec les données ci-dessus, puis :
+-- DELETE FROM users WHERE user_pid LIKE 'TEST-USER-%'
+INSERT INTO users (user_pid, age_band, governorate, preferred_language, age_confirmed_18plus) VALUES
+('TEST-USER-01', '40–49', 'TN-11', 'Darija', 1),
+('TEST-USER-02', '40–49', 'TN-61', 'French', 1),
+('TEST-USER-03', '40–49', 'TN-51', 'Darija', 1),
+('TEST-USER-04', '40–49', 'TN-11', 'MSA', 1),
+('TEST-USER-05', '40–49', 'TN-61', 'Darija', 1),
+('TEST-USER-06', '40–49', 'TN-11', 'French', 1),
+('TEST-USER-07', '40–49', 'TN-51', 'Darija', 1),
+('TEST-USER-08', '40–49', 'TN-21', 'Darija', 1),
+('TEST-USER-09', '50–59', 'TN-11', 'Mixed', 1),
+('TEST-USER-10', '50–59', 'TN-61', 'French', 1),
+('TEST-USER-11', '50–59', 'TN-51', 'Darija', 1),
+('TEST-USER-12', '50–59', 'TN-11', 'Darija', 1),
+('TEST-USER-13', '50–59', 'TN-71', 'French', 1),
+('TEST-USER-14', '50–59', 'TN-61', 'Darija', 1),
+('TEST-USER-15', '30–39', 'TN-11', 'Darija', 1),
+('TEST-USER-16', '30–39', 'TN-51', 'MSA', 1),
+('TEST-USER-17', '30–39', 'TN-61', 'French', 1),
+('TEST-USER-18', '30–39', 'TN-11', 'Darija', 1),
+('TEST-USER-19', '30–39', 'TN-23', 'Darija', 1),
+('TEST-USER-20', '60+', 'TN-61', 'French', 1),
+('TEST-USER-21', '60+', 'TN-51', 'Mixed', 1),
+('TEST-USER-22', '60+', 'TN-11', 'Darija', 1),
+('TEST-USER-23', '18–29', 'TN-33', 'French', 1),
+('TEST-USER-24', '18–29', 'TN-82', 'MSA', 1)
+ON CONFLICT (user_pid) DO NOTHING;;

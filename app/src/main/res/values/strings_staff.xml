@@ -1,0 +1,329 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Connexion, espaces de l'équipe, demandes et jeu. Chaque texte doit aussi exister dans values-ar/strings_staff.xml. -->
+<resources>
+    <!-- Connexion commune (B1) -->
+    <string name="login_subtitle">Utilisatrice : saisissez votre numéro de téléphone. Équipe CHIFAA : saisissez votre identifiant et votre mot de passe.</string>
+    <string name="label_login">E-mail, identifiant ou téléphone</string>
+    <string name="helper_login">Avec un numéro de téléphone, vous recevez un code par SMS.</string>
+    <string name="label_password">Mot de passe</string>
+    <string name="action_sign_in">Se connecter</string>
+    <string name="login_error_credentials">Identifiant ou mot de passe incorrect.</string>
+    <string name="login_error_too_many">Trop d\'essais. Attendez 5 minutes, puis réessayez.</string>
+
+    <!-- Rôles -->
+    <string name="role_user">Espace utilisatrice</string>
+    <string name="role_data_steward">Responsable des données</string>
+    <string name="role_data_steward_intro">Protégez les données des utilisatrices. Chaque consultation est notée dans le journal d\'accès.</string>
+    <string name="role_clinical_reviewer">Relecteur clinique</string>
+    <string name="role_clinical_reviewer_intro">Relisez les fiches avant leur publication. Aucune fiche n\'est visible sans votre approbation.</string>
+    <string name="role_safety_reviewer">Référent sécurité</string>
+    <string name="role_safety_reviewer_intro">Suivez les événements de sécurité, du signalement à la résolution.</string>
+    <string name="role_content_team">Équipe contenu</string>
+    <string name="role_content_team_intro">Écrivez les fiches et tenez à jour l\'annuaire et les modules du jeu.</string>
+    <string name="role_admin">Admin</string>
+    <string name="role_admin_intro">Créez, modifiez et désactivez les comptes de l\'équipe. Vous n\'avez accès à aucune donnée d\'utilisatrice.</string>
+    <string name="staff_space_title">Espace %1$s</string>
+    <string name="staff_code">Code %1$s</string>
+
+    <!-- Onglets et cartes des tableaux de bord -->
+    <string name="staff_tab_consents">Accords</string>
+    <string name="staff_tab_consents_description">Consulter les consentements et enregistrer un retrait</string>
+    <string name="staff_tab_requests">Demandes</string>
+    <string name="staff_tab_requests_description">Répondre aux demandes des utilisatrices</string>
+    <string name="staff_tab_identities">Identités</string>
+    <string name="staff_tab_identities_description">Consulter ou rectifier une identité</string>
+    <string name="staff_tab_access_log">Journal</string>
+    <string name="staff_tab_access_log_description">Voir qui a consulté quelles données</string>
+    <string name="staff_tab_pending">À valider</string>
+    <string name="staff_tab_pending_description">Fiches en attente de validation clinique</string>
+    <string name="staff_tab_reviewed">Relues</string>
+    <string name="staff_tab_reviewed_description">Fiches approuvées ou retirées</string>
+    <string name="staff_tab_events">Événements</string>
+    <string name="staff_tab_events_description">Tous les événements, du plus grave au moins grave</string>
+    <string name="staff_tab_my_events">Mes suivis</string>
+    <string name="staff_tab_my_events_description">Les événements qui vous sont attribués</string>
+    <string name="staff_tab_sheets">Fiches</string>
+    <string name="staff_tab_sheets_description">Écrire et modifier les fiches, voir les brouillons</string>
+    <string name="staff_tab_services">Annuaire</string>
+    <string name="staff_tab_services_description">Ajouter, modifier et vérifier les services</string>
+    <string name="staff_tab_modules">Jeu</string>
+    <string name="staff_tab_modules_description">Gérer les modules du jeu</string>
+    <string name="staff_tab_accounts">Comptes</string>
+    <string name="staff_tab_accounts_description">Ajouter, modifier ou désactiver un compte</string>
+
+    <!-- Titres des listes -->
+    <string name="staff_pending_title">Fiches à valider</string>
+    <string name="staff_reviewed_title">Fiches relues</string>
+    <string name="staff_events_title">Événements de sécurité</string>
+    <string name="staff_my_events_title">Mes événements</string>
+    <string name="staff_sheets_title">Fiches de contenu</string>
+    <string name="staff_services_title">Services de l\'annuaire</string>
+    <string name="staff_modules_title">Modules du jeu</string>
+    <string name="staff_list_empty">Rien à afficher ici.</string>
+
+    <!-- Commun -->
+    <string name="action_confirm">Confirmer</string>
+    <string name="action_cancel">Annuler</string>
+    <string name="staff_saved">C\'est enregistré.</string>
+    <string name="staff_error_invalid">Le serveur a refusé : une réponse manque ou n\'est pas valable.</string>
+    <string name="staff_error_forbidden">Votre rôle ne permet pas cette action.</string>
+    <string name="staff_error_not_found">Cet élément n\'existe plus.</string>
+    <string name="staff_error_conflict">Impossible : cet élément a changé entre-temps, ou cette valeur existe déjà. Revenez à la liste pour le revoir.</string>
+    <string name="staff_error_no_space">Ce compte n\'a pas d\'espace dans l\'application.</string>
+    <string name="staff_error_local_network">Sans l\'accès au réseau local, l\'application ne peut pas joindre le serveur de test. Appuyez de nouveau sur « Se connecter » pour l\'autoriser.</string>
+    <string name="delay_minutes">%1$d min</string>
+    <string name="delay_hours">%1$d h %2$d min</string>
+    <string name="delay_days">%1$d j %2$d h</string>
+
+    <!-- Consentements -->
+    <string name="purpose_service">Utilisation du service</string>
+    <string name="purpose_health">Données de santé</string>
+    <string name="purpose_ai_training">Réutilisation pour entraîner une IA</string>
+    <string name="purpose_interview">Entretien de recherche</string>
+    <string name="purpose_survey">Enquête</string>
+    <string name="purpose_usability">Test d\'utilisation</string>
+    <string name="purpose_recording">Enregistrement</string>
+    <string name="consent_state_given">Donné</string>
+    <string name="consent_state_withdrawn">Retiré</string>
+    <string name="consent_state_expired">Expiré</string>
+    <string name="consent_card">%1$s · version %4$s\nUtilisatrice : %2$s\nDonné le %3$s</string>
+    <string name="consent_withdrawn_on">Retiré le %1$s</string>
+    <string name="action_withdraw_consent">Enregistrer un retrait</string>
+    <string name="withdraw_question">Enregistrer le retrait ?</string>
+    <string name="withdraw_details">À faire seulement si l\'utilisatrice l\'a demandé. Seule l\'utilisatrice pourra redonner son accord.</string>
+
+    <!-- Demandes -->
+    <string name="request_access">Accès aux données</string>
+    <string name="request_rectification">Rectification</string>
+    <string name="request_deletion">Suppression</string>
+    <string name="request_withdrawal">Retrait d\'un consentement</string>
+    <string name="request_incident">Incident ou violation de données</string>
+    <string name="request_card">%1$s\nUtilisatrice : %2$s\nReçue le %3$s</string>
+    <string name="request_open">En attente de traitement</string>
+    <string name="request_closed_on">Traitée le %1$s</string>
+
+    <!-- Journal -->
+    <string name="access_read">Lecture</string>
+    <string name="access_export">Export</string>
+    <string name="access_edit">Modification</string>
+    <string name="access_delete">Suppression</string>
+    <string name="access_for_safety">Suivi de sécurité</string>
+    <string name="access_for_support">Assistance</string>
+    <string name="access_for_analysis">Analyse</string>
+    <string name="access_for_maintenance">Maintenance</string>
+    <string name="access_for_audit">Audit</string>
+    <string name="access_for_other">Autre</string>
+    <string name="access_card_title">%1$s · %2$s</string>
+    <string name="access_card">%1$s\nRaison : %2$s\nÉlément : %3$s</string>
+
+    <!-- Identités -->
+    <string name="identity_title">Identité</string>
+    <string name="identity_notice">Le numéro et le surnom sont chiffrés. Les afficher sera noté dans le journal d\'accès, avec votre code.</string>
+    <string name="action_show_identity">Afficher l\'identité</string>
+    <string name="action_rectify_identity">Enregistrer la rectification</string>
+    <string name="identity_created_on">Compte créé le %1$s</string>
+    <string name="identity_phone_error">Format attendu : + puis 8 à 15 chiffres, sans espace.</string>
+    <string name="identity_question">Rectifier cette identité ?</string>
+    <string name="identity_question_details">L\'utilisatrice se connectera avec ce numéro. Vérifiez bien sa demande.</string>
+
+    <!-- Fiches (B2) -->
+    <string name="sheet_card">%1$s · %2$s\n%3$s · %4$s</string>
+    <string name="sheet_newer_version">Version plus récente : %1$s</string>
+    <string name="sheet_status_label">Statut</string>
+    <string name="sheet_version_label">Version</string>
+    <string name="review_reviewer">Code du relecteur</string>
+    <string name="review_decision">Votre décision</string>
+    <string name="review_expiry_date">Date d\'expiration</string>
+    <string name="review_dates_error">La revue ne peut pas être dans le futur, et l\'expiration doit être après aujourd\'hui.</string>
+    <string name="action_approve">Approuver cliniquement</string>
+    <string name="action_retire">Retirer la fiche</string>
+    <string name="approve_question">Approuver cette fiche ?</string>
+    <string name="approve_details">Elle sera visible par les utilisatrices tout de suite, avec votre code comme relecteur. Une ancienne version sera retirée.</string>
+    <string name="retire_question">Retirer cette fiche ?</string>
+    <string name="retire_details">Les utilisatrices ne pourront pas ou plus la lire.</string>
+    <string name="sheet_approved">Fiche approuvée et publiée.</string>
+    <string name="sheet_retired">Fiche retirée.</string>
+    <string name="action_add_sheet">Ajouter une fiche</string>
+    <string name="label_sheet_title">Titre</string>
+    <string name="label_sheet_text">Texte de la fiche</string>
+    <string name="label_sheet_source">Source</string>
+    <string name="action_save_draft">Enregistrer le brouillon</string>
+    <string name="sheet_form_new">La fiche sera un brouillon. Un relecteur clinique devra l\'approuver avant sa publication.</string>
+    <string name="sheet_form_draft">Brouillon %1$s. Vos changements créent un nouveau numéro de version, à faire approuver.</string>
+    <string name="sheet_form_new_version">Cette fiche (%1$s) a déjà été relue : elle ne change pas. Vos changements créent une nouvelle version, en brouillon, à faire approuver.</string>
+    <string name="sheet_form_superseded">Cette fiche a une version plus récente. Modifiez plutôt %1$s.</string>
+    <string name="sheet_form_error">Remplissez le titre, le texte, la source, le sujet et la langue.</string>
+    <string name="sheet_form_saved">Brouillon enregistré. Il attend la validation clinique.</string>
+
+    <!-- Sécurité (B3) -->
+    <string name="event_title">Suivi de l\'événement</string>
+    <string name="sort_severity">Trier par gravité</string>
+    <string name="sort_date">Trier par date</string>
+    <string name="severity_critical">Critique</string>
+    <string name="severity_high">Élevée</string>
+    <string name="severity_medium">Moyenne</string>
+    <string name="severity_low">Faible</string>
+    <string name="event_open">Ouvert</string>
+    <string name="event_in_progress">En cours</string>
+    <string name="event_resolved">Résolu</string>
+    <string name="event_closed">Clos</string>
+    <string name="action_resource">Ressource partagée</string>
+    <string name="action_human">Personne contactée</string>
+    <string name="action_referral">Orientation vers un service</string>
+    <string name="action_none">Aucune action nécessaire</string>
+    <string name="trigger_distress">Mot-clé de détresse</string>
+    <string name="event_severity">Gravité : %1$s</string>
+    <string name="event_card">Signalé le %1$s\nRéférent : %2$s</string>
+    <string name="event_delay">Résolu en %1$s</string>
+    <string name="event_unassigned">Non attribué</string>
+    <string name="event_trigger_label">Déclencheur</string>
+    <string name="event_severity_label">Gravité</string>
+    <string name="event_user_label">Utilisatrice (pseudonyme)</string>
+    <string name="event_flagged_label">Signalé le</string>
+    <string name="event_delay_label">Délai de résolution</string>
+    <string name="event_not_resolved">Pas encore résolu</string>
+    <string name="event_reviewer_label">Attribué à</string>
+    <string name="event_status_label">Statut</string>
+    <string name="event_action_label">Action menée</string>
+    <string name="event_reviewer_error">Attribuez d\'abord l\'événement à un référent.</string>
+    <string name="event_action_error">Indiquez l\'action menée avant de résoudre ou de clore.</string>
+
+    <!-- Annuaire (B4) -->
+    <string name="action_add_service">Ajouter un service</string>
+    <string name="label_service_name">Nom du service</string>
+    <string name="label_service_governorate">Gouvernorat</string>
+    <string name="service_card">%1$s · %2$s\nVérifié le %3$s</string>
+    <string name="service_to_verify">À revérifier</string>
+    <string name="service_overdue_alert">⚠ Non vérifié depuis plus de 12 mois</string>
+    <string name="service_verification_heading">Vérification</string>
+    <string name="service_verified_on">Dernière vérification : %1$s</string>
+    <string name="service_form_new">Indiquez comment vous avez vérifié ce service. La date du jour sera enregistrée.</string>
+    <string name="verification_phone">Appel téléphonique</string>
+    <string name="verification_visit">Visite sur place</string>
+    <string name="verification_partner">Confirmation d\'un partenaire</string>
+    <string name="action_verify_service">Marquer comme vérifié aujourd\'hui</string>
+    <string name="service_verified">Vérification enregistrée.</string>
+    <string name="service_method_error">Choisissez d\'abord le moyen de vérification.</string>
+    <string name="service_phone_error">Utilisez seulement des chiffres et des espaces, avec un + si besoin.</string>
+    <string name="service_form_error">Remplissez le nom, le type et le gouvernorat. Pour un nouveau service, choisissez aussi le moyen de vérification.</string>
+
+    <!-- Jeu -->
+    <string name="nav_game">Jeu</string>
+    <string name="nav_game_description">Les modules pour apprendre à votre rythme</string>
+    <string name="game_notice">Voici les modules proposés. Leurs quiz arriveront dans une prochaine version.</string>
+    <string name="game_empty">Aucun module pour le moment.</string>
+    <string name="module_title">Module du jeu</string>
+    <string name="action_add_module">Ajouter un module</string>
+    <string name="label_module_title">Titre du module</string>
+    <string name="label_module_active">Visible par les utilisatrices</string>
+    <string name="module_active">Actif</string>
+    <string name="module_hidden">Caché aux utilisatrices</string>
+    <string name="module_form_error">Remplissez le titre et le sujet.</string>
+    <plurals name="staff_count">
+        <item quantity="one">%1$d élément</item>
+        <item quantity="many">%1$d d\'éléments</item>
+        <item quantity="other">%1$d éléments</item>
+    </plurals>
+
+    <!-- B5 : demandes sur les données -->
+    <string name="my_data_intro">Vos données vous appartiennent. Choisissez une demande : l\'équipe CHIFAA la traite et vous répond ici.</string>
+    <string name="my_data_new">Nouvelle demande</string>
+    <string name="my_data_send">Envoyer ma demande</string>
+    <string name="my_data_list">Mes demandes</string>
+    <string name="my_data_empty">Vous n\'avez fait aucune demande.</string>
+    <string name="my_data_type_error">Choisissez d\'abord une demande.</string>
+    <string name="my_data_question">Envoyer cette demande ?</string>
+    <string name="my_data_sent">Demande envoyée.</string>
+    <string name="my_data_already_open">Vous avez déjà une demande de ce type en cours.</string>
+    <string name="my_data_sent_on">%1$s · envoyée le %2$s</string>
+    <string name="my_data_answer">Réponse : %1$s</string>
+    <string name="request_state_open">À traiter</string>
+    <string name="request_in_progress">En cours de traitement</string>
+    <string name="request_state_closed">Traitées</string>
+    <string name="request_handled_by">Prise en charge par %1$s</string>
+    <string name="request_title">Demande</string>
+    <string name="request_type_label">Type de demande</string>
+    <string name="request_received_label">Reçue le</string>
+    <string name="request_closed_label">Traitée le</string>
+    <string name="request_outcome_label">Réponse donnée</string>
+    <string name="request_take">Prendre en charge</string>
+    <string name="request_help">Faites d\'abord le nécessaire : onglet Identités pour une rectification, onglet Accords pour un retrait. Puis répondez à l\'utilisatrice.</string>
+    <string name="request_outcome_hint">Réponse (l\'utilisatrice la lira)</string>
+    <string name="request_inpdp">Autorité de protection des données (INPDP) prévenue</string>
+    <string name="request_close">Clore la demande</string>
+    <string name="request_close_question">Clore cette demande ?</string>
+    <string name="request_close_details">L\'utilisatrice verra votre réponse. Vous ne pourrez plus la modifier.</string>
+    <string name="request_closed">Demande traitée.</string>
+    <string name="answer_yes">Oui</string>
+    <string name="answer_no">Non</string>
+
+    <!-- B5 : suppression d'un compte -->
+    <string name="my_data_deletion_warning">Votre compte, votre profil, vos données de santé et vos conversations seront supprimés définitivement. Vous ne pourrez plus vous connecter.</string>
+    <string name="request_help_deletion">Supprimez le compte pour accepter la demande : elle sera close toute seule. Si vous ne pouvez pas l\'accepter, répondez à l\'utilisatrice, puis clôturez la demande.</string>
+    <string name="delete_account">Supprimer définitivement le compte</string>
+    <string name="delete_account_question">Supprimer ce compte définitivement ?</string>
+    <string name="delete_account_details">Seront effacés : numéro, surnom, profil, santé, conversations, jeu et enquêtes.\n\nResteront, sans lien avec elle : accords, demandes, événements de sécurité et journal d\'accès.\n\nPersonne ne pourra annuler.</string>
+    <string name="delete_account_hint">Recopiez %1$s</string>
+    <string name="delete_account_confirm">Supprimer</string>
+    <string name="delete_account_done">Compte supprimé définitivement.</string>
+    <string name="access_accounts">Comptes</string>
+
+    <!-- B6 : journal d'accès -->
+    <string name="access_log_title">Journal d\'accès</string>
+    <string name="access_log_everyone">Toute l\'équipe</string>
+    <string name="access_log_item">Élément : %1$s. Tout afficher</string>
+    <string name="access_log_count">%1$d sur %2$d accès</string>
+    <string name="access_log_more">Afficher plus</string>
+    <string name="access_whole_list">liste entière</string>
+    <string name="period_all">Toute la période</string>
+    <string name="period_day">24 heures</string>
+    <string name="period_week">7 jours</string>
+    <string name="period_month">30 jours</string>
+
+    <!-- B7 : statistiques -->
+    <string name="statistics_title">Statistiques</string>
+    <string name="statistics_description">Chiffres d\'ensemble, sans aucune personne reconnaissable</string>
+    <string name="statistics_notice">« Masqué » : groupe de moins de 5 personnes, ou chiffre qui permettrait de le deviner. Aucune donnée de santé ni conversation n\'est utilisée ici.</string>
+    <string name="statistics_users">utilisatrices inscrites</string>
+    <string name="statistics_hidden">Masqué</string>
+    <string name="statistics_all_groups">Tous les groupes</string>
+    <string name="statistics_age">Tranches d\'âge</string>
+    <string name="statistics_language">Langue préférée</string>
+    <string name="statistics_governorate">Gouvernorats</string>
+    <string name="statistics_consents">Accords en cours</string>
+    <string name="statistics_requests">Utilisatrices ayant fait une demande</string>
+    <plurals name="statistics_masked_groups">
+        <item quantity="one">%1$d autre groupe</item>
+        <item quantity="many">%1$d d\'autres groupes</item>
+        <item quantity="other">%1$d autres groupes</item>
+    </plurals>
+
+    <!-- Admin : comptes de l'équipe -->
+    <string name="staff_accounts_title">Comptes de l\'équipe</string>
+    <string name="action_add_account">Ajouter un compte</string>
+    <string name="account_info">%1$s · %2$s</string>
+    <string name="account_active">Actif</string>
+    <string name="account_mine">Actif · votre compte</string>
+    <string name="account_disabled">Désactivé</string>
+    <string name="action_disable_account">Désactiver</string>
+    <string name="account_disable_question">Désactiver ce compte ?</string>
+    <string name="account_disable_details">%1$s perdra tout de suite l\'accès à son espace. Ses actions passées restent dans le journal.</string>
+    <string name="account_disable_done">Compte désactivé.</string>
+    <string name="action_enable_account">Réactiver</string>
+    <string name="account_enable_question">Réactiver ce compte ?</string>
+    <string name="account_enable_details">%1$s retrouvera l\'accès à son espace, avec le même rôle et le même mot de passe.</string>
+    <string name="account_enable_done">Compte réactivé.</string>
+    <string name="account_form_title">Nouveau compte</string>
+    <string name="label_account_login">E-mail</string>
+    <string name="action_edit_account">Modifier</string>
+    <string name="account_edit_title">Modifier le compte %1$s</string>
+    <string name="label_new_password">Nouveau mot de passe</string>
+    <string name="account_new_password_helper">Laissez vide pour garder l\'ancien. Sinon, 10 caractères minimum : notez-le pour la personne.</string>
+    <string name="account_login_error">Saisissez une adresse e-mail valable.</string>
+    <string name="account_password_helper">10 caractères minimum. Notez-le pour la personne : il ne sera plus affiché.</string>
+    <string name="account_password_error">Mot de passe trop court ou trop long : 10 caractères minimum.</string>
+    <string name="account_role_heading">Rôle</string>
+    <string name="account_role_error">Choisissez un rôle.</string>
+    <string name="action_create_staff_account">Créer le compte</string>
+    <string name="account_created">Compte créé.</string>
+</resources>

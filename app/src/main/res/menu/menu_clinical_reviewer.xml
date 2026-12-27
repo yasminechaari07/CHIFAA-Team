@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Menu du relecteur clinique. La description sert aussi aux cartes du tableau de bord. -->
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item
+        android:id="@+id/staff_home"
+        android:icon="@drawable/ic_home"
+        android:title="@string/nav_home" />
+    <item
+        android:id="@+id/staff_pending"
+        android:icon="@drawable/ic_list"
+        android:title="@string/staff_tab_pending"
+        app:contentDescription="@string/staff_tab_pending_description" />
+    <item
+        android:id="@+id/staff_reviewed"
+        android:icon="@drawable/ic_check"
+        android:title="@string/staff_tab_reviewed"
+        app:contentDescription="@string/staff_tab_reviewed_description" />
+</menu>

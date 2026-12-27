@@ -15,7 +15,8 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         app:logo="@drawable/ic_pink_ribbon"
-        app:menu="@menu/menu_home" />
+        app:menu="@menu/menu_home"
+        app:subtitleCentered="true" />
 
     <androidx.fragment.app.FragmentContainerView
         android:id="@+id/fragment_container"

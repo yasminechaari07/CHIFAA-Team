@@ -12,29 +12,29 @@ import com.google.android.material.textfield.TextInputLayout;
 import java.util.Objects;
 
 /** Outils communs aux champs de saisie. */
-final class FormFields {
+public final class FormFields {
 
     private FormFields() {
         // Classe utilitaire : pas d'instance.
     }
 
-    static EditText input(TextInputLayout layout) {
+    public static EditText input(TextInputLayout layout) {
         return Objects.requireNonNull(layout.getEditText());
     }
 
-    static String text(TextInputLayout layout) {
+    public static String text(TextInputLayout layout) {
         return input(layout).getText().toString();
     }
 
     /** Affiche ou efface l'erreur d'un champ ; renvoie true si le champ est valide. */
-    static boolean showError(TextInputLayout layout, @StringRes int error) {
+    public static boolean showError(TextInputLayout layout, @StringRes int error) {
         boolean valid = error == RegistrationValidator.OK;
         layout.setError(valid ? null : layout.getContext().getString(error));
         return valid;
     }
 
     /** La touche « Terminé » du clavier valide le formulaire. */
-    static void onDone(TextInputLayout layout, Runnable action) {
+    public static void onDone(TextInputLayout layout, Runnable action) {
         input(layout).setOnEditorActionListener((v, actionId, event) -> {
             if (actionId == EditorInfo.IME_ACTION_DONE) {
                 action.run();
@@ -48,7 +48,7 @@ final class FormFields {
      * Efface l'erreur dès que l'utilisatrice corrige le champ. À appeler après la
      * restauration : sinon, remettre le texte en place effacerait l'erreur affichée.
      */
-    static void clearErrorWhileTyping(TextInputLayout layout) {
+    public static void clearErrorWhileTyping(TextInputLayout layout) {
         input(layout).addTextChangedListener(new TextWatcher() {
             @Override
             public void beforeTextChanged(CharSequence s, int start, int count, int after) {

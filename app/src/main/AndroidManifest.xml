@@ -39,10 +39,48 @@
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
 
-        <!-- Écrans sans onglet : profil, mes données, espace équipe. -->
+        <!-- Écrans sans onglet : profil, mes données, jeu. -->
         <activity
             android:name=".navigation.DetailActivity"
             android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- B1 : connexion commune à tous les rôles. -->
+        <activity
+            android:name=".auth.LoginActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- Un espace par rôle de l'équipe. configChanges : une rotation ne perd pas la saisie. -->
+        <activity
+            android:name=".staff.data.DataStewardActivity"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden"
+            android:exported="false"
+            android:theme="@style/Theme.Chifaa.DataSteward"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".staff.clinical.ClinicalReviewerActivity"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden"
+            android:exported="false"
+            android:theme="@style/Theme.Chifaa.ClinicalReviewer"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".staff.safety.SafetyReviewerActivity"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden"
+            android:exported="false"
+            android:theme="@style/Theme.Chifaa.SafetyReviewer"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".staff.content.ContentTeamActivity"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden"
+            android:exported="false"
+            android:theme="@style/Theme.Chifaa.ContentTeam"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".staff.admin.AdminActivity"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden"
+            android:exported="false"
+            android:theme="@style/Theme.Chifaa.Admin"
             android:windowSoftInputMode="adjustResize" />
 
         <!-- Garde la langue choisie sur les téléphones antérieurs à Android 13. -->

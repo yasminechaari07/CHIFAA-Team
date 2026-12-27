@@ -17,4 +17,8 @@ public interface OrganisationRepository extends JpaRepository<Organisation, Stri
             + " order by o.orgId")
     List<Organisation> search(@Param("governorate") String governorate,
                               @Param("serviceType") String serviceType);
+
+    /** Plus grand identifiant avant 'ORG-900' (901 et suivants : services TEST), ou null. */
+    @Query("select max(o.orgId) from Organisation o where o.orgId < 'ORG-900'")
+    String findMaxRealOrgId();
 }

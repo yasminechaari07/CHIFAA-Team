@@ -4,6 +4,7 @@ import android.os.Bundle;
 import android.view.View;
 import android.view.inputmethod.EditorInfo;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
@@ -56,7 +57,14 @@ public class PhoneFragment extends Fragment {
     @Override
     public void onResume() {
         super.onResume();
-        ((RegistrationActivity) requireActivity()).showStepFromEnd(1);
+        RegistrationActivity activity = (RegistrationActivity) requireActivity();
+        activity.showStepFromEnd(1);
+        String phone = activity.takePhone();
+        if (phone != null) {
+            // Numéro déjà saisi dans l'écran de connexion : le code est demandé tout de suite.
+            FormFields.input(phoneLayout).setText(phone);
+            submit();
+        }
     }
 
     private void submit() {
@@ -99,9 +107,14 @@ public class PhoneFragment extends Fragment {
         if (!button.isEnabled()) return; // Demande déjà en cours (touche « OK » du clavier).
         button.setEnabled(false);
         // Le serveur envoie le code par SMS à l'émulateur (jamais au numéro saisi).
-        ChifaaApi.requestCode(phone, (expiresIn, error) -> {
+        ChifaaApi.Callback callback = (expiresIn, error) -> {
             if (!isAdded()) return;
             button.setEnabled(true);
+            if (ChifaaApi.statusOf(error) == 404) {
+                // Connexion avec un numéro absent de la base : on reste sur cet écran.
+                Toast.makeText(requireContext(), R.string.error_no_account, Toast.LENGTH_LONG).show();
+                return;
+            }
             if (error != null) {
                 phoneLayout.setError(getString(ChifaaApi.statusOf(error) == 400
                         ? R.string.error_phone : R.string.error_api_unreachable));
@@ -110,6 +123,11 @@ public class PhoneFragment extends Fragment {
             if (isResumed() && !getParentFragmentManager().isStateSaved()) {
                 ((RegistrationActivity) requireActivity()).onPhoneCompleted();
             }
-        });
+        };
+        if (((RegistrationActivity) requireActivity()).isLogin()) {
+            ChifaaApi.requestLoginCode(phone, callback);
+        } else {
+            ChifaaApi.requestCode(phone, callback);
+        }
     }
 }

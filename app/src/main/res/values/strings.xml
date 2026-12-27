@@ -31,9 +31,8 @@
     <string name="nav_profile">Mon profil</string>
     <string name="nav_profile_description">Tranche d\'âge, gouvernorat et langue</string>
     <string name="nav_my_data">Mes données</string>
-    <string name="nav_my_data_description">Mes consentements, l\'export et la suppression</string>
+    <string name="nav_my_data_description">Demander à voir, corriger ou supprimer mes données</string>
     <string name="nav_staff">Espace équipe</string>
-    <string name="nav_staff_description">Réservé aux membres de l\'équipe CHIFAA</string>
     <string name="action_logout">Se déconnecter</string>
     <string name="coming_soon">Cet écran arrivera avec le module %1$s.</string>
 
@@ -95,7 +94,7 @@
     <string name="error_phone">Numéro invalide : 8 à 15 chiffres, avec un + si besoin.</string>
     <string name="error_code">Ce code n\'est pas le bon. Vérifiez-le et réessayez.</string>
     <string name="code_sent_notice">Un code à 6 chiffres vient d\'être envoyé par SMS. Il est valable 5 minutes.</string>
-    <string name="error_no_account">Aucun compte pour ce numéro. Revenez à l\'accueil pour créer un compte.</string>
+    <string name="error_no_account">Aucun compte pour ce numéro : il faudrait créer un compte.</string>
     <string name="error_code_expired">Ce code a expiré. Revenez en arrière pour en recevoir un nouveau.</string>
     <string name="error_code_too_many_attempts">Trop d\'essais. Revenez en arrière pour recevoir un nouveau code.</string>
     <string name="error_verification_expired">La vérification du numéro a expiré. Revenez à l\'étape du téléphone pour recevoir un nouveau code.</string>

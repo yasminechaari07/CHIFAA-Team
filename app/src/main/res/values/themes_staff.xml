@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Espaces de l'équipe : le thème CHIFAA avec la couleur du rôle (voir AndroidManifest.xml). -->
+<resources>
+    <style name="Theme.Chifaa.DataSteward" parent="Theme.Projet_CHIFAA">
+        <item name="colorPrimary">@color/staff_data</item>
+        <item name="colorOnPrimary">@color/staff_data_on</item>
+        <item name="colorPrimaryContainer">@color/staff_data_container</item>
+        <item name="colorOnPrimaryContainer">@color/staff_data_on_container</item>
+        <item name="colorSecondary">@color/staff_data</item>
+        <item name="colorOnSecondary">@color/staff_data_on</item>
+        <item name="colorSecondaryContainer">@color/staff_data_container</item>
+        <item name="colorOnSecondaryContainer">@color/staff_data_on_container</item>
+        <item name="android:colorBackground">?attr/colorSurface</item>
+    </style>
+
+    <style name="Theme.Chifaa.ClinicalReviewer" parent="Theme.Projet_CHIFAA">
+        <item name="colorPrimary">@color/staff_clinical</item>
+        <item name="colorOnPrimary">@color/staff_clinical_on</item>
+        <item name="colorPrimaryContainer">@color/staff_clinical_container</item>
+        <item name="colorOnPrimaryContainer">@color/staff_clinical_on_container</item>
+        <item name="colorSecondary">@color/staff_clinical</item>
+        <item name="colorOnSecondary">@color/staff_clinical_on</item>
+        <item name="colorSecondaryContainer">@color/staff_clinical_container</item>
+        <item name="colorOnSecondaryContainer">@color/staff_clinical_on_container</item>
+        <item name="android:colorBackground">?attr/colorSurface</item>
+    </style>
+
+    <style name="Theme.Chifaa.SafetyReviewer" parent="Theme.Projet_CHIFAA">
+        <item name="colorPrimary">@color/staff_safety</item>
+        <item name="colorOnPrimary">@color/staff_safety_on</item>
+        <item name="colorPrimaryContainer">@color/staff_safety_container</item>
+        <item name="colorOnPrimaryContainer">@color/staff_safety_on_container</item>
+        <item name="colorSecondary">@color/staff_safety</item>
+        <item name="colorOnSecondary">@color/staff_safety_on</item>
+        <item name="colorSecondaryContainer">@color/staff_safety_container</item>
+        <item name="colorOnSecondaryContainer">@color/staff_safety_on_container</item>
+        <item name="android:colorBackground">?attr/colorSurface</item>
+    </style>
+
+    <style name="Theme.Chifaa.ContentTeam" parent="Theme.Projet_CHIFAA">
+        <item name="colorPrimary">@color/staff_content</item>
+        <item name="colorOnPrimary">@color/staff_content_on</item>
+        <item name="colorPrimaryContainer">@color/staff_content_container</item>
+        <item name="colorOnPrimaryContainer">@color/staff_content_on_container</item>
+        <item name="colorSecondary">@color/staff_content</item>
+        <item name="colorOnSecondary">@color/staff_content_on</item>
+        <item name="colorSecondaryContainer">@color/staff_content_container</item>
+        <item name="colorOnSecondaryContainer">@color/staff_content_on_container</item>
+        <item name="android:colorBackground">?attr/colorSurface</item>
+    </style>
+
+    <style name="Theme.Chifaa.Admin" parent="Theme.Projet_CHIFAA">
+        <item name="colorPrimary">@color/staff_admin</item>
+        <item name="colorOnPrimary">@color/staff_admin_on</item>
+        <item name="colorPrimaryContainer">@color/staff_admin_container</item>
+        <item name="colorOnPrimaryContainer">@color/staff_admin_on_container</item>
+        <item name="colorSecondary">@color/staff_admin</item>
+        <item name="colorOnSecondary">@color/staff_admin_on</item>
+        <item name="colorSecondaryContainer">@color/staff_admin_container</item>
+        <item name="colorOnSecondaryContainer">@color/staff_admin_on_container</item>
+        <item name="android:colorBackground">?attr/colorSurface</item>
+    </style>
+</resources>
