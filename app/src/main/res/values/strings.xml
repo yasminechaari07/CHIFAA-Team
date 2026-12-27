@@ -25,9 +25,9 @@
     <string name="nav_library">Fiches</string>
     <string name="nav_library_description">Des informations claires, à lire à votre rythme</string>
     <string name="nav_companion">Compagnon</string>
-    <string name="nav_companion_description">Posez vos questions et trouvez une fiche utile</string>
+    <string name="nav_companion_description">Le chatbot CHIFAA, pour poser vos questions</string>
     <string name="nav_directory">Annuaire</string>
-    <string name="nav_directory_description">Trouver un service près de chez vous</string>
+    <string name="nav_directory_description">Professionnels et services près de chez vous</string>
     <string name="nav_profile">Mon profil</string>
     <string name="nav_profile_description">Tranche d\'âge, gouvernorat et langue</string>
     <string name="nav_my_data">Mes données</string>
@@ -37,8 +37,8 @@
     <string name="coming_soon">Cet écran arrivera avec le module %1$s.</string>
 
     <!-- Accueil -->
-    <string name="home_greeting">Bonjour</string>
-    <string name="home_greeting_name">Bonjour %1$s</string>
+    <string name="home_greeting">Bienvenue dans CHIFAA</string>
+    <string name="home_greeting_name">Bienvenue %1$s dans CHIFAA</string>
     <string name="home_subtitle">Que souhaitez-vous faire aujourd\'hui ?</string>
 
     <!-- M1 : parcours -->

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Fond des cartes : opaque pour l'équipe, légèrement transparent pour l'utilisatrice. -->
+    <attr name="chifaaCardColor" format="color" />
+</resources>

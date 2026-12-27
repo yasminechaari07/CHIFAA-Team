@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Prendre soin de soi : un lotus au calme. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="320dp"
+    android:height="160dp"
+    android:viewportWidth="320"
+    android:viewportHeight="160">
+    <path android:pathData="M0,0h320v160h-320z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:endX="320"
+                android:endY="160"
+                android:startX="0"
+                android:startY="0"
+                android:type="linear"
+                android:startColor="#FFF1F6EE"
+                android:endColor="#FFFCDCE7" />
+        </aapt:attr>
+    </path>
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:fillAlpha="0.6"
+        android:pathData="M102,78a58,58 0 1,0 116,0a58,58 0 1,0 -116,0z" />
+    <path
+        android:fillColor="#FFFCD3E0"
+        android:pathData="M160,112C148.8,86.6 120.2,81.4 104,97C110.2,118.5 137.6,128.4 160,112z" />
+    <path
+        android:fillColor="#FFFCD3E0"
+        android:pathData="M160,112C182.4,128.4 209.8,118.5 216,97C199.8,81.4 171.2,86.6 160,112z" />
+    <path
+        android:fillColor="#FFF7A8C4"
+        android:pathData="M160,112C159.9,81.3 132.9,62.1 109.4,69.6C106.2,94 129.8,117.2 160,112z" />
+    <path
+        android:fillColor="#FFF7A8C4"
+        android:pathData="M160,112C190.2,117.2 213.8,94 210.6,69.6C187.1,62.1 160.1,81.3 160,112z" />
+    <path
+        android:fillColor="#FFEC6A9C"
+        android:fillAlpha="0.8"
+        android:pathData="M160,112C173.7,81.8 156,50.3 129.6,46.7C115.4,69.3 128,103.1 160,112z" />
+    <path
+        android:fillColor="#FFEC6A9C"
+        android:fillAlpha="0.8"
+        android:pathData="M160,112C192,103.1 204.6,69.3 190.4,46.7C164,50.3 146.3,81.8 160,112z" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M160,112C183.4,89.2 180.8,51.2 160,36C139.2,51.2 136.6,89.2 160,112z" />
+    <path
+        android:fillColor="#FFFCD3E0"
+        android:pathData="M160,112C176.2,94 174.4,64 160,52C145.6,64 143.8,94 160,112z" />
+    <path
+        android:pathData="M70,122H250"
+        android:strokeColor="#FFA9CDB0"
+        android:strokeWidth="4"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M100,134H220"
+        android:strokeAlpha="0.7"
+        android:strokeColor="#FFA9CDB0"
+        android:strokeWidth="3.5"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M130,145H190"
+        android:strokeAlpha="0.5"
+        android:strokeColor="#FFA9CDB0"
+        android:strokeWidth="3"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+</vector>

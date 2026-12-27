@@ -25,9 +25,9 @@
     <string name="nav_library">المكتبة</string>
     <string name="nav_library_description">معلومات واضحة تقرئينها على مهلك</string>
     <string name="nav_companion">الرفيق</string>
-    <string name="nav_companion_description">اطرحي أسئلتك واعثري على معلومة مفيدة</string>
+    <string name="nav_companion_description">روبوت المحادثة في شفاء لطرح أسئلتك</string>
     <string name="nav_directory">الدليل</string>
-    <string name="nav_directory_description">البحث عن خدمة قريبة منك</string>
+    <string name="nav_directory_description">مختصون وخدمات قريبة منك</string>
     <string name="nav_profile">ملفي الشخصي</string>
     <string name="nav_profile_description">الفئة العمرية والولاية واللغة</string>
     <string name="nav_my_data">بياناتي</string>
@@ -37,8 +37,8 @@
     <string name="coming_soon">ستتوفر هذه الشاشة مع الوحدة %1$s.</string>
 
     <!-- Accueil -->
-    <string name="home_greeting">أهلًا بك</string>
-    <string name="home_greeting_name">أهلًا بك يا %1$s</string>
+    <string name="home_greeting">مرحبًا بك في شفاء</string>
+    <string name="home_greeting_name">مرحبًا بك يا %1$s في شفاء</string>
     <string name="home_subtitle">ماذا تودّين أن تفعلي اليوم؟</string>
 
     <!-- M1 : parcours -->

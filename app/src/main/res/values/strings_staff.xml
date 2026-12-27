@@ -209,7 +209,7 @@
 
     <!-- Jeu -->
     <string name="nav_game">Jeu</string>
-    <string name="nav_game_description">Les modules pour apprendre à votre rythme</string>
+    <string name="nav_game_description">Espace éducatif, pour apprendre à votre rythme</string>
     <string name="game_notice">Voici les modules proposés. Leurs quiz arriveront dans une prochaine version.</string>
     <string name="game_empty">Aucun module pour le moment.</string>
     <string name="module_title">Module du jeu</string>

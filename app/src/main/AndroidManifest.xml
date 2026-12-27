@@ -19,6 +19,7 @@
         <activity
             android:name=".MainActivity"
             android:exported="true"
+            android:theme="@style/Theme.Chifaa.User"
             android:windowSoftInputMode="adjustResize">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -31,24 +32,28 @@
         <activity
             android:name=".registration.RegistrationActivity"
             android:exported="false"
+            android:theme="@style/Theme.Chifaa.User"
             android:windowSoftInputMode="adjustResize" />
 
         <!-- Espace principal de l'utilisatrice : accueil et onglets. -->
         <activity
             android:name=".home.HomeActivity"
             android:exported="false"
+            android:theme="@style/Theme.Chifaa.User"
             android:windowSoftInputMode="adjustResize" />
 
         <!-- Écrans sans onglet : profil, mes données, jeu. -->
         <activity
             android:name=".navigation.DetailActivity"
             android:exported="false"
+            android:theme="@style/Theme.Chifaa.User"
             android:windowSoftInputMode="adjustResize" />
 
         <!-- B1 : connexion commune à tous les rôles. -->
         <activity
             android:name=".auth.LoginActivity"
             android:exported="false"
+            android:theme="@style/Theme.Chifaa.User"
             android:windowSoftInputMode="adjustResize" />
 
         <!-- Un espace par rôle de l'équipe. configChanges : une rotation ne perd pas la saisie. -->

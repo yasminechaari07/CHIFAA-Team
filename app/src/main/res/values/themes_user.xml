@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Espace de l'utilisatrice, de la bienvenue à l'accueil (voir AndroidManifest.xml).
+     Les espaces de l'équipe gardent leurs propres thèmes (themes_staff.xml).
+     L'image de fond est posée par ui/UserBackground.java. -->
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <style name="Theme.Chifaa.User" parent="Theme.Projet_CHIFAA">
+        <item name="colorPrimary">@color/user_primary</item>
+        <item name="colorOnPrimary">@color/user_on_primary</item>
+        <item name="colorPrimaryContainer">@color/user_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/user_on_primary_container</item>
+        <item name="colorPrimaryInverse">@color/user_primary_inverse</item>
+        <item name="colorSecondary">@color/user_secondary</item>
+        <item name="colorOnSecondary">@color/user_on_secondary</item>
+        <item name="colorSecondaryContainer">@color/user_secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/user_on_secondary_container</item>
+        <item name="android:colorBackground">@color/user_background</item>
+        <item name="colorOnBackground">@color/user_text_primary</item>
+        <item name="colorSurface">@color/user_surface</item>
+        <item name="colorSurfaceContainerHighest">@color/user_primary_container</item>
+        <item name="colorOnSurface">@color/user_text_primary</item>
+        <item name="colorOnSurfaceVariant">@color/user_text_secondary</item>
+        <item name="colorOutline">@color/user_outline</item>
+        <item name="colorOutlineVariant">@color/user_outline_soft</item>
+        <!-- Les surfaces surélevées (message du jour, menu latéral) restent blanches, sans teinte grise. -->
+        <item name="elevationOverlayEnabled">false</item>
+        <item name="chifaaCardColor">@color/user_card</item>
+    </style>
+
+    <!-- Titre d'une section de l'accueil. -->
+    <style name="Widget.Chifaa.HomeHeading" parent="Widget.AppCompat.TextView">
+        <item name="android:layout_marginStart">@dimen/home_margin</item>
+        <item name="android:layout_marginEnd">@dimen/home_margin</item>
+        <item name="android:layout_marginTop">28dp</item>
+        <item name="android:accessibilityHeading" tools:targetApi="28">true</item>
+        <item name="android:textAppearance">?attr/textAppearanceTitleLarge</item>
+        <item name="android:textColor">?attr/colorPrimary</item>
+    </style>
+
+    <!-- Message du jour, comme une citation. L'italique convient mal à l'arabe (voir values-ar). -->
+    <style name="Widget.Chifaa.Quote" parent="Widget.AppCompat.TextView">
+        <item name="android:textAppearance">?attr/textAppearanceTitleLarge</item>
+        <item name="android:textColor">?attr/colorOnSurface</item>
+        <item name="android:fontFamily">serif</item>
+        <item name="android:textStyle">italic</item>
+    </style>
+</resources>

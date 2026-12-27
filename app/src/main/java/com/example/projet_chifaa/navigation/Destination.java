@@ -31,16 +31,17 @@ import com.example.projet_chifaa.session.DemoAccount;
  * dans {@link #createFragment()}.</p>
  */
 public enum Destination {
-    HEALTH("M3", true, R.id.nav_health, R.drawable.ic_heart,
-            R.string.nav_health, R.string.nav_health_description),
-    LIBRARY("M4", true, R.id.nav_library, R.drawable.ic_library,
-            R.string.nav_library, R.string.nav_library_description),
+    // Modules : leur ordre ici est celui du menu latéral.
     COMPANION("M5", true, R.id.nav_companion, R.drawable.ic_chat,
             R.string.nav_companion, R.string.nav_companion_description),
     DIRECTORY("M6", true, R.id.nav_directory, R.drawable.ic_place,
             R.string.nav_directory, R.string.nav_directory_description),
     GAME("Jeu", true, 0, R.drawable.ic_game,
             R.string.nav_game, R.string.nav_game_description),
+    LIBRARY("M4", true, R.id.nav_library, R.drawable.ic_library,
+            R.string.nav_library, R.string.nav_library_description),
+    HEALTH("M3", true, R.id.nav_health, R.drawable.ic_heart,
+            R.string.nav_health, R.string.nav_health_description),
     PROFILE("M2", true, 0, R.drawable.ic_person,
             R.string.nav_profile, R.string.nav_profile_description),
     MY_DATA("M7", true, 0, R.drawable.ic_lock,
@@ -72,7 +73,7 @@ public enum Destination {
 
     /** Code du module dans le cahier des charges. */
     public final String moduleCode;
-    /** Vrai si le module a sa carte sur l'accueil. */
+    /** Vrai si le module est dans le menu latéral de l'accueil. */
     public final boolean onHome;
     /** Onglet de la barre du bas, ou 0 si l'écran s'ouvre par-dessus l'accueil. */
     @IdRes

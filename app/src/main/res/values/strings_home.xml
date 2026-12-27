@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Accueil de l'espace utilisatrice. Chaque texte doit aussi exister dans values-ar/strings_home.xml. -->
+<resources>
+    <!-- Témoignages réels : seulement un court résumé, le texte complet reste chez l'organisme.
+         Ne rien ajouter que la source ne confirme pas (guérison, citation...). -->
+    <string name="stories_title">Des histoires qui donnent de l\'espoir\u00A0❤️</string>
+    <string name="stories_subtitle">Découvrez les histoires de femmes qui partagent leur expérience, leur courage et leur parcours.</string>
+    <string name="stories_notice">Le témoignage complet s\'ouvre sur le site de l\'organisme. Chaque parcours est unique : le vôtre peut être différent.</string>
+    <string name="action_read_story">Lire le témoignage</string>
+    <!-- Lu par TalkBack : l'action, puis le titre de l'histoire. -->
+    <string name="action_read_story_description">Lire le témoignage : %1$s</string>
+    <string name="story_source">Source : %1$s</string>
+    <string name="error_no_browser">Aucun navigateur n\'est disponible pour ouvrir ce témoignage.</string>
+    <string name="source_arc">Fondation ARC</string>
+    <string name="source_curie">Institut Curie</string>
+    <string name="source_aphp">AP-HP</string>
+
+    <string name="story_emmanuelle_title">Faire face au cancer du sein et retrouver l\'espoir – Emmanuelle</string>
+    <string name="story_emmanuelle_summary">À travers son témoignage, Emmanuelle partage son expérience face au cancer du sein, le rôle de ses proches et l\'importance des avancées de la recherche dans son parcours.</string>
+    <string name="story_emmanuelle_category">Témoignage et espoir</string>
+    <string name="story_leila_title">Un cancer du sein à seulement 25 ans – Leïla</string>
+    <string name="story_leila_summary">Leïla raconte comment elle a découvert la maladie à un jeune âge, les différentes étapes de son parcours de soins et le soutien qui l\'a aidée à avancer.</string>
+    <string name="story_leila_category">Courage et résilience</string>
+    <string name="story_florence_title">Deux cancers du sein, un même combat – Florence</string>
+    <string name="story_florence_summary">Florence partage son expérience après deux cancers du sein. Son histoire évoque les difficultés rencontrées, la détermination et l\'importance de continuer à construire des projets.</string>
+    <string name="story_florence_category">Force et détermination</string>
+    <string name="story_corinne_title">Témoignage de Corinne – Institut Curie</string>
+    <string name="story_corinne_summary">Corinne raconte son parcours de soins, son expérience des traitements, son activité professionnelle et les différentes formes d\'accompagnement qui l\'ont aidée.</string>
+    <string name="story_corinne_category">Parcours et accompagnement</string>
+    <string name="story_dina_title">Témoignage de Dina – Institut Curie</string>
+    <string name="story_dina_summary">Dina partage son expérience face au cancer du sein, les traitements qu\'elle a traversés et l\'importance de la bienveillance, de la recherche et du soutien médical.</string>
+    <string name="story_dina_category">Espoir et recherche</string>
+    <string name="story_stephanie_title">Témoignage de Stéphanie Malphettes – AP-HP</string>
+    <string name="story_stephanie_summary">Stéphanie raconte son parcours, son expérience des traitements, le soutien de ses proches et son chemin pour retrouver confiance en elle et reprendre sa vie.</string>
+    <string name="story_stephanie_category">Reconstruction et confiance en soi</string>
+    <string name="story_laika_title">Témoignage de Laïka Thomas – AP-HP</string>
+    <string name="story_laika_summary">Laïka partage son expérience personnelle après l\'annonce du cancer du sein et explique comment elle a dû adapter son quotidien et son organisation.</string>
+    <string name="story_laika_category">Vie quotidienne et courage</string>
+
+    <!-- Vous n'êtes pas seules -->
+    <string name="together_title">Vous n\'êtes pas seules</string>
+    <string name="together_message">Partager ce que vous vivez avec une proche, une association ou d\'autres femmes concernées peut alléger le quotidien. L\'annuaire réunit des lieux d\'écoute et d\'entraide entre pairs.</string>
+    <string name="action_find_support">Trouver du soutien</string>
+    <string name="action_talk_companion">Poser une question au Compagnon</string>
+
+    <!-- Prendre soin de soi -->
+    <string name="self_care_title">Prendre soin de soi</string>
+    <string name="self_care_emotions_title">Accueillir ses émotions</string>
+    <string name="self_care_emotions_text">Tristesse, colère, peur ou joie : tout ce que vous ressentez a sa place.</string>
+    <string name="self_care_confidence_title">Garder confiance en soi</string>
+    <string name="self_care_confidence_text">Vous restez vous-même, avec vos goûts, vos talents et vos projets.</string>
+    <string name="self_care_rest_title">S\'accorder du repos</string>
+    <string name="self_care_rest_text">Faire une pause n\'est pas renoncer. Offrez-vous un moment rien que pour vous.</string>
+    <string name="self_care_help_title">Demander de l\'aide</string>
+    <string name="self_care_help_text">Un proche, une association ou votre équipe soignante peut vous écouter.</string>
+    <string name="action_read_sheets">Découvrir les fiches</string>
+
+    <!-- Un message pour aujourd'hui : un par jour, à tour de rôle (home/DailyMessage.java). -->
+    <string name="daily_message_title">Un message pour aujourd\'hui</string>
+    <string-array name="daily_messages">
+        <item>Vous avez le droit d\'avancer à votre rythme.</item>
+        <item>Même les petits progrès méritent d\'être célébrés.</item>
+        <item>Vous méritez d\'être entourée, écoutée et soutenue.</item>
+        <item>Demander de l\'aide est aussi une preuve de courage.</item>
+        <item>Votre maladie ne définit pas toute votre identité.</item>
+        <item>Aujourd\'hui, soyez aussi douce avec vous-même qu\'avec une amie.</item>
+        <item>Se reposer, c\'est aussi prendre soin de soi.</item>
+        <item>Toutes vos émotions sont légitimes, même les plus difficiles.</item>
+        <item>Un pas après l\'autre, c\'est déjà avancer.</item>
+        <item>Votre voix compte : posez toutes vos questions.</item>
+    </string-array>
+
+    <!-- Menu latéral -->
+    <string name="action_open_menu">Ouvrir le menu</string>
+    <string name="home_shortcuts_title">Vos espaces CHIFAA</string>
+</resources>

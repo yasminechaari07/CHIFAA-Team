@@ -26,6 +26,7 @@ import com.example.projet_chifaa.session.StaffAccount;
 import com.example.projet_chifaa.session.StaffSession;
 import com.example.projet_chifaa.staff.StaffRole;
 import com.example.projet_chifaa.ui.ApiChoice;
+import com.example.projet_chifaa.ui.UserBackground;
 import com.google.android.material.appbar.MaterialToolbar;
 import com.google.android.material.textfield.TextInputLayout;
 
@@ -66,6 +67,7 @@ public class LoginActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
+        UserBackground.apply(this);
         setContentView(R.layout.activity_login);
         ScreenInsets.applyAll(findViewById(R.id.login_root));
         ((MaterialToolbar) findViewById(R.id.toolbar)).setNavigationOnClickListener(v ->

@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Accueil en arabe. Traduction à faire relire avant toute utilisation réelle. -->
+<resources>
+    <string name="stories_title">قصص تمنح الأمل\u00A0❤️</string>
+    <string name="stories_subtitle">اكتشفي قصص نساء يشاركن تجربتهن وشجاعتهن ومسارهن.</string>
+    <string name="stories_notice">تُفتح الشهادة الكاملة على موقع المؤسسة، وهي باللغة الفرنسية. كل مسار فريد: قد يكون مسارك مختلفًا.</string>
+    <string name="action_read_story">قراءة الشهادة</string>
+    <string name="action_read_story_description">قراءة الشهادة: %1$s</string>
+    <string name="story_source">المصدر: %1$s</string>
+    <string name="error_no_browser">لا يوجد متصفّح لفتح هذه الشهادة.</string>
+    <string name="source_arc">مؤسسة ARC</string>
+    <string name="source_curie">معهد كوري</string>
+    <string name="source_aphp">AP-HP</string>
+
+    <string name="story_emmanuelle_title">مواجهة سرطان الثدي واستعادة الأمل – إيمانويل</string>
+    <string name="story_emmanuelle_summary">تشارك إيمانويل في شهادتها تجربتها مع سرطان الثدي، ودور المقرّبين منها، وأهمية تقدّم البحث العلمي في مسارها.</string>
+    <string name="story_emmanuelle_category">شهادة وأمل</string>
+    <string name="story_leila_title">سرطان الثدي في سن 25 فقط – ليلى</string>
+    <string name="story_leila_summary">تروي ليلى كيف اكتشفت المرض في سن مبكرة، ومختلف مراحل علاجها، والدعم الذي ساعدها على التقدّم.</string>
+    <string name="story_leila_category">شجاعة وصمود</string>
+    <string name="story_florence_title">سرطانان في الثدي ومعركة واحدة – فلورانس</string>
+    <string name="story_florence_summary">تشارك فلورانس تجربتها بعد إصابتين بسرطان الثدي. تتناول قصتها الصعوبات التي واجهتها، والعزيمة، وأهمية مواصلة بناء المشاريع.</string>
+    <string name="story_florence_category">قوة وعزيمة</string>
+    <string name="story_corinne_title">شهادة كورين – معهد كوري</string>
+    <string name="story_corinne_summary">تروي كورين مسارها العلاجي، وتجربتها مع العلاجات، ونشاطها المهني، ومختلف أشكال المرافقة التي ساعدتها.</string>
+    <string name="story_corinne_category">مسار ومرافقة</string>
+    <string name="story_dina_title">شهادة دينا – معهد كوري</string>
+    <string name="story_dina_summary">تشارك دينا تجربتها مع سرطان الثدي، والعلاجات التي مرّت بها، وأهمية اللطف والبحث العلمي والدعم الطبي.</string>
+    <string name="story_dina_category">أمل وبحث علمي</string>
+    <string name="story_stephanie_title">شهادة ستيفاني مالفيت – AP-HP</string>
+    <string name="story_stephanie_summary">تروي ستيفاني مسارها، وتجربتها مع العلاجات، ودعم المقرّبين منها، وطريقها لاستعادة ثقتها بنفسها ومواصلة حياتها.</string>
+    <string name="story_stephanie_category">إعادة بناء وثقة بالنفس</string>
+    <string name="story_laika_title">شهادة لايكا توماس – AP-HP</string>
+    <string name="story_laika_summary">تشارك لايكا تجربتها الشخصية بعد إعلان إصابتها بسرطان الثدي، وتشرح كيف اضطرّت إلى تكييف حياتها اليومية وتنظيمها.</string>
+    <string name="story_laika_category">حياة يومية وشجاعة</string>
+
+    <string name="together_title">لستنّ وحدكنّ</string>
+    <string name="together_message">مشاركة ما تعيشينه مع شخص مقرّب أو جمعية أو نساء أخريات معنيات قد تخفّف عنك عبء الأيام. يجمع الدليل أماكن للإصغاء والتضامن بين النساء.</string>
+    <string name="action_find_support">البحث عن دعم</string>
+    <string name="action_talk_companion">طرح سؤال على الرفيق</string>
+
+    <string name="self_care_title">الاعتناء بالنفس</string>
+    <string name="self_care_emotions_title">تقبّل المشاعر</string>
+    <string name="self_care_emotions_text">حزن أو غضب أو خوف أو فرح: لكل ما تشعرين به مكانه.</string>
+    <string name="self_care_confidence_title">الحفاظ على الثقة بالنفس</string>
+    <string name="self_care_confidence_text">أنتِ كما أنتِ، بذوقك ومواهبك ومشاريعك.</string>
+    <string name="self_care_rest_title">أخذ قسط من الراحة</string>
+    <string name="self_care_rest_text">التوقّف قليلًا ليس استسلامًا. امنحي نفسك لحظة خاصة بك.</string>
+    <string name="self_care_help_title">طلب المساعدة</string>
+    <string name="self_care_help_text">يمكن لشخص مقرّب أو جمعية أو فريقك العلاجي أن يصغي إليك.</string>
+    <string name="action_read_sheets">اكتشاف المكتبة</string>
+
+    <string name="daily_message_title">رسالة لهذا اليوم</string>
+    <string-array name="daily_messages">
+        <item>من حقّك أن تتقدّمي على إيقاعك.</item>
+        <item>حتى الخطوات الصغيرة تستحق الاحتفال.</item>
+        <item>تستحقين أن تكوني محاطة بمن يصغي إليك ويدعمك.</item>
+        <item>طلب المساعدة هو أيضًا دليل شجاعة.</item>
+        <item>مرضك لا يختصر هويّتك كلها.</item>
+        <item>كوني اليوم لطيفة مع نفسك كما تكونين مع صديقة.</item>
+        <item>الراحة هي أيضًا اعتناء بالنفس.</item>
+        <item>كل مشاعرك مشروعة، حتى أصعبها.</item>
+        <item>خطوة بعد خطوة، أنتِ تتقدّمين.</item>
+        <item>صوتك مهم: اطرحي كل أسئلتك.</item>
+    </string-array>
+
+    <string name="action_open_menu">فتح القائمة</string>
+    <string name="home_shortcuts_title">فضاءاتك في شفاء</string>
+</resources>

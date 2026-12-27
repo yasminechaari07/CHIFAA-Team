@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Espace de l'utilisatrice : rose pastel pour les fonds, rose soutenu pour les boutons et les
+     titres (contraste d'au moins 4,5:1), gris foncé pour les textes. -->
+<resources>
+    <color name="user_primary">#FFA83A68</color>
+    <color name="user_on_primary">#FFFFFFFF</color>
+    <color name="user_primary_container">#FFF9D0DE</color>
+    <color name="user_on_primary_container">#FF4A1029</color>
+    <!-- Action des messages courts (Snackbar), sur fond inversé. -->
+    <color name="user_primary_inverse">#FFFFB1CB</color>
+    <color name="user_secondary">#FFB04A78</color>
+    <color name="user_on_secondary">#FFFFFFFF</color>
+    <color name="user_secondary_container">#FFFDE4EC</color>
+    <color name="user_on_secondary_container">#FF4A1029</color>
+    <color name="user_background">#FFFFF1F5</color>
+    <color name="user_surface">#FFFFFFFF</color>
+    <color name="user_text_primary">#FF3A3439</color>
+    <color name="user_text_secondary">#FF5E545B</color>
+    <color name="user_outline">#FF8E7580</color>
+    <color name="user_outline_soft">#FFF3D3DE</color>
+
+    <!-- Carte légèrement transparente : le fond aux rubans se devine derrière. -->
+    <color name="user_card">#E6FFFFFF</color>
+    <!-- Voile posé sur l'image de fond : aucun en mode clair. -->
+    <color name="user_background_veil">#00FFFFFF</color>
+</resources>

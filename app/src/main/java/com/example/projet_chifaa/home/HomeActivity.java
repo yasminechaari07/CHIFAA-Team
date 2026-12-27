@@ -3,13 +3,17 @@ package com.example.projet_chifaa.home;
 import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
+import android.view.Menu;
 import android.view.MenuItem;
+import android.view.View;
 
 import androidx.activity.EdgeToEdge;
 import androidx.activity.OnBackPressedCallback;
 import androidx.annotation.IdRes;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.view.GravityCompat;
+import androidx.drawerlayout.widget.DrawerLayout;
 
 import com.example.projet_chifaa.MainActivity;
 import com.example.projet_chifaa.R;
@@ -19,15 +23,20 @@ import com.example.projet_chifaa.navigation.DetailActivity;
 import com.example.projet_chifaa.navigation.ScreenInsets;
 import com.example.projet_chifaa.session.DemoAccount;
 import com.example.projet_chifaa.session.DemoSession;
+import com.example.projet_chifaa.ui.UserBackground;
 import com.google.android.material.appbar.MaterialToolbar;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
+import com.google.android.material.navigation.NavigationView;
 
-/** Espace principal : un onglet par module, plus le menu du haut. */
+/** Espace principal : un onglet par module, le menu latéral et le menu du haut. */
 public class HomeActivity extends AppCompatActivity {
 
     private MaterialToolbar toolbar;
     private BottomNavigationView tabs;
+    private DrawerLayout drawer;
+    private NavigationView drawerMenu;
     private OnBackPressedCallback backToHomeTab;
+    private OnBackPressedCallback closeDrawer;
 
     /** Ouvre l'espace principal et oublie les écrans précédents. */
     public static void open(Context context) {
@@ -56,6 +65,7 @@ public class HomeActivity extends AppCompatActivity {
         }
 
         EdgeToEdge.enable(this);
+        UserBackground.apply(this);
         setContentView(R.layout.activity_home);
         ScreenInsets.applyExceptBottom(findViewById(R.id.home_root));
 
@@ -82,6 +92,7 @@ public class HomeActivity extends AppCompatActivity {
             }
         };
         getOnBackPressedDispatcher().addCallback(this, backToHomeTab);
+        setUpDrawer();
 
         if (savedInstanceState == null) {
             showTab(R.id.nav_home);
@@ -95,6 +106,7 @@ public class HomeActivity extends AppCompatActivity {
             // Après une rotation, l'onglet sélectionné vient d'être restauré.
             refreshHealthAccess();
             updateBars(tabs.getSelectedItemId());
+            closeDrawer.setEnabled(drawer.isDrawerOpen(GravityCompat.START));
         }
     }
 
@@ -110,14 +122,56 @@ public class HomeActivity extends AppCompatActivity {
             return;
         }
         boolean allowed = Destination.HEALTH.isAllowed(DemoSession.getAccount());
-        MenuItem health = tabs.getMenu().findItem(R.id.nav_health);
-        boolean changed = health.isVisible() != allowed;
-        health.setVisible(allowed);
+        tabs.getMenu().findItem(R.id.nav_health).setVisible(allowed);
+        drawerMenu.getMenu().findItem(drawerId(Destination.HEALTH)).setVisible(allowed);
         if (!allowed && tabs.getSelectedItemId() == R.id.nav_health) {
             tabs.setSelectedItemId(R.id.nav_home);
-        } else if (changed && tabs.getSelectedItemId() == R.id.nav_home) {
-            showTab(R.id.nav_home); // Refait les cartes de l'accueil.
         }
+    }
+
+    /** Menu latéral : un lien par module, dans l'ordre de {@link Destination}. */
+    private void setUpDrawer() {
+        drawer = findViewById(R.id.drawer_layout);
+        drawerMenu = findViewById(R.id.navigation_drawer);
+        Menu menu = drawerMenu.getMenu();
+        for (Destination destination : Destination.values()) {
+            if (destination.onHome) {
+                menu.add(Menu.NONE, drawerId(destination), Menu.NONE, destination.titleRes)
+                        .setIcon(destination.iconRes)
+                        .setCheckable(destination.tabId != 0);
+            }
+        }
+        toolbar.setNavigationOnClickListener(v -> drawer.openDrawer(GravityCompat.START));
+        drawerMenu.setNavigationItemSelectedListener(item -> {
+            drawer.closeDrawer(GravityCompat.START);
+            openModule(Destination.values()[item.getItemId() - 1]);
+            return false; // updateBars coche le module affiché.
+        });
+
+        // Menu ouvert : « retour » le ferme avant de changer d'écran.
+        closeDrawer = new OnBackPressedCallback(false) {
+            @Override
+            public void handleOnBackPressed() {
+                drawer.closeDrawer(GravityCompat.START);
+            }
+        };
+        getOnBackPressedDispatcher().addCallback(this, closeDrawer);
+        drawer.addDrawerListener(new DrawerLayout.SimpleDrawerListener() {
+            @Override
+            public void onDrawerOpened(View drawerView) {
+                closeDrawer.setEnabled(true);
+            }
+
+            @Override
+            public void onDrawerClosed(View drawerView) {
+                closeDrawer.setEnabled(false);
+            }
+        });
+    }
+
+    /** Identifiant d'un module dans le menu latéral ; 0 est réservé par Android. */
+    private static int drawerId(Destination destination) {
+        return destination.ordinal() + 1;
     }
 
     /** Ouvre un module : dans son onglet s'il en a un, sinon par-dessus l'accueil. */
@@ -143,6 +197,11 @@ public class HomeActivity extends AppCompatActivity {
         Destination destination = Destination.fromTab(tabId);
         toolbar.setTitle(destination == null ? R.string.app_name : destination.titleRes);
         backToHomeTab.setEnabled(destination != null);
+        Menu menu = drawerMenu.getMenu();
+        for (int i = 0; i < menu.size(); i++) {
+            MenuItem item = menu.getItem(i);
+            item.setChecked(destination != null && item.getItemId() == drawerId(destination));
+        }
     }
 
     private boolean onMenuItem(MenuItem item) {

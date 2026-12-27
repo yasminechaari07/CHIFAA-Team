@@ -209,7 +209,7 @@
 
     <!-- Jeu -->
     <string name="nav_game">اللعبة</string>
-    <string name="nav_game_description">وحدات للتعلّم على إيقاعك</string>
+    <string name="nav_game_description">فضاء تثقيفي للتعلّم على إيقاعك</string>
     <string name="game_notice">هذه الوحدات المقترحة. ستصل أسئلتها في نسخة قادمة.</string>
     <string name="game_empty">لا توجد وحدات في الوقت الحالي.</string>
     <string name="module_title">وحدة اللعبة</string>

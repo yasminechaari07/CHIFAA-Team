@@ -16,6 +16,7 @@ import com.example.projet_chifaa.registration.RegistrationActivity;
 import com.example.projet_chifaa.session.DemoSession;
 import com.example.projet_chifaa.session.StaffAccount;
 import com.example.projet_chifaa.session.StaffSession;
+import com.example.projet_chifaa.ui.UserBackground;
 
 /** Écran de bienvenue : inscription, connexion, langue et espace équipe. */
 // Compte admin de DÉMONSTRATION (bouton « Espace équipe ») :
@@ -32,6 +33,7 @@ public class MainActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
+        UserBackground.apply(this);
         setContentView(R.layout.activity_main);
         ScreenInsets.applyAll(findViewById(R.id.main));
 

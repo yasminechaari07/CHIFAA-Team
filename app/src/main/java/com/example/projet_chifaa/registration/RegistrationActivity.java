@@ -20,6 +20,7 @@ import com.example.projet_chifaa.navigation.ScreenInsets;
 import com.example.projet_chifaa.profile.ProfileFragment;
 import com.example.projet_chifaa.session.DemoSession;
 import com.example.projet_chifaa.session.DemoAccount;
+import com.example.projet_chifaa.ui.UserBackground;
 import com.google.android.material.appbar.MaterialToolbar;
 import com.google.android.material.progressindicator.LinearProgressIndicator;
 
@@ -57,6 +58,7 @@ public class RegistrationActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
+        UserBackground.apply(this);
         setContentView(R.layout.activity_registration);
         ScreenInsets.applyAll(findViewById(R.id.registration_root));
 

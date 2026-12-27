@@ -12,6 +12,7 @@ import androidx.fragment.app.Fragment;
 import com.example.projet_chifaa.R;
 import com.example.projet_chifaa.home.HomeActivity;
 import com.example.projet_chifaa.session.DemoSession;
+import com.example.projet_chifaa.ui.UserBackground;
 import com.google.android.material.appbar.MaterialToolbar;
 
 /** Affiche un module qui n'a pas d'onglet : profil, mes données. */
@@ -50,6 +51,7 @@ public class DetailActivity extends AppCompatActivity {
         }
 
         EdgeToEdge.enable(this);
+        UserBackground.apply(this);
         setContentView(R.layout.activity_detail);
         ScreenInsets.applyAll(findViewById(R.id.detail_root));
 

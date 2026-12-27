@@ -22,7 +22,9 @@
         <item name="colorOutlineVariant">@color/outline_soft</item>
     </style>
 
-    <style name="Theme.Projet_CHIFAA" parent="Base.Theme.Projet_CHIFAA" />
+    <style name="Theme.Projet_CHIFAA" parent="Base.Theme.Projet_CHIFAA">
+        <item name="chifaaCardColor">?attr/colorSurface</item>
+    </style>
 
     <!-- Bouton principal : large et arrondi. -->
     <style name="Widget.Chifaa.Button" parent="Widget.Material3.Button">
@@ -93,7 +95,7 @@
     <!-- Carte aux coins doux. -->
     <style name="Widget.Chifaa.Card" parent="Widget.Material3.CardView.Outlined">
         <item name="cardCornerRadius">@dimen/corner_card</item>
-        <item name="cardBackgroundColor">?attr/colorSurface</item>
+        <item name="cardBackgroundColor">?attr/chifaaCardColor</item>
         <item name="strokeColor">?attr/colorOutlineVariant</item>
     </style>
 </resources>

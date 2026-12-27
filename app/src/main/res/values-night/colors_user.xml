@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Mode sombre de l'espace de l'utilisatrice : même image, assombrie pour garder les textes lisibles. -->
+<resources>
+    <color name="user_primary">#FFFFB1CB</color>
+    <color name="user_on_primary">#FF3F0B22</color>
+    <color name="user_primary_container">#FF5F2C44</color>
+    <color name="user_on_primary_container">#FFFCE1EB</color>
+    <color name="user_primary_inverse">#FFA83A68</color>
+    <color name="user_secondary">#FFFFB1CB</color>
+    <color name="user_on_secondary">#FF3F0B22</color>
+    <color name="user_secondary_container">#FF5F2C44</color>
+    <color name="user_on_secondary_container">#FFFCE1EB</color>
+    <color name="user_background">#FF19131D</color>
+    <color name="user_surface">#FF261E2B</color>
+    <color name="user_text_primary">#FFF0E6F2</color>
+    <color name="user_text_secondary">#FFD0C2D4</color>
+    <color name="user_outline">#FF9A8BA0</color>
+    <color name="user_outline_soft">#FF4A3F50</color>
+    <color name="user_card">#E6261E2B</color>
+    <color name="user_background_veil">#E019131D</color>
+</resources>

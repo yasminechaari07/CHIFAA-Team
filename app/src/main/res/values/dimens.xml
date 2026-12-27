@@ -4,6 +4,8 @@
     <dimen name="space_small">8dp</dimen>
     <dimen name="space_medium">16dp</dimen>
     <dimen name="space_large">24dp</dimen>
+    <!-- Marge des sections de l'accueil. -->
+    <dimen name="home_margin">20dp</dimen>
     <dimen name="corner_field">16dp</dimen>
     <dimen name="corner_card">24dp</dimen>
     <!-- Au-dessus des 48dp recommandés pour un appui confortable. -->

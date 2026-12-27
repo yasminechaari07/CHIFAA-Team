@@ -61,7 +61,7 @@ public class RegistrationFlowTest extends AppTest {
 
         onView(withId(R.id.text_result_title)).check(matches(withText("Bienvenue Test")));
         tap(R.id.button_enter_app);
-        onView(withId(R.id.text_greeting)).check(matches(withText("Bonjour Test")));
+        onView(withId(R.id.text_greeting)).check(matches(withText("Bienvenue Test dans CHIFAA")));
         onView(withId(R.id.nav_health)).check(matches(isDisplayed()));
     }
 
@@ -130,7 +130,7 @@ public class RegistrationFlowTest extends AppTest {
         onView(withId(R.id.home_root)).check((view, e) ->
                 assertEquals(View.LAYOUT_DIRECTION_RTL, view.getLayoutDirection()));
         pressBack();
-        onView(withId(R.id.text_greeting)).check(matches(withText("أهلًا بك")));
+        onView(withId(R.id.text_greeting)).check(matches(withText("مرحبًا بك في شفاء")));
     }
 
     // ---------- Outils ----------
